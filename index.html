@@ -6801,6 +6801,7 @@ body.ny-lock{overflow:hidden}
   };
   var NY_START = '2027-01-01';
   var NY_DAYS = 30;
+  var NY_LINK = '\n\n👉 바로 참여하기: https://timeowners.github.io/';
   var nyArm = false, nyArmTimer = null, nyFormOpen = false;
 
   function ny2(n){ return (n < 10 ? '0' : '') + n; }
@@ -6830,13 +6831,14 @@ body.ny-lock{overflow:hidden}
       + '30칸 출석 도장을 모두 채웠어요.\n'
       + '#타임오너 #30일금주챌린지 #새해금주';
     if (nyPreview() && nyCount() < NY_DAYS) t += '\n(체험용 미리보기에서 만든 문구예요)';
-    return t;
+    return t + NY_LINK;
   }
   function nyInviteText(){
     return '🎍 2027 새해, 30일 금주 챌린지 같이 시작해요!\n'
       + '2027년 1월 1일부터 30일까지, 새해 첫 한 달을 술 없이.\n'
       + '타임오너에서 매일 도장 한 번, 30일을 채우면 완주 인증서와 타임오너 굿즈 신청이 열려요.\n'
-      + '초대 코드 NY30-2027 을 함께 보내면 양쪽 모두 7일 플러스 체험이 열립니다.';
+      + '초대 코드 NY30-2027 을 함께 보내면 양쪽 모두 7일 플러스 체험이 열립니다.'
+      + NY_LINK;
   }
   function nyCopy(text, label){
     var out = $('#nyCopyOut'), ta = $('#nyCopyText');
@@ -6859,7 +6861,7 @@ body.ny-lock{overflow:hidden}
     if (nyReserved()){
       return '<button class="nybtn line" type="button" data-ny="invite">📣 단주 메이트 초대 문구 복사</button>'
         + '<button class="nybtn ghost" type="button" data-ny="cancel">' + (nyArm ? '한 번 더 누르면 예약이 취소돼요' : '예약 취소') + '</button>'
-        + '<p class="nyhint">초대 문구에는 <b>양쪽 7일 플러스 체험</b> 안내와 초대 코드가 들어 있어요. (시제품: 문구만 복사됩니다)</p>';
+        + '<p class="nyhint">초대 문구에는 <b>양쪽 7일 플러스 체험</b> 안내와 초대 코드, 앱 링크가 들어 있어요. (시제품: 문구만 복사됩니다)</p>';
     }
     return '<button class="nybtn solid" type="button" data-ny="reserve">🎍 1월 1일 시작 예약하기</button>'
       + '<p class="nyhint">지금은 예약만 저장돼요. 결제는 없고, 정식 앱에서는 1월 1일 시작 알림으로 이어집니다.</p>';
