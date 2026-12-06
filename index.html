@@ -4327,6 +4327,7 @@ body.ny-lock{overflow:hidden}
   if (!(state.hours >= 1)) state.hours = 3;
 
   var viewDay = 1;
+  var pickedDay = false;
 
   function realDay(){ return Math.max(1, L.dayNumber(state.start, L.todayISO())); }
   function shownDay(){ return state.preview > 0 ? state.preview : realDay(); }
@@ -4512,6 +4513,7 @@ body.ny-lock{overflow:hidden}
     $$('.vchip', strip).forEach(function(b){
       b.addEventListener('click', function(){
         viewDay = Number(b.getAttribute('data-day'));
+        pickedDay = true;
         selectCard(viewDay, false);
       });
     });
@@ -4558,6 +4560,7 @@ body.ny-lock{overflow:hidden}
     $('#vDay').textContent = day;
     /* 시리즈 카드의 기본 대표 영상은 1일차 — 칩을 누르기 전까지 1일차를 보여준다 */
     selectCard(viewDay || 1, false);
+    if (!pickedDay) $('#vSub').textContent = '1일차 기록부터 보세요. 칩을 누르면 그 일차의 영상으로 바뀝니다.';
   }
 
   /* ---------- SOS ---------- */
@@ -5809,19 +5812,19 @@ body.ny-lock{overflow:hidden}
     var d = Number(b.getAttribute('data-day'));
     state.preview = state.preview === d ? 0 : d;
     store.set(K.preview, state.preview);
-    viewDay = 1;
+    viewDay = 1; pickedDay = false;
     renderHero(); renderVideos(); renderRoad();
   });
   $('#pvOff').addEventListener('click', function(){
     state.preview = 0;
     store.set(K.preview, '0');
-    viewDay = 1;
+    viewDay = 1; pickedDay = false;
     renderHero(); renderVideos(); renderRoad();
   });
   $('#pvTop').addEventListener('click', function(){
     state.preview = 0;
     store.set(K.preview, '0');
-    viewDay = 1;
+    viewDay = 1; pickedDay = false;
     renderHero(); renderVideos(); renderRoad();
   });
 
