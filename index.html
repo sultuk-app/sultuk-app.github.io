@@ -7007,6 +7007,7 @@ body.story-lock{overflow:hidden}
       cond: healthCond, memo: memo, ts: Date.now()
     });
     renderHealth();
+    storyRefreshEntry();
     setHealthMsg((healthDate === L.todayISO() ? '오늘 수치를 저장했어요' : md(healthDate) + ' 수치를 저장했어요') +
       (w.v !== null ? ' · ' + numTxt(w.v) + 'kg' : ''), true);
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
