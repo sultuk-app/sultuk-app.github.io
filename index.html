@@ -673,6 +673,7 @@ section.block{margin-top:22px}
   font-size:12.5px;font-weight:700;color:var(--amber-2);
 }
 .cta{color:var(--amber-deep)}
+button.cta{width:100%;font-family:inherit;cursor:pointer}
 .fine{margin-top:10px;font-size:10px;color:var(--faint);line-height:1.55}
 .comm{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
 .comm{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.5))}
@@ -3676,23 +3677,23 @@ body.pact-lock{overflow:hidden}
           </div>
           <div class="brow" data-day="365">
             <div class="bnode"><span>365</span></div>
-            <div class="btxt"><b>365일차 · 1년</b><span>일일금주영상 마지막 회</span></div>
+            <div class="btxt"><b>365일차 · 1년</b><span>술 없는 사계절, 내 시간을 되찾은 1년</span></div>
             <div class="bstate">잠김</div>
           </div>
         </div>
 
         <div>
-          <div class="card challenge">
-            <span class="tag">미리보기</span>
-            <h2>30일 보증금 챌린지</h2>
-            <p>참가비를 걸고 30일을 완주하면 돌려받는 방식. 혼자 참는 것보다 훨씬 오래 갑니다.</p>
+          <div class="card pactroad" id="roadPactCard">
+            <span class="tag">약속카드</span>
+            <h2>🤝 지인과 함께하는 금주 약속카드</h2>
+            <p>돈 대신 가족·친구에게 포토카드 한 장으로 약속해 보세요. 실패 벌칙과 각오를 담아 카톡으로 바로 보낼 수 있어요.</p>
             <ul class="rows">
-              <li><span>보증금</span><b>30,000원</b></li>
-              <li><span>완주하면</span><b>전액 환급 + 30일 배지</b></li>
-              <li><span>인증</span><b>매일 밤 1번</b></li>
+              <li><span>약속 상대</span><b>가족 · 친구 · 동료</b></li>
+              <li><span>카드에 담는 것</span><b>기간 · 벌칙 · 각오</b></li>
+              <li><span>보내는 법</span><b>카톡·문자로 사진 한 장</b></li>
             </ul>
-            <a class="cta" href="prompt:타임오너 30일 보증금 챌린지 열리면 알려줘">열리면 알려줘</a>
-            <p class="fine">결제·모집은 아직 열려 있지 않아요. 화면 구성만 미리 보여드리는 카드입니다.</p>
+            <button class="cta" id="roadPactBtn" type="button">약속카드 만들기</button>
+            <p class="fine">만든 카드는 이 기기에 저장되고, 보낸 사람에게는 사진 한 장으로 전해져요.</p>
           </div>
 
           <div class="card comm">
@@ -8310,6 +8311,7 @@ body.pact-lock{overflow:hidden}
 
   if (pactEl('pactBan')) pactEl('pactBan').addEventListener('click', function(){ pactOpen(); });
   if (pactEl('pactJoinBtn')) pactEl('pactJoinBtn').addEventListener('click', function(){ pactOpen(); });
+  if (pactEl('roadPactBtn')) pactEl('roadPactBtn').addEventListener('click', function(){ pactOpen(); });
   if (pactEl('pactClose')) pactEl('pactClose').addEventListener('click', pactClose);
   if (pactEl('pactWrap')) pactEl('pactWrap').addEventListener('click', function(e){ if (e.target === this) pactClose(); });
   if (pactEl('pactSave')) pactEl('pactSave').addEventListener('click', function(){ pactSave(); });
