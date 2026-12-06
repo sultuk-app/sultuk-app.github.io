@@ -732,8 +732,8 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
 }
 .quote p{position:relative;font-size:15.5px;line-height:1.72;letter-spacing:-.005em;color:var(--ink)}
 .quote .qa{
-  display:block;margin-top:11px;font-family:var(--font-mono);font-size:9px;
-  letter-spacing:.18em;color:var(--faint);text-transform:uppercase;
+  display:block;margin-top:11px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.04em;color:var(--faint);line-height:1.6;word-break:keep-all;
 }
 
 /* ============ 금주 노트 ============ */
@@ -3135,7 +3135,7 @@ body.story-lock{overflow:hidden}
         <div class="quote">
           <span class="qmark" aria-hidden="true">“</span>
           <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
-          <span class="qa">내 시간의 주인 · 오늘의 문장</span>
+          <span class="qa" id="quoteAuthor">— 타임오너 365</span>
         </div>
       </section>
 
@@ -4396,7 +4396,7 @@ body.story-lock{overflow:hidden}
         <button class="pactbtn ghost" id="pactPng" type="button">🖼️ 카드 이미지(PNG) 저장</button>
       </div>
       <p class="pactmsg" id="pactMsg"></p>
-      <p class="pacthint">카톡은 공유창에서 카카오톡을 고르면 돼요. 공유창이 안 열리면 <b>문구 복사하기</b>로 붙여넣어 주세요. 인앱 브라우저에서는 이미지 저장이 막힐 수 있어 미리보기 화면을 함께 띄웁니다.</p>
+      <p class="pacthint">카톡으로는 약속카드가 <b>카드 이미지(사진)</b>로 전해져요. 공유창이 안 열리면 카드 이미지를 저장한 뒤 카톡 대화창에서 사진을 골라 보내 주세요. 인앱 브라우저에서는 이미지 저장이 막힐 수 있어 미리보기 화면을 함께 띄웁니다.</p>
     </div>
 
     <div class="pactcopy" id="pactCopyOut">
@@ -4420,7 +4420,7 @@ body.story-lock{overflow:hidden}
       <a class="pactbtn solid" id="pactImgSave" download="타임오너-금주약속카드.png" href="#">이미지 저장 / 공유</a>
       <button class="pactbtn ghost" id="pactImgClose" type="button">닫기</button>
     </div>
-    <p class="pacthint" id="pactImgHint">이미지가 자동으로 저장되지 않았다면 위 버튼을 누르거나, 이미지를 길게 눌러 저장해 주세요.</p>
+    <p class="pacthint" id="pactImgHint">이미지가 자동으로 저장되지 않았다면 위 버튼을 누르거나, 이미지를 길게 눌러 저장한 뒤 카톡 대화창에서 사진으로 보내 주세요.</p>
   </div>
 </div>
 
@@ -5609,17 +5609,54 @@ body.story-lock{overflow:hidden}
     { n: '📞 한 줄 보내기', d: '누구에게든 “지금 술 땡긴다” 한 줄. 혼자 참는 게 제일 어려워요.' }
   ];
 
+  /* 오늘의 한 줄 — 금주·회복·자기절제·마음챙김 명언.
+     실존 인물의 말은 출처를 함께 적고, 출처가 분명치 않은 생활 격언은 '회복의 한 줄'·'금주 격언'으로 표기한다.
+     contents.json에 "quotes"가 있으면 그 목록이 이 기본값을 대신한다. */
   var QUOTES = [
-    '오늘 마시지 않은 것이 오늘의 성과다.',
-    '술을 끊은 게 아니라, 아침을 되찾았다.',
-    '밤의 한 잔보다 아침의 10분이 오래 남는다.',
-    '기분이 아니라 시간표가 나를 바꿨다.',
-    '오늘 한 번 넘기면, 내일의 내가 조금 더 편해진다.',
-    '술자리를 줄인 만큼 대화가 깊어졌다.',
-    '몸이 먼저 달라지고, 마음이 따라온다.',
-    '완벽한 하루보다, 다시 시작할 수 있는 하루.',
-    '10분을 버티는 대신 10분을 채웠다.',
-    '1년은 결심이 아니라 매일의 한 줄로 만들어진다.'
+    { text: '모든 것은 남의 것이지만, 시간만은 우리의 것이다.', by: '세네카 · 루킬리우스에게 보낸 편지 1' },
+    { text: '우리에게 시간이 부족한 것이 아니라, 많이 낭비하고 있을 뿐이다.', by: '세네카 · 「인생의 짧음에 대하여」' },
+    { text: '우리는 상상 속에서 실제보다 더 자주 고통받는다.', by: '세네카 · 루킬리우스에게 보낸 편지 13' },
+    { text: '어느 항구로 가는지 모르는 사람에게는 어떤 바람도 순풍이 아니다.', by: '세네카 · 루킬리우스에게 보낸 편지 71' },
+    { text: '지금 하는 일을 삶의 마지막 일인 것처럼 하라.', by: '마르쿠스 아우렐리우스 · 명상록 2장' },
+    { text: '행동을 가로막는 장애물이 오히려 행동을 앞으로 데려간다.', by: '마르쿠스 아우렐리우스 · 명상록 5장' },
+    { text: '새벽에 일어나기 힘들 때는, 사람으로서 할 일을 하러 깨어났음을 떠올려라.', by: '마르쿠스 아우렐리우스 · 명상록 5장' },
+    { text: '사람을 흔드는 것은 일이 아니라, 그 일에 대한 우리의 생각이다.', by: '에픽테토스 · 엥케이리디온 5' },
+    { text: '내 힘 안에 있는 것과 그렇지 않은 것을 먼저 구별하라.', by: '에픽테토스 · 엥케이리디온 1' },
+    { text: '덕은 타고나는 것이 아니라, 반복하는 습관으로 생긴다.', by: '아리스토텔레스 · 니코마코스 윤리학 2권' },
+    { text: '우리는 반복해서 하는 행동이 곧 우리 자신이다. 그러므로 탁월함은 행동이 아니라 습관이다.', by: '윌 듀런트 · 『철학 이야기』' },
+    { text: '상황을 바꿀 수 없을 때, 우리는 자신을 바꾸라는 요청을 받는다.', by: '빅터 프랭클 · 『죽음의 수용소에서』' },
+    { text: '모든 것을 빼앗겨도, 주어진 상황에서 어떤 태도를 택할지의 자유는 빼앗기지 않는다.', by: '빅터 프랭클 · 『죽음의 수용소에서』' },
+    { text: '받아들이지 않고서는 바꿀 수 없다. 비난은 해방이 아니라 압박이다.', by: '칼 융 · 「심리치료자와 성직자」' },
+    { text: '바꿀 수 없는 것을 받아들이는 평안과, 바꿀 수 있는 것을 바꾸는 용기와, 그 둘을 구별하는 지혜를 주소서.', by: '세레니티 기도문 · 라인홀드 니버' },
+    { text: '당신은 목표의 높이까지 오르지 않는다. 시스템의 높이까지 내려간다.', by: '제임스 클리어 · 『아주 작은 습관의 힘』' },
+    { text: '매일 1%씩 나아지면, 1년 뒤에는 37배가 된다.', by: '제임스 클리어 · 『아주 작은 습관의 힘』' },
+    { text: '천 리 길도 발밑 한 걸음에서 시작된다.', by: '노자 · 도덕경 64장' },
+    { text: '남을 아는 것은 지혜요, 자신을 아는 것은 밝음이다.', by: '노자 · 도덕경 33장' },
+    { text: '아는 것을 안다 하고 모르는 것을 모른다 하는 것, 그것이 아는 것이다.', by: '공자 · 논어 위정편' },
+    { text: '계속 떨어지는 물방울이 돌을 뚫는다.', by: '오비디우스 · 「폰투스에서 보낸 편지」 4' },
+    { text: '살아야 할 이유를 아는 사람은 거의 모든 방식을 견딘다.', by: '프리드리히 니체 · 『우상의 황혼』' },
+    { text: '모든 시작에는 마법이 깃들어 있다.', by: '헤르만 헤세 · 시 「계단」' },
+    { text: '생각과 말과 행동이 온전히 하나가 되도록 늘 애써라.', by: '마하트마 간디' },
+    { text: '내가 숲으로 간 것은, 삶을 의도적으로 살아보기 위해서였다.', by: '헨리 데이비드 소로 · 『월든』' },
+    { text: '한 번에 하루씩. 오늘 마시지 않으면, 오늘은 이긴 날이다.', by: 'A.A. · 한 번에 하루씩(One day at a time)' },
+    { text: '오늘 마시지 않은 것이 오늘의 성과다.', by: '타임오너 365' },
+    { text: '술을 끊은 게 아니라, 아침을 되찾았다.', by: '타임오너 365' },
+    { text: '밤의 한 잔보다 아침의 10분이 오래 남는다.', by: '타임오너 365' },
+    { text: '기분이 아니라 시간표가 나를 바꿨다.', by: '타임오너 365' },
+    { text: '오늘 한 번 넘기면, 내일의 내가 조금 더 편해진다.', by: '회복의 한 줄' },
+    { text: '술자리를 줄인 만큼 대화가 깊어졌다.', by: '금주 격언' },
+    { text: '몸이 먼저 달라지고, 마음이 따라온다.', by: '회복의 한 줄' },
+    { text: '완벽한 하루보다, 다시 시작할 수 있는 하루.', by: '회복의 한 줄' },
+    { text: '10분을 버티는 대신 10분을 채운다.', by: '금주 격언' },
+    { text: '1년은 결심이 아니라 매일의 한 줄로 만들어진다.', by: '타임오너 365' },
+    { text: '갈망은 파도다. 지나가게 두면 지나간다.', by: '회복의 한 줄' },
+    { text: '오늘 마시지 않겠다고 정한 사람은, 오늘만큼은 이긴다.', by: '회복의 한 줄' },
+    { text: '술은 문제를 없애주지 않는다. 잠시 미뤄둘 뿐이다.', by: '금주 격언' },
+    { text: '회식은 사람을 만나러 가는 자리지, 술을 마시러 가는 자리가 아니다.', by: '금주 격언' },
+    { text: '다시 마신 날이 있어도, 그 전의 날들은 사라지지 않는다.', by: '회복의 한 줄' },
+    { text: '혼자 참지 말고, 한 사람에게만 말해도 절반이 된다.', by: '회복의 한 줄' },
+    { text: '잠들기 전 10분이 다음 날의 나를 결정한다.', by: '금주 격언' },
+    { text: '내 시간의 주인이 되는 일은, 오늘 한 번의 선택으로 시작된다.', by: '타임오너 365' }
   ];
 
   var state = {
@@ -5726,10 +5763,50 @@ body.story-lock{overflow:hidden}
     renderQuote(day);
   }
 
+  function quoteOf(q){   // 문자열 항목도 그대로 받아들인다(하위 호환)
+    if (q && typeof q === 'object') return { text: String(q.text == null ? '' : q.text), by: String(q.by == null ? '' : q.by) };
+    return { text: String(q == null ? '' : q), by: '' };
+  }
+  function kstNow(){   // 기기 시간대와 상관없이 한국 시각의 달력 값을 가진 Date
+    var now = new Date();
+    return new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  }
+  function kstTodayISO(){ return L.todayISO(kstNow()); }
+  var quoteDayKey = '';
+  function quoteIndexToday(){   // 날짜가 하루 넘어가면 다음 문장으로 (한국 자정 기준)
+    var p = kstTodayISO().split('-');
+    var serial = Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+    return ((serial % QUOTES.length) + QUOTES.length) % QUOTES.length;
+  }
   function renderQuote(day){
-    var i = ((day - 1) % QUOTES.length + QUOTES.length) % QUOTES.length;
-    $('#quoteText').textContent = QUOTES[i];
-    $('#quoteMeta').textContent = 'D+' + day;
+    var q, meta;
+    if (state.preview > 0){        // 미리보기 중에는 그 일차의 문장
+      q = quoteOf(QUOTES[((day - 1) % QUOTES.length + QUOTES.length) % QUOTES.length]);
+      meta = '미리보기 · D+' + day;
+      quoteDayKey = 'preview:' + day;
+    } else {                       // 기본 화면은 오늘 날짜 → 매일 자정에 새 문장
+      q = quoteOf(QUOTES[quoteIndexToday()]);
+      meta = '오늘 · D+' + day;
+      quoteDayKey = 'date:' + kstTodayISO();
+    }
+    $('#quoteText').textContent = q.text;
+    var au = $('#quoteAuthor');
+    if (au) au.textContent = q.by ? '— ' + q.by : '';
+    $('#quoteMeta').textContent = meta;
+  }
+  function quoteTick(){   // 창이 열린 채 자정을 넘겨도 문장이 바뀌게
+    if (state.preview > 0) return;
+    if (quoteDayKey !== 'date:' + kstTodayISO()) renderQuote(shownDay());
+  }
+  function scheduleQuoteMidnight(){
+    var k = kstNow();
+    var msOfDay = ((k.getHours() * 60 + k.getMinutes()) * 60 + k.getSeconds()) * 1000 + k.getMilliseconds();
+    var wait = 86400000 - msOfDay + 2000;      // 다음 한국 자정 +2초
+    if (!(wait > 2000) || wait > 2147483000) wait = 60000;
+    setTimeout(function(){
+      try { quoteTick(); } catch (e) {}
+      scheduleQuoteMidnight();
+    }, wait);
   }
 
   /* ---------- 유혹 시간대 ---------- */
@@ -6024,6 +6101,14 @@ body.story-lock{overflow:hidden}
         if (typeof d.recommendFormUrl === 'string' && /^https?:\/\//.test(d.recommendFormUrl)){
           recoFormUrl = d.recommendFormUrl;
           recoApplyForm();
+        }
+        if (d.quotes && d.quotes.length){        // 오늘의 한 줄 목록 (파일이 있으면 그 목록을 쓴다)
+          var qs = [], qi;
+          for (qi = 0; qi < d.quotes.length; qi++){
+            var qo = quoteOf(d.quotes[qi]);
+            if (qo.text) qs.push(qo);
+          }
+          if (qs.length){ QUOTES = qs; renderQuote(shownDay()); }
         }
         if (!d.reviews && !d.series && !d.docs && !d.experts && !d.books) return;
         recoApply(d);
@@ -9242,28 +9327,119 @@ body.story-lock{overflow:hidden}
       pactSetMsg('복사가 막혀 문구를 열었어요. 길게 눌러 복사해 주세요.', true);
     }
   }
+  function pactCopySilent(text){   // 문구는 소리 없이 클립보드에만 (원하면 붙여넣기)
+    var done = false;
+    try {
+      var tmp = document.createElement('textarea');
+      tmp.value = text; tmp.setAttribute('readonly', '');
+      tmp.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(tmp);
+      try { tmp.select(); tmp.setSelectionRange(0, tmp.value.length); done = document.execCommand('copy'); } catch (e) { done = false; }
+      document.body.removeChild(tmp);
+    } catch (e) { done = false; }
+    return done;
+  }
+  function pactShowPng(url, name){   // 카드 이미지 크게 보기 모달
+    if (!url) return false;
+    var img = pactEl('pactImg');
+    if (img) img.src = url;
+    var a = pactEl('pactImgSave');
+    if (a){ a.href = url; if (name) a.setAttribute('download', name); }
+    var w = pactEl('pactImgWrap');
+    if (w){ w.classList.add('on'); w.setAttribute('aria-hidden', 'false'); }
+    return true;
+  }
+  function pactDownloadPng(url, name){
+    var a = null;
+    try {
+      a = document.createElement('a');
+      if (!a || typeof a.click !== 'function') return false;
+      a.href = url; a.setAttribute('download', name);
+      a.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) { return false; }
+    return true;
+  }
+  function pactFileName(c){
+    var label = String(pactCertLabel(c) || 'card').replace(/[\\/:*?"<>|]/g, '');
+    return '금주약속카드-' + label + '.png';
+  }
+  function pactDataUrlFile(dataUrl, name){
+    try {
+      var parts = String(dataUrl).split(',');
+      if (parts.length < 2) return null;
+      if (typeof atob !== 'function' || typeof Uint8Array !== 'function' || typeof File !== 'function') return null;
+      var bin = atob(parts[1]), arr = new Uint8Array(bin.length), i;
+      for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new File([arr], name, { type: 'image/png' });
+    } catch (e) { return null; }
+  }
+  /* 💬 카톡으로 약속 보내기 — 링크가 아니라 카드 '이미지 파일(PNG)'을 단독으로 넘긴다.
+     안드로이드 카톡은 text/url이 함께 오면 사진을 버리고 링크만 받는 일이 있어,
+     navigator.share 인자에는 files만 넣는다(문구는 클립보드에 조용히 복사). */
   function pactShare(){
     var c = pactEnsureSaved();
     if (!c){ pactCheck(); return; }
-    var text = L.pactShareText(c, false);
-    var title = '🤝 금주 약속카드 · ' + (c.challenger || '도전자');
     var nav = window.navigator;
-    if (nav && typeof nav.share === 'function'){
+    var text = L.pactShareText(c, true);
+    var cv = pactCanvas(c);
+    var url = '';
+    if (cv){ try { url = cv.toDataURL ? cv.toDataURL('image/png') : ''; } catch (e) { url = ''; } }
+    if (!url){ pactCopyText(text, '약속 문구'); return; }     // 이미지를 못 만드는 화면
+    var name = pactFileName(c);
+    var syncFile = pactDataUrlFile(url, name);
+
+    var canFiles = false;
+    try {
+      canFiles = !!(nav && typeof nav.share === 'function' && typeof nav.canShare === 'function'
+        && syncFile && nav.canShare({ files: [syncFile] }));
+    } catch (e) { canFiles = false; }
+
+    var fallback = function(){        // 공유창이 막힌 화면: PNG 저장 + 크게 보기 안내
+      var shown = pactShowPng(url, name);
+      var saved = pactDownloadPng(url, name);
+      pactSetMsg(shown
+        ? '이 화면에서는 카톡으로 카드 이미지를 바로 못 보내요. 카드 이미지를 저장했으니 카톡 대화창에서 사진을 골라 보내 주세요.'
+        : '이 화면에서는 카드 이미지를 보낼 수 없어요. 문구 복사로 보내 주세요.', !shown);
+      if (saved || shown) ptToast('약속카드 이미지 준비', '카톡에서 사진을 골라 보내 주세요');
+      else pactCopyText(text, '약속 문구');
+    };
+    var done = function(){
+      pactSetMsg('약속카드 이미지를 공유창에 올렸어요. 카카오톡을 골라 보내면 카드가 사진으로 전해져요.', false);
+      ptToast('카톡 이미지 공유', '공유창에서 카카오톡을 골라 주세요');
+    };
+    var send = function(file){
       var p = null;
-      try { p = nav.share({ title: title, text: text, url: L.PACT_LINK }); }
-      catch (e) { p = null; }
+      try {
+        if (!nav || typeof nav.share !== 'function') return false;
+        if (typeof nav.canShare !== 'function' || !nav.canShare({ files: [file] })) return false;
+        p = nav.share({ files: [file] });      // ★ 이미지 파일만 — text/url을 섞지 않는다
+      } catch (e) { return false; }
       if (p && typeof p.then === 'function'){
-        p.then(function(){
-          pactSetMsg('공유창을 열었어요. 카카오톡을 골라 보내면 돼요.', false);
-        }).catch(function(err){
-          if (err && err.name === 'AbortError') return;
-          pactCopyText(L.pactShareText(c, true), '약속 문구');
+        p.then(function(){ done(); }).catch(function(err){
+          if (err && err.name === 'AbortError') return;   // 사용자가 공유창을 닫음
+          fallback();
         });
+      } else done();
+      return true;
+    };
+
+    if (!canFiles){ fallback(); return; }
+    pactCopySilent(text);
+    if (typeof cv.toBlob === 'function'){
+      try {
+        cv.toBlob(function(blob){
+          var file = null;
+          try { if (blob) file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+          if (!file) file = syncFile;
+          if (!file || !send(file)) fallback();
+        }, 'image/png');
         return;
-      }
-      if (p) { pactSetMsg('공유창을 열었어요. 카카오톡을 골라 보내면 돼요.', false); return; }
+      } catch (e) {}
     }
-    pactCopyText(L.pactShareText(c, true), '약속 문구');   // 공유창이 없는 화면
+    if (!send(syncFile)) fallback();
   }
   function pactRound(g, x, y, w, h, r){
     r = Math.min(r, w / 2, h / 2);
@@ -9525,15 +9701,20 @@ body.story-lock{overflow:hidden}
     g.fillText('NO. ' + (c.id || 'TO-••••••-••••'), W - 88, PY + PH + 84);
     g.textAlign = 'left';
   }
-  function pactDrawImage(c){
+  function pactCanvas(c){
     try {
       var cv = document.createElement('canvas');
-      if (!cv || !cv.getContext) return '';
+      if (!cv || !cv.getContext) return null;
       var g = cv.getContext('2d');
-      if (!g) return '';
+      if (!g) return null;
       pactPaintCanvas(g, cv, c);
-      return cv.toDataURL ? cv.toDataURL('image/png') : '';
-    } catch (e) { return ''; }
+      return cv;
+    } catch (e) { return null; }
+  }
+  function pactDrawImage(c){
+    var cv = pactCanvas(c);
+    if (!cv) return '';
+    try { return cv.toDataURL ? cv.toDataURL('image/png') : ''; } catch (e) { return ''; }
   }
   function pactPng(){
     var c = pactEnsureSaved();
@@ -9543,13 +9724,9 @@ body.story-lock{overflow:hidden}
       pactSetMsg('이 화면에서는 카드 이미지를 만들 수 없어요. 문구 복사로 보내 주세요.', true);
       return;
     }
-    var img = pactEl('pactImg');
-    if (img) img.src = url;
-    var a = pactEl('pactImgSave');
-    if (a){ a.href = url; a.setAttribute('download', '타임오너-금주약속카드-' + pactCertLabel(c) + '.png'); }
-    var w = pactEl('pactImgWrap');
-    if (w){ w.classList.add('on'); w.setAttribute('aria-hidden', 'false'); }
-    try { if (a && a.click) a.click(); } catch (e) {}
+    var name = '타임오너-금주약속카드-' + pactCertLabel(c) + '.png';
+    pactShowPng(url, name);
+    pactDownloadPng(url, name);
     pactSetMsg('카드 이미지를 만들었어요. 자동 저장이 안 되면 미리보기 이미지를 길게 눌러 저장해 주세요.', false);
   }
   function pactImgClose(){
@@ -10447,11 +10624,12 @@ body.story-lock{overflow:hidden}
     nyRenderAll();
     nyFillGoods();
     pactBoot();
-    setInterval(function(){ renderWindow(); nyTick(); }, 60000);
+    setInterval(function(){ renderWindow(); nyTick(); quoteTick(); }, 60000);
+    scheduleQuoteMidnight();
     window.addEventListener('resize', function(){ arcLen = 0; paintArc(pct(shownDay())); });
     document.addEventListener('visibilitychange', function(){
       if (!document.hidden){
-        renderWindow(); renderHero(); nyRenderAll();
+        renderWindow(); renderHero(); nyRenderAll(); quoteTick();
         if (noteDraftDate !== L.todayISO()){ noteEdit = null; noteConfirmDel = null; loadTodayDraft(); renderNotes();
           if (healthDate === noteDraftDate) healthDate = L.todayISO();
           paintHealthForm(); renderHealth(); }
