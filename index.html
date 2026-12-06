@@ -1323,6 +1323,18 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
 }
 .hacts a.tel{color:var(--amber-deep)}
 
+/* ---- 전국 센터 찾기 ---- */
+.sidochips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.sidochip{
+  padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);font-size:10.5px;color:var(--ink-2);white-space:nowrap;line-height:1.2;
+}
+.sidochip:active{transform:scale(.97)}
+.sidochip.on{background:var(--amber-soft);border-color:rgba(245,182,74,.55);color:var(--amber-deep);font-weight:700}
+.busancards{margin-top:9px}
+.busannote{margin:2px 4px 0;font-size:10px;color:var(--faint);line-height:1.5}
+.locpriv{margin-top:3px}
+
 /* ---- 가까운 곳 찾기 ---- */
 .regionline{display:flex;align-items:center;gap:8px;margin-top:11px}
 .regionline span{flex:none;font-size:11px;color:var(--muted)}
@@ -1960,6 +1972,34 @@ body{
 
 /* ---------- 중독탈출기 코너 ---------- */
 .phead h1 em.k{font-family:var(--font-head);font-size:1em;letter-spacing:.01em}
+.recosearch{
+  display:flex;align-items:center;gap:8px;margin:14px 2px 0;padding:0 12px;
+  border-radius:14px;border:1px solid var(--line);background:var(--panel);
+}
+.recosearch:focus-within{border-color:rgba(240,162,46,.55)}
+.recosearch .rsic{flex:none;font-size:12.5px;line-height:1;opacity:.85}
+.recosearch input{
+  flex:1;min-width:0;border:0;background:transparent;padding:11px 0;
+  font-size:12px;color:var(--ink);font-family:var(--font-body);
+}
+.recosearch input:focus{outline:none}
+.recosearch input::placeholder{color:var(--faint)}
+.rsclear{
+  flex:none;width:21px;height:21px;border-radius:50%;border:0;
+  background:var(--panel-2);color:var(--muted);font-size:11px;line-height:1;
+}
+.recosum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin:8px 4px 0}
+.recosum[hidden]{display:none}
+.rscount{flex:1 1 auto;min-width:0;font-size:10px;color:var(--muted);letter-spacing:.01em}
+.recyt{
+  flex:0 1 auto;max-width:100%;font-size:10px;font-weight:700;color:var(--amber-deep);white-space:normal;line-height:1.35;text-align:center;
+  padding:5px 9px;border-radius:999px;border:1px solid rgba(240,162,46,.45);background:var(--amber-soft);
+}
+.recoempty{
+  margin:10px 4px 0;padding:14px 12px;border-radius:12px;text-align:center;
+  border:1px dashed var(--line);font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all;
+}
+.recohide{display:none!important}
 .corner-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .corner-nav::-webkit-scrollbar{display:none}
 .cnav{
@@ -2497,8 +2537,8 @@ body.pact-lock{overflow:hidden}
 .pc-blob.c3{width:76px;height:76px;right:2px;bottom:-32px;background:radial-gradient(circle at 46% 46%,#FFE7A4,#FFF7DC 72%,rgba(255,247,220,0))}
 .pc-spk{position:absolute;z-index:0;pointer-events:none;background:#FFFFFF;opacity:.85;
   clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%)}
-.pc-spk.s1{width:16px;height:16px;right:16px;top:52px}
-.pc-spk.s2{width:9px;height:9px;right:30px;top:66px;opacity:.65}
+.pc-spk.s1{width:16px;height:16px;right:22px;bottom:38px}
+.pc-spk.s2{width:9px;height:9px;right:40px;bottom:56px;opacity:.65}
 .pc-spk.s3{width:11px;height:11px;left:14px;bottom:66px;opacity:.55}
 .pc-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pc-eb{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;
@@ -2511,7 +2551,9 @@ body.pact-lock{overflow:hidden}
   font-family:"Jua","Black Han Sans",var(--font-head);font-size:22px;font-weight:400;color:#3B3348;line-height:1.15;letter-spacing:-.01em}
 .pc-title i{font-style:normal;font-size:17px;line-height:1}
 .pcard-decl{position:relative;z-index:1;margin:10px 0 0;text-align:center;font-size:11px;line-height:1.5;color:#5F5364;word-break:keep-all}
-.pcard-decl .pname{font-family:"Jua","Black Han Sans",var(--font-head);font-size:27px;font-weight:400;color:#3B3348;letter-spacing:-.01em}
+.pcard-decl .pname{font-family:"Jua","Black Han Sans",var(--font-head);font-size:27px;font-weight:400;color:#3B3348;letter-spacing:-.01em;line-height:1.1}
+.pcard-decl .pname.mid{font-size:22px}
+.pcard-decl .pname.small{font-size:17px}
 .pcard-decl .pnm{font-size:11px;font-weight:700;color:#8B7E92}
 .pcard-decl .pdts{display:block;margin-top:1px;font-family:var(--font-body);font-size:10px;font-weight:700;color:#C85D45;letter-spacing:.01em}
 .pcard-decl .pdts em{font-style:normal;color:#B4553F}
@@ -2527,18 +2569,18 @@ body.pact-lock{overflow:hidden}
 .pcard-clause b{color:#E0644A;font-weight:800}
 .pcard-bubemo{position:absolute;right:13px;bottom:7px;z-index:2;font-size:23px;line-height:1;
   transform:rotate(-8deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(160,100,80,.28))}
-.pcard-body{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:12px}
-.pcard-vow{flex:1 1 auto;min-width:0;font-family:"Gaegu","Nanum Pen",var(--font-body);font-size:14.5px;line-height:1.4;color:#6A5D74;word-break:keep-all}
+.pcard-body{position:relative;z-index:1;margin-top:15px;padding:0 8px 2px;text-align:center}
+.pcard-vow{margin:0;font-family:"Gaegu","Nanum Pen",var(--font-body);font-size:14.5px;line-height:1.45;color:#6A5D74;word-break:keep-all;text-wrap:balance}
 .pcard-vow::before{content:"\201C"}
 .pcard-vow::after{content:"\201D"}
-.pcard-stamp{position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;
+.pcard-stamp{position:absolute;z-index:3;right:11px;top:42px;width:52px;height:52px;border-radius:50%;display:grid;place-content:center;
   text-align:center;transform:rotate(-8deg);color:#fff;line-height:1.02;
   background:radial-gradient(circle at 34% 28%,#FFD3A2 0%,#F58B70 55%,#E4685A 100%);
-  box-shadow:0 10px 20px -10px rgba(226,104,86,.9), inset 0 -2px 6px -3px rgba(150,50,40,.45);
+  box-shadow:0 7px 14px -8px rgba(226,104,86,.9), inset 0 -1px 4px -2px rgba(150,50,40,.45);
   font-family:"Jua","Black Han Sans",var(--font-head)}
-.pcard-stamp::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.78)}
-.pcard-stamp b{position:relative;display:block;font-size:8.5px;font-weight:400;letter-spacing:.03em}
-.pcard-stamp span{position:relative;display:block;font-size:16px}
+.pcard-stamp::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.2px dashed rgba(255,255,255,.8)}
+.pcard-stamp b{position:relative;display:block;font-size:6.6px;font-weight:400;letter-spacing:.02em}
+.pcard-stamp span{position:relative;display:block;font-size:12.4px}
 .pcard-stamp span::after{content:"!"}
 .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 5px 9px}
 .pc-cap{display:flex;align-items:baseline;gap:1px;font-family:"Gaegu","Nanum Pen",var(--font-body);
@@ -2919,7 +2961,19 @@ body.pact-lock{overflow:hidden}
         <p class="lead">30일부터 4년까지, 각자의 속도로 술을 놓아준 사람들의 후기와 다큐·전문가 이야기, 하루씩 쌓아온 금주 기록까지 한자리에 모았어요.</p>
       </div>
 
-      <div class="corner-nav" role="tablist" aria-label="중독탈출기 목차">
+      <div class="recosearch">
+        <span class="rsic" aria-hidden="true">🔎</span>
+        <input id="recoSearch" type="text" inputmode="search" autocomplete="off"
+          placeholder="영상 · 다큐 · 전문가 · 책 검색 (예: 불면, 뇌, 회고록)" aria-label="중독탈출기 검색">
+        <button type="button" class="rsclear" id="recoSearchClear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="recosum" id="recoSummary" hidden>
+        <span class="rscount" id="recoCount">검색 결과 0건</span>
+        <a class="recyt" id="recoYtMore" href="https://www.youtube.com/results?search_query=%EA%B8%88%EC%A3%BC" target="_blank" rel="noopener">🔎 유튜브에서 더 찾기</a>
+      </div>
+      <p class="recoempty" id="recoEmpty" hidden>걸린 항목이 없어요. 다른 낱말로 찾아보거나, 아래 유튜브 검색으로 이어가 보세요.</p>
+
+      <div class="corner-nav" id="recoNav" role="tablist" aria-label="중독탈출기 목차">
         <button class="cnav on" type="button" data-jump="recoQuit" role="tab" aria-selected="true"><b>금주 후기</b><span>7편</span></button>
         <button class="cnav" type="button" data-jump="recoDoc" role="tab" aria-selected="false"><b>다큐</b><span>5편</span></button>
         <button class="cnav" type="button" data-jump="recoExp" role="tab" aria-selected="false"><b>전문가</b><span>5편</span></button>
@@ -2931,9 +2985,9 @@ body.pact-lock{overflow:hidden}
         <h2><span class="ic" aria-hidden="true">🎤</span>유튜버들의 금주 후기</h2>
         <p>한 달을 끊어본 도전부터 4년을 이어온 기록까지, 그리고 365일을 하루씩 채운 타임오너의 시리즈까지. 채널도 방식도 다르지만 결론은 비슷해요 — 끊으니 몸과 하루가 달라졌다고.</p>
       </div>
-      <p class="reconote">제목과 채널명을 YouTube에서 직접 확인한 실제 영상만 담았어요. 카드를 누르면 YouTube로 열립니다.</p>
+      <p class="reconote" id="recoQuitNote">제목과 채널명을 YouTube에서 직접 확인한 실제 영상만 담았어요. 카드를 누르면 YouTube로 열립니다.</p>
 
-      <div class="rlist">
+      <div class="rlist" id="recoQuitList">
         <article class="rcard srs" id="recoSeries">
           <div class="rtop"><span class="rbadge srs">시리즈</span><span class="rchan">타임오너</span><span class="rtime">9편 · 1~365일차</span></div>
           <p class="rtitle">(시리즈) 타임오너 · 365일 일일금주영상</p>
@@ -3149,9 +3203,9 @@ body.pact-lock{overflow:hidden}
         <h2><span class="ic" aria-hidden="true">🎬</span>함께 보면 좋은 금주·치료 다큐</h2>
         <p>금주 후기 영상과 함께 보면 좋은, 술과 중독을 더 깊이 다룬 방송 다큐를 골랐어요. 시간 날 때 한 편씩 보면 좋아요.</p>
       </div>
-      <p class="reconote">제목과 채널을 YouTube에서 직접 확인한 실제 영상만 담았어요. 누르면 YouTube로 열립니다.</p>
+      <p class="reconote" id="recoDocNote">제목과 채널을 YouTube에서 직접 확인한 실제 영상만 담았어요. 누르면 YouTube로 열립니다.</p>
 
-      <div class="rlist">
+      <div class="rlist" id="recoDocList">
         <article class="rcard">
           <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span><span class="rtime">37분 · 2024.06.12</span></div>
           <p class="rtitle">알코올 중독, 낙인 대신 회복의 기회가 필요한 사람들 <em>(중독 3부작 1부 · 질병코드 F10)</em></p>
@@ -3193,9 +3247,9 @@ body.pact-lock{overflow:hidden}
         <h2><span class="ic" aria-hidden="true">🩺</span>의사·전문가에게 듣기</h2>
         <p>정신건강의학과 전문의와 대학병원이 직접 설명하는 영상만 모았어요. 금단 증상, 불면, 가족 대처, 재발까지.</p>
       </div>
-      <p class="reconote">의사·기관 이름과 영상 제목은 YouTube에서 확인한 그대로 적었어요. 진단과 처방은 꼭 진료로 확인해 주세요.</p>
+      <p class="reconote" id="recoExpNote">의사·기관 이름과 영상 제목은 YouTube에서 확인한 그대로 적었어요. 진단과 처방은 꼭 진료로 확인해 주세요.</p>
 
-      <div class="rlist">
+      <div class="rlist" id="recoExpList">
         <article class="rcard exp">
           <div class="rtop"><span class="rbadge">의사</span><span class="rchan">YTN 메디컬 인사이트 · 한양대병원 정신건강의학과 노성원 교수</span><span class="rtime">28분</span></div>
           <p class="rtitle">정신건강의학과 전문의가 알려주는 ‘알코올 의존증’의 모든 것</p>
@@ -3241,7 +3295,7 @@ body.pact-lock{overflow:hidden}
         <p>영상보다 조용히 읽고 싶은 날에. 중독치료 · 마음치료 · 금주 주제로 여섯 권을 골랐어요.</p>
       </div>
 
-      <div class="bklist">
+      <div class="bklist" id="recoBookList">
         <article class="bkcard">
           <span class="bktag t1">중독치료</span>
           <p class="bktitle">슬슬 술 끊을까 생각할 때 읽는 책</p>
@@ -3289,7 +3343,7 @@ body.pact-lock{overflow:hidden}
         </article>
       </div>
 
-      <p class="reconote">서점 링크는 예스24 · 교보문고 · A.A. 한국 안내 페이지로 이어집니다. 판매처와 가격은 달라질 수 있어요.</p>
+      <p class="reconote" id="recoBookNote">서점 링크는 예스24 · 교보문고 · A.A. 한국 안내 페이지로 이어집니다. 판매처와 가격은 달라질 수 있어요.</p>
     </section>
 
     <!-- ======================= 함께 · 응원광장 ======================= -->
@@ -3490,31 +3544,54 @@ body.pact-lock{overflow:hidden}
           <a class="callnum" href="https://www.aakorea.org/">aakorea.org</a>
         </div>
 
-        <div class="subh">부산 중독관리통합지원센터</div>
-        <p class="subnote">무료 상담 · 가족 상담 · 가정방문까지. 다른 지역은 1577-0199에서 가까운 센터를 안내받을 수 있어요.</p>
+        <div class="subh">전국 중독관리통합지원센터</div>
+        <p class="subnote">전국 모든 시·군·구에 있어요. 무료 상담 · 가족 상담 · 가정방문까지. 사는 지역을 고르면 가까운 센터를 지도에서 바로 찾아드려요.</p>
 
-        <div class="hcard">
-          <div class="htop"><span class="hname">부산 중독관리통합지원센터</span><span class="hregion">부산 서구</span></div>
-          <p class="haddr">부산광역시 서구 구덕로 179, 융합의학연구동 2층 · 평일 09:00~18:00</p>
+        <div class="sidochips" id="sidoChips" role="group" aria-label="시·도 선택"></div>
+
+        <div class="regionline">
+          <span>동네</span>
+          <input id="regionInput" type="text" inputmode="text" placeholder="예: 서울 강남구, 대구 수성구" aria-label="지역 입력">
+        </div>
+        <button class="locbtn" id="locBtn" type="button">📍 현재 위치로 찾기</button>
+        <p class="lochint" id="locHint">지역을 선택하면 가까운 센터를 찾아드려요.</p>
+        <p class="lochint locpriv">위치 버튼은 누를 때만 확인하고, 위치는 저장하지 않아요.</p>
+
+        <div class="hcard centerfind">
+          <div class="htop"><span class="hname" id="centerTitle">중독관리통합지원센터</span><span class="hregion" id="centerRegion">전국</span></div>
+          <p class="haddr" id="centerDesc">지역을 고르면 그 지역 센터를 지도에서 바로 찾아드려요. 상담은 무료이고, 원하면 1577-0199에서도 가까운 센터를 안내해 줍니다.</p>
           <div class="hacts">
-            <a class="tel" href="tel:0512467574">051-246-7574</a>
-            <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+            <a id="aNavCenter" href="https://map.naver.com/p/search/%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">네이버 지도</a>
+            <a id="aKakCenter" href="https://map.kakao.com/link/search/%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">카카오맵</a>
+            <a class="tel" href="tel:15770199">1577-0199</a>
           </div>
         </div>
-        <div class="hcard">
-          <div class="htop"><span class="hname">사상구 중독관리통합지원센터</span><span class="hregion">부산 사상구</span></div>
-          <p class="haddr">부산광역시 사상구 가야대로 196번길 51, 3층 (학장동, 다누림센터)</p>
-          <div class="hacts">
-            <a class="tel" href="tel:0519881191">051-988-1191</a>
-            <a href="https://map.naver.com/p/search/%EC%82%AC%EC%83%81%EA%B5%AC%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+
+        <div class="busancards" id="busanCards" hidden>
+          <p class="busannote">부산에서 확인된 센터 3곳이에요. 다른 시·군·구는 위 지도 검색이나 1577-0199로 확인해 주세요.</p>
+          <div class="hcard">
+            <div class="htop"><span class="hname">부산 중독관리통합지원센터</span><span class="hregion">부산 서구</span></div>
+            <p class="haddr">부산광역시 서구 구덕로 179, 융합의학연구동 2층 · 평일 09:00~18:00</p>
+            <div class="hacts">
+              <a class="tel" href="tel:0512467574">051-246-7574</a>
+              <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+            </div>
           </div>
-        </div>
-        <div class="hcard">
-          <div class="htop"><span class="hname">해운대구 중독관리통합지원센터</span><span class="hregion">부산 해운대구</span></div>
-          <p class="haddr">부산광역시 해운대구 반송로 853, 반송보건지소 1층</p>
-          <div class="hacts">
-            <a class="tel" href="tel:0515451172">051-545-1172</a>
-            <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+          <div class="hcard">
+            <div class="htop"><span class="hname">사상구 중독관리통합지원센터</span><span class="hregion">부산 사상구</span></div>
+            <p class="haddr">부산광역시 사상구 가야대로 196번길 51, 3층 (학장동, 다누림센터)</p>
+            <div class="hacts">
+              <a class="tel" href="tel:0519881191">051-988-1191</a>
+              <a href="https://map.naver.com/p/search/%EC%82%AC%EC%83%81%EA%B5%AC%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+            </div>
+          </div>
+          <div class="hcard">
+            <div class="htop"><span class="hname">해운대구 중독관리통합지원센터</span><span class="hregion">부산 해운대구</span></div>
+            <p class="haddr">부산광역시 해운대구 반송로 853, 반송보건지소 1층</p>
+            <div class="hacts">
+              <a class="tel" href="tel:0515451172">051-545-1172</a>
+              <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">지도에서 보기</a>
+            </div>
           </div>
         </div>
 
@@ -3586,23 +3663,9 @@ body.pact-lock{overflow:hidden}
           </div>
         </div>
 
-        <div class="subh">가까운 곳 찾기</div>
-        <p class="subnote">지역을 입력하거나 현재 위치를 쓰면, 네이버 지도·카카오맵에서 바로 검색해요.</p>
+        <div class="subh">병원·의원 찾기</div>
+        <p class="subnote">위에서 고른 지역이나 현재 위치를 기준으로, 네이버 지도·카카오맵에서 바로 검색해요.</p>
 
-        <div class="regionline">
-          <span>지역</span>
-          <input id="regionInput" type="text" inputmode="text" placeholder="예: 부산 금정구" aria-label="지역 입력">
-        </div>
-        <button class="locbtn" id="locBtn">📍 현재 위치로 찾기</button>
-        <p class="lochint" id="locHint">버튼을 누를 때만 위치를 확인해요. 위치는 저장하지 않아요.</p>
-
-        <div class="starget">
-          <b>중독관리통합지원센터</b>
-          <div class="smap">
-            <a id="aNavCenter" href="https://map.naver.com/p/search/%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">네이버 지도</a>
-            <a id="aKakCenter" href="https://map.kakao.com/link/search/%EC%A4%91%EB%8F%85%EA%B4%80%EB%A6%AC%ED%86%B5%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">카카오맵</a>
-          </div>
-        </div>
         <div class="starget">
           <b>알코올 질환 전문병원</b>
           <div class="smap">
@@ -3618,7 +3681,7 @@ body.pact-lock{overflow:hidden}
           </div>
         </div>
 
-        <p class="fine">기관 정보 출처: 보건복지부 지정 전문병원 현황(2026), 중독바로알기(bgnmh.go.kr), 부산중독관리통합지원센터, A.A. 한국. 주소·전화·지정 상태는 바뀔 수 있어 방문 전 확인을 권해요. 응급 상황이면 119에 먼저 연락하세요.</p>
+        <p class="fine">기관 정보 출처: 보건복지부 지정 전문병원 현황(2026), 중독바로알기(bgnmh.go.kr), A.A. 한국, 정신건강 위기상담전화 1577-0199. 주소·전화·지정 상태는 바뀔 수 있으니 방문 전에 확인하길 권해요. 응급 상황이면 119에 먼저 연락하세요.</p>
       </div>
     </section>
 
@@ -3897,6 +3960,7 @@ body.pact-lock{overflow:hidden}
             <span class="pc-eb">☀️ TIME OWNER · 365</span>
             <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
           </div>
+          <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
           <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
           <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
           <div class="pcard-bub">
@@ -3906,7 +3970,6 @@ body.pact-lock{overflow:hidden}
           </div>
           <div class="pcard-body">
             <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
-            <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
           </div>
         </div>
         <div class="pc-foot">
@@ -5048,6 +5111,162 @@ body.pact-lock{overflow:hidden}
     if (!pickedDay) $('#vSub').textContent = '1일차 기록부터 보세요. 칩을 누르면 그 일차의 영상으로 바뀝니다.';
   }
 
+  /* ---------- 중독탈출기: 목록 렌더 · 검색 · contents.json ---------- */
+  var RECO_SECTIONS = [
+    { head: 'recoQuit', note: 'recoQuitNote', list: 'recoQuitList' },
+    { head: 'recoDoc', note: 'recoDocNote', list: 'recoDocList' },
+    { head: 'recoExp', note: 'recoExpNote', list: 'recoExpList' },
+    { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList' }
+  ];
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  function recoReviewHTML(c, cls){
+    var t = esc(c.title || '') + (c.titleEm ? ' <em>' + esc(c.titleEm) + '</em>' : '');
+    return '<article class="rcard' + (cls ? ' ' + cls : '') + '">'
+      + '<div class="rtop"><span class="rbadge">' + esc(c.badge || '') + '</span><span class="rchan">' + esc(c.channel || '') + '</span><span class="rtime">' + esc(c.time || '') + '</span></div>'
+      + '<p class="rtitle">' + t + '</p>'
+      + '<p class="rwhy">' + (c.whyHtml || esc(c.why || '')) + '</p>'
+      + (c.url ? '<a class="rlink" href="' + esc(c.url) + '">▶ 유튜브에서 보기</a>' : '')
+      + '</article>';
+  }
+  function recoBookHTML(b){
+    var t = esc(b.title || '') + (b.titleEm ? ' <em>' + esc(b.titleEm) + '</em>' : '');
+    return '<article class="bkcard">'
+      + '<span class="bktag ' + esc(b.tagClass || 't1') + '">' + esc(b.tag || '') + '</span>'
+      + '<p class="bktitle">' + t + '</p>'
+      + '<p class="bkauthor">' + esc(b.author || '') + '</p>'
+      + '<p class="bkwhy">' + esc(b.why || '') + '</p>'
+      + (b.url ? '<a class="rlink bklink" href="' + esc(b.url) + '">' + esc(b.linkText || '자세히 보기') + '</a>' : '')
+      + '</article>';
+  }
+  function recoVcardHTML(v){
+    var day = Number(v.day) || 1;
+    return '<article class="vcard" data-day="' + day + '" data-level="' + (Number(v.level) || 3) + '" data-short="' + esc(v.short || day + '일') + '">'
+      + '<span class="vflag">실제 영상 · ' + day + '일차</span>'
+      + '<a class="vthumb" href="' + esc(v.thumbHref || v.url || '#') + '" aria-label="타임오너 Day ' + day + ' 영상 열기">'
+      + '<span class="rec"><i></i>' + esc(v.rec || ('REC · D+' + day)) + '</span>'
+      + '<span class="ofnum">' + esc(v.ofnum || '') + '</span>'
+      + '<span class="big">' + esc(v.big || String(day)) + '</span>'
+      + '<span class="vplay" aria-hidden="true">' + PLAY + '</span>'
+      + '</a>'
+      + '<div class="vbody">'
+      + '<div class="vrow"><span class="vdaylbl">' + esc(v.dayLabel || day + '일차') + '</span><span class="vcat">' + esc(v.cat || '') + '</span></div>'
+      + '<p class="vreal">' + esc(v.real || '') + '</p>'
+      + '<p class="vquote">' + esc(v.quote || '') + '</p>'
+      + '<div class="tipbox"><span class="lb">오늘 해볼 것</span><p>' + esc(v.tip || '') + '</p></div>'
+      + '<a class="vlink" href="' + esc(v.url || '#') + '"><span>' + esc(v.linkText || ('타임오너 Day ' + day + ' 영상 보기')) + ' <small>· ' + esc(v.duration || 'YouTube') + '</small></span>' + ARROW + '</a>'
+      + '</div></article>';
+  }
+  function recoApply(d){
+    var i, html;
+    if (d.series && d.series.length){
+      var box = $('#cards');
+      if (box){
+        html = '';
+        for (i = 0; i < d.series.length; i++) html += recoVcardHTML(d.series[i]);
+        box.innerHTML = html;
+        cards = $$('.vcard');
+        cardDays = cards.map(function(c){ return Number(c.getAttribute('data-day')); });
+        buildStrip();
+        renderVideos();
+      }
+    }
+    if (d.reviews && d.reviews.length){
+      var rl = $('#recoQuitList');
+      if (rl){
+        var srs = document.getElementById('recoSeries');
+        html = '';
+        for (i = 0; i < d.reviews.length; i++) html += recoReviewHTML(d.reviews[i], 'q');
+        rl.innerHTML = html;
+        if (srs) rl.insertBefore(srs, rl.firstChild);
+      }
+    }
+    if (d.docs && d.docs.length){
+      var dl = $('#recoDocList');
+      if (dl){
+        html = '';
+        for (i = 0; i < d.docs.length; i++) html += recoReviewHTML(d.docs[i], '');
+        dl.innerHTML = html;
+      }
+    }
+    if (d.experts && d.experts.length){
+      var el = $('#recoExpList');
+      if (el){
+        html = '';
+        for (i = 0; i < d.experts.length; i++) html += recoReviewHTML(d.experts[i], 'exp');
+        el.innerHTML = html;
+      }
+    }
+    if (d.books && d.books.length){
+      var bl = $('#recoBookList');
+      if (bl){
+        html = '';
+        for (i = 0; i < d.books.length; i++) html += recoBookHTML(d.books[i]);
+        bl.innerHTML = html;
+      }
+    }
+  }
+  function recoQuery(){
+    var el = $('#recoSearch');
+    return String((el && el.value) || '').replace(/^\s+|\s+$/g, '');
+  }
+  function recoFilter(){
+    var q = recoQuery().toLowerCase();
+    var total = 0, i, j;
+    for (i = 0; i < RECO_SECTIONS.length; i++){
+      var s = RECO_SECTIONS[i];
+      var list = document.getElementById(s.list);
+      var items = list ? $$('.rcard, .bkcard', list) : [];
+      var hit = 0;
+      for (j = 0; j < items.length; j++){
+        var card = items[j];
+        var ok = !q || String(card.textContent || '').toLowerCase().indexOf(q) >= 0;
+        card.classList.toggle('recohide', !ok);
+        if (ok) hit++;
+      }
+      total += hit;
+      var show = !q || hit > 0;
+      var head = document.getElementById(s.head);
+      var note = s.note ? document.getElementById(s.note) : null;
+      if (head) head.classList.toggle('recohide', !show);
+      if (note) note.classList.toggle('recohide', !show);
+      if (list) list.classList.toggle('recohide', !show);
+    }
+    var sum = $('#recoSummary'), cnt = $('#recoCount'), empty = $('#recoEmpty'), yt = $('#recoYtMore'), clr = $('#recoSearchClear');
+    if (cnt) cnt.textContent = '검색 결과 ' + total + '건';
+    if (sum) sum.hidden = !q;
+    if (empty) empty.hidden = !(q && total === 0);
+    if (clr) clr.hidden = !q;
+    var nav = $('#recoNav');
+    if (nav) nav.classList.toggle('recohide', !!q);
+    if (yt && q){
+      var term = recoQuery();
+      yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term + ' 금주');
+      yt.textContent = '🔎 유튜브에서 "' + term + ' 금주" 더 찾아보기';
+    }
+  }
+  function recoLoad(){
+    if (typeof fetch !== 'function') return;
+    try {
+      fetch('./contents.json', { cache: 'no-store' }).then(function(r){
+        return (r && r.ok) ? r.json() : null;
+      }).then(function(d){
+        if (!d || typeof d !== 'object') return;
+        if (!d.reviews && !d.series && !d.docs && !d.experts && !d.books) return;
+        recoApply(d);
+        recoFilter();
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  if ($('#recoSearch')){
+    $('#recoSearch').addEventListener('input', recoFilter);
+    $('#recoSearchClear').addEventListener('click', function(){
+      var el = $('#recoSearch');
+      if (el){ el.value = ''; recoFilter(); try { el.focus(); } catch (e) {} }
+    });
+  }
+  recoLoad();
+
   /* ---------- SOS ---------- */
   var sos = { endAt: 0, dur: 600, timer: null, tipIdx: -1, away: false };
   var RING = 2 * Math.PI * 88;
@@ -6169,13 +6388,50 @@ body.pact-lock{overflow:hidden}
 
   /* ---------- 가까운 곳 찾기 ---------- */
   var locCoords = null;
+  var SIDO = ['서울','경기','인천','부산','대구','대전','광주','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
+  var sidoSel = '';
   var MAP_TARGETS = [
     { key: 'Center', q: '중독관리통합지원센터' },
     { key: 'Hosp', q: '알코올 질환 전문병원' },
     { key: 'Clinic', q: '정신건강의학과' }
   ];
+  function regionNow(){
+    var el = $('#regionInput');
+    return String((el && el.value) || '').replace(/^\s+|\s+$/g, '');
+  }
+  function buildSidoChips(){
+    var box = $('#sidoChips');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < SIDO.length; i++){
+      html += '<button class="sidochip" type="button" data-sido="' + SIDO[i] + '" aria-pressed="false">' + SIDO[i] + '</button>';
+    }
+    box.innerHTML = html;
+  }
+  function sidoSync(){
+    $$('#sidoChips [data-sido]').forEach(function(b){
+      var on = b.getAttribute('data-sido') === sidoSel;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function centerPaint(region){
+    var title = $('#centerTitle'), badge = $('#centerRegion'), desc = $('#centerDesc'), cards = $('#busanCards');
+    var isBusan = /^부산/.test(region);
+    if (title) title.textContent = (region ? region + ' ' : '') + '중독관리통합지원센터';
+    if (badge) badge.textContent = region || '전국';
+    if (desc){
+      if (!region) desc.textContent = '지역을 고르면 그 지역 센터를 지도에서 바로 찾아드려요. 상담은 무료이고, 원하면 1577-0199에서도 가까운 센터를 안내해 줍니다.';
+      else desc.textContent = '‘' + region + '’에서 가까운 센터를 지도에서 바로 찾아드려요. 상담은 무료이고, 1577-0199에서도 안내받을 수 있어요.';
+    }
+    if (cards) cards.hidden = !isBusan;
+  }
   function mapLinks(){
-    var region = String($('#regionInput').value || '').replace(/^\s+|\s+$/g, '');
+    var region = regionNow();
+    sidoSel = '';
+    for (var s = 0; s < SIDO.length; s++){
+      if (region.indexOf(SIDO[s]) === 0){ sidoSel = SIDO[s]; break; }
+    }
     for (var i = 0; i < MAP_TARGETS.length; i++){
       var t = MAP_TARGETS[i];
       var q = (region ? region + ' ' : '') + t.q;
@@ -6186,11 +6442,26 @@ body.pact-lock{overflow:hidden}
       if (a1) a1.setAttribute('href', nav);
       if (a2) a2.setAttribute('href', kak);
     }
+    sidoSync();
+    centerPaint(region);
     var hint = $('#locHint');
-    if (region) hint.textContent = '‘' + region + '’ 기준으로 지도 검색을 준비했어요.';
-    hint.className = 'lochint' + (region || locCoords ? ' ok' : '');
+    if (hint){
+      if (region) hint.textContent = '‘' + region + '’ 기준으로 지도 검색을 준비했어요.';
+      else if (!locCoords) hint.textContent = '지역을 선택하면 가까운 센터를 찾아드려요.';
+      hint.className = 'lochint' + (region || locCoords ? ' ok' : '');
+    }
   }
+  buildSidoChips();
+  mapLinks();
   $('#regionInput').addEventListener('input', mapLinks);
+  $('#sidoChips').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-sido]') : null;
+    if (!b) return;
+    var s = b.getAttribute('data-sido');
+    var el = $('#regionInput');
+    if (el) el.value = (sidoSel === s) ? '' : s;
+    mapLinks();
+  });
   $('#locBtn').addEventListener('click', function(){
     var hint = $('#locHint');
     if (!navigator.geolocation){
@@ -7344,7 +7615,7 @@ body.pact-lock{overflow:hidden}
     }
     if (cxHas(s, ['병원', '치료', '약', '진단', '센터', '상담'])){
       return {
-        t: '판단은 진료로 확인하는 게 정확해요. 지금 상황을 보면 상담을 미룰 이유는 없습니다.\n\n· 1577-0199 (24시간, 무료) — 가까운 중독관리통합지원센터로 연결\n· 부산 중독관리통합지원센터 051-246-7574 (평일 09~18시)\n· 알코올 질환 전문병원은 진단·해독·재발방지 치료를 함께 봅니다\n\n상담은 끊겠다고 결심한 사람만 가는 곳이 아니에요. 얼마나 위험한지 확인하러 가는 곳입니다.',
+        t: '판단은 진료로 확인하는 게 정확해요. 지금 상황을 보면 상담을 미룰 이유는 없습니다.\n\n· 1577-0199 (24시간, 무료) — 가까운 중독관리통합지원센터로 연결\n· 거주지 시·군·구 중독관리통합지원센터 (무료·평일 09~18시, SOS·도움 탭에서 지역별 찾기)\n· 알코올 질환 전문병원은 진단·해독·재발방지 치료를 함께 봅니다\n\n상담은 끊겠다고 결심한 사람만 가는 곳이 아니에요. 얼마나 위험한지 확인하러 가는 곳입니다.',
         acts: [{ a: 'care', t: '🏥 기관·병원 바로 보기' }]
       };
     }
@@ -7801,6 +8072,12 @@ body.pact-lock{overflow:hidden}
     if (/노래|춤|영상|사진/.test(t)) return '🎤';
     return '😅';
   }
+  function pactNameSize(name){
+    var n = String(name || '○○').replace(/\s+/g, ' ').trim().length;
+    if (n >= 8) return ' small';   // 12자까지: 우상단 스탬프와 겹치지 않게 작게
+    if (n >= 5) return ' mid';
+    return '';
+  }
   function pactPaintCard(c){
     var cert = pactEl('pactCardCert');
     if (cert) cert.textContent = 'NO. ' + pactCertLabel(c);
@@ -7810,7 +8087,7 @@ body.pact-lock{overflow:hidden}
     if (chal) chal.textContent = '🎉 ' + c.days + '일 금주 챌린지';
     var decl = pactEl('pactCardDecl');
     if (decl){
-      decl.innerHTML = '<span class="pname">' + esc(c.challenger || '○○') + '</span> <span class="pnm">님은</span>'
+      decl.innerHTML = '<span class="pname' + pactNameSize(c.challenger) + '">' + esc(c.challenger || '○○') + '</span> <span class="pnm">님은</span>'
         + '<span class="pdts">' + L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' <em>(' + c.days + '일)</em></span>'
         + '<b>금주합니다!</b>';
     }
@@ -8088,8 +8365,8 @@ body.pact-lock{overflow:hidden}
     var bl3 = g.createRadialGradient(PX + PW * .68, PY + PH + 10, 10, PX + PW * .68, PY + PH + 10, 380);
     bl3.addColorStop(0, 'rgba(255,229,155,.7)'); bl3.addColorStop(1, 'rgba(255,240,196,0)');
     g.fillStyle = bl3; g.fillRect(PX, PY, PW, PH);
-    pactSpark(g, PX + PW - 168, PY + 132, 26, '#FFFFFF', .9);
-    pactSpark(g, PX + PW - 130, PY + 132, 12, '#FFFFFF', .7);
+    pactSpark(g, PX + PW - 84, PY + 142, 22, '#FFFFFF', .9);
+    pactSpark(g, PX + PW - 118, PY + 96, 11, '#FFFFFF', .62);
     pactSpark(g, PX + 96, PY + 316, 15, '#FFFFFF', .55);
     pactSpark(g, PX + PW - 96, PY + PH - 250, 18, '#FFFFFF', .55);
     g.restore();
@@ -8175,26 +8452,29 @@ body.pact-lock{overflow:hidden}
     g.restore();
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
 
-    /* 7) 각오 한마디 + 스탬프 */
-    var vy = by + bh + 64;
+    /* 7) 각오 한마디 — 카드 하단 가운데, 넓게 */
+    var vy = by + bh + 66;
     hand(46, '#6A5D74');
-    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 600);
+    g.textAlign = 'center';
+    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 780);
     if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
-    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], CX, vy + i * 48);
+    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], MID, vy + i * 48);
+    g.textAlign = 'left';
 
+    /* 7-1) 오늘부터 1일! 스탬프 — 상단 오른쪽, 🎉 챌린지 배지 바로 아래 */
     g.save();
-    g.translate(868, PY + 946); g.rotate(-8 * Math.PI / 180);
-    g.shadowColor = 'rgba(226,104,86,.45)'; g.shadowBlur = 26; g.shadowOffsetY = 10;
-    g.beginPath(); g.arc(0, 0, 102, 0, Math.PI * 2);
-    var sg = g.createRadialGradient(-36, -42, 8, 0, 0, 122);
+    g.translate(870, PY + 196); g.rotate(-8 * Math.PI / 180);
+    g.shadowColor = 'rgba(226,104,86,.42)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
+    g.beginPath(); g.arc(0, 0, 72, 0, Math.PI * 2);
+    var sg = g.createRadialGradient(-25, -30, 6, 0, 0, 88);
     sg.addColorStop(0, '#FFD3A2'); sg.addColorStop(.55, '#F58B70'); sg.addColorStop(1, '#E4685A');
     g.fillStyle = sg; g.fill();
     g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
-    g.beginPath(); g.arc(0, 0, 86, 0, Math.PI * 2);
-    g.setLineDash([13, 9]); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(0, 0, 60, 0, Math.PI * 2);
+    g.setLineDash([9, 7]); g.strokeStyle = 'rgba(255,255,255,.82)'; g.lineWidth = 2.5; g.stroke(); g.setLineDash([]);
     g.textAlign = 'center';
-    disp(32, '#FFFAF6'); g.fillText('오늘부터', 0, -12);
-    disp(64, '#FFFFFF'); g.fillText('1일!', 0, 60);
+    disp(24, '#FFFAF6'); g.fillText('오늘부터', 0, -9);
+    disp(48, '#FFFFFF'); g.fillText('1일!', 0, 43);
     g.restore();
     pactSpark(g, PX + PW - 66, PY + PH - 268, 22, '#FFFFFF', .75);
 
