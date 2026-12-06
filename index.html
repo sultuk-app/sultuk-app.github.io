@@ -2395,6 +2395,173 @@ body.ny-lock{overflow:hidden}
 .nyg-msg{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--mint-2);word-break:keep-all}
 .nyg-msg.warn{color:#A8520A}
 .pttoast{z-index:120}
+
+/* ============ 금주 약속카드 (Witness Pledge) ============ */
+.pactban{
+  display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;
+  padding:14px 15px;border-radius:20px;text-align:left;position:relative;overflow:hidden;
+  border:1px solid rgba(240,162,46,.42);
+  background:
+    radial-gradient(120% 130% at 8% 0%, rgba(240,162,46,.20), transparent 58%),
+    linear-gradient(135deg,#FFFCF2 0%,#FFFFFF 58%,#F2FCF8 100%);
+  box-shadow:0 16px 32px -26px rgba(168,82,10,.55);
+}
+.pactban:active{transform:scale(.994)}
+.pactban::after{content:"";position:absolute;inset:5px;border-radius:15px;border:1px dashed rgba(240,162,46,.4);pointer-events:none;opacity:.9}
+.pactban-ic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(180deg,#FFE9B8,#FFD37A);box-shadow:inset 0 0 0 1px rgba(168,82,10,.18)}
+.pactban-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.pactban-k{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.16em;color:var(--amber-2);font-weight:600}
+.pactban-tx b{font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--ink);letter-spacing:.01em;line-height:1.25}
+.pactban-s{font-size:10px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.pactban-go{flex:none;padding:8px 13px;border-radius:999px;font-size:10.5px;font-weight:700;color:#4A2A04;
+  background:linear-gradient(180deg,#FFD98A,#F0A22E);box-shadow:0 8px 16px -12px rgba(240,162,46,.9)}
+.pactban.has{border-color:rgba(44,184,148,.48);
+  background:
+    radial-gradient(120% 130% at 8% 0%, rgba(44,184,148,.16), transparent 58%),
+    linear-gradient(135deg,#F7FFFC 0%,#FFFFFF 60%,#FFFAEE 100%)}
+.pactban.has .pactban-go{background:linear-gradient(180deg,#8FE6CC,#2CB894);color:#06392E;box-shadow:0 8px 16px -12px rgba(21,155,120,.9)}
+.pactban.has .pactban-ic{background:linear-gradient(180deg,#DFFBF1,#B6F0DE);box-shadow:inset 0 0 0 1px rgba(10,122,97,.2)}
+
+.pactjoin{margin-top:14px;border-radius:20px;padding:14px 15px;
+  border:1px solid rgba(44,184,148,.35);
+  background:
+    radial-gradient(120% 120% at 96% 0%, rgba(44,184,148,.16), transparent 60%),
+    linear-gradient(180deg,#FBFFFD,#FFFFFF 78%);
+  box-shadow:0 16px 32px -28px rgba(10,122,97,.5)}
+.pactjoin-top{display:flex;align-items:center;gap:8px}
+.pactjoin-top .eb{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.16em;color:var(--mint-2);font-weight:600}
+.pactjoin-top b{font-family:var(--font-head);font-size:15px;font-weight:400;line-height:1.2}
+.pactjoin p{margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.pactjoin-btn{display:block;width:100%;margin-top:11px;padding:12px;border-radius:14px;font-size:12.5px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,#3ACBA3,#159B78);box-shadow:0 12px 24px -16px rgba(21,155,120,.85)}
+.pactjoin-btn:active{transform:scale(.995)}
+.pactjoin-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.pactjoin-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:11px;
+  border:1px solid rgba(44,184,148,.28);background:rgba(255,255,255,.86);font-size:10.5px;color:var(--ink-2)}
+.pactjoin-item b{font-weight:700}
+.pactjoin-item em{font-style:normal;font-family:var(--font-mono);font-size:9px;color:var(--faint);letter-spacing:.02em}
+.pactjoin-item span.mid{margin-left:auto;flex:none;font-family:var(--font-mono);font-size:9.5px;color:var(--mint-2)}
+
+.pactwrap{position:fixed;inset:0;z-index:96;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,7,15,.58);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.pactwrap.on{opacity:1;pointer-events:auto}
+.pactsheet{width:100%;max-width:540px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg-2);border:1px solid var(--line-2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:12px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(18px);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.pactwrap.on .pactsheet{transform:none}
+.pacthead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pacthead .eb{font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;color:var(--faint);font-weight:600}
+.pacthead button{border:0;background:var(--panel);color:var(--muted);width:30px;height:30px;border-radius:50%;
+  font-size:14px;line-height:1;flex:none}
+.pactsheet h2{margin:8px 0 0;font-family:var(--font-head);font-size:19px;font-weight:400;color:var(--ink);letter-spacing:.01em;line-height:1.35}
+.pactlead{margin:7px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.pactlead b{color:var(--ink-2)}
+body.pact-lock{overflow:hidden}
+
+.pactform{margin-top:12px}
+.pfield{display:block;margin-top:13px}
+.pfield > .pk{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:.01em}
+.pk em{font-family:var(--font-mono);font-size:8.5px;font-style:normal;color:var(--faint);letter-spacing:.1em;font-weight:500}
+.pfield input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line-2);background:#fff;font-family:inherit;font-size:12.5px;color:var(--ink)}
+.pfield input:focus{outline:none;border-color:rgba(240,162,46,.6);box-shadow:0 0 0 3px rgba(240,162,46,.12)}
+.pfield input::placeholder{color:#9AA7B6}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.pchip{padding:7px 11px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.9);
+  font-size:11px;color:var(--ink-2);line-height:1.2;white-space:nowrap}
+.pchip:active{transform:scale(.97)}
+.pchip.on{background:linear-gradient(180deg,#FFF3D9,#FFE7B4);border-color:rgba(240,162,46,.7);color:#7A3C06;font-weight:700}
+.pchip.day.on{background:linear-gradient(180deg,#E7FBF4,#CFF5E8);border-color:rgba(44,184,148,.6);color:var(--mint-2)}
+.pnote{margin-top:6px;font-family:var(--font-mono);font-size:10px;color:var(--faint);letter-spacing:.02em}
+
+.pactprev{margin-top:15px}
+.pcard{position:relative;overflow:hidden;border-radius:18px;padding:15px 15px 13px;
+  border:1px solid rgba(240,162,46,.45);
+  background:
+    radial-gradient(90% 70% at 92% 4%, rgba(248,190,80,.32), transparent 62%),
+    radial-gradient(80% 60% at 0% 100%, rgba(44,184,148,.16), transparent 60%),
+    linear-gradient(180deg,#FFFCF3 0%,#FFFFFF 55%,#FFF8E8 100%);
+  box-shadow:0 18px 36px -30px rgba(168,82,10,.6)}
+.pcard::before{content:"";position:absolute;inset:7px;border-radius:12px;border:1px dashed rgba(240,162,46,.42);pointer-events:none}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.pcard-eb{font-family:var(--font-mono);font-size:8px;letter-spacing:.2em;color:var(--amber-2);font-weight:600}
+.pcard-cert{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.04em;color:var(--faint)}
+.pcard-title{margin-top:8px;font-family:var(--font-head);font-size:19px;font-weight:400;color:var(--ink);line-height:1.2;position:relative;z-index:1}
+.pcard-title em{display:block;margin-top:2px;font-style:normal;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.24em;color:var(--mint-2);font-weight:500}
+.pcard-issue{margin-top:3px;font-family:var(--font-mono);font-size:9px;color:var(--faint);letter-spacing:.02em;position:relative;z-index:1}
+.pcard-hr{height:1px;margin:10px 0 9px;background:linear-gradient(90deg,rgba(240,162,46,.5),rgba(240,162,46,0));position:relative;z-index:1}
+.pcard-decl{font-size:12px;line-height:1.65;color:var(--ink-2);word-break:keep-all;position:relative;z-index:1}
+.pcard-decl .pname{color:var(--ink);font-weight:700;border-bottom:1.5px solid rgba(240,162,46,.5)}
+.pcard-decl b{display:block;margin-top:2px;font-family:var(--font-head);font-size:20px;font-weight:400;color:var(--amber-deep);letter-spacing:.01em;line-height:1.2}
+.pcard-clause{margin-top:9px;padding:9px 10px;border-radius:11px;border:1px dashed rgba(44,184,148,.45);
+  background:rgba(44,184,148,.07);font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all;position:relative;z-index:1}
+.pcard-clause b{color:var(--mint-2)}
+.pcard-body{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative;z-index:1}
+.pcard-vow{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.pcard-vow::before{content:"\201C"}
+.pcard-vow::after{content:"\201D"}
+.pcard-stamp{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-content:center;gap:0;
+  text-align:center;transform:rotate(-9deg);border:2px solid rgba(224,106,68,.62);
+  box-shadow:inset 0 0 0 3px rgba(224,106,68,.14);color:#B04A2C;font-family:var(--font-head);line-height:1.05}
+.pcard-stamp b{font-size:9px;font-weight:400;letter-spacing:.02em;display:block}
+.pcard-stamp span{font-size:14.5px;display:block}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;
+  padding-top:9px;border-top:1px solid rgba(240,162,46,.22);font-family:var(--font-mono);
+  font-size:8px;letter-spacing:.06em;color:var(--faint);position:relative;z-index:1}
+.pcard-foot em{font-style:normal;color:var(--amber-2)}
+
+.pactacts{margin-top:13px;display:flex;flex-direction:column;gap:7px}
+.pactbtn{display:block;width:100%;padding:12px;border-radius:14px;font-size:12.5px;font-weight:700;
+  letter-spacing:.01em;text-align:center;line-height:1.3}
+.pactbtn:active{transform:scale(.995)}
+.pactbtn.solid{background:linear-gradient(180deg,#3ACBA3,#159B78);color:#fff;box-shadow:0 12px 24px -16px rgba(21,155,120,.85)}
+.pactbtn.amber{background:linear-gradient(180deg,#FFD98A,#F0A22E);color:#4A2A04;box-shadow:0 12px 24px -16px rgba(240,162,46,.9)}
+.pactbtn.line{background:rgba(44,184,148,.10);border:1px solid rgba(44,184,148,.4);color:var(--mint-2)}
+.pactbtn.ghost{background:var(--panel-2);border:1px solid var(--line-2);color:var(--ink-2);font-weight:600;font-size:11.5px}
+.pactrow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pacthint{margin:2px 0 0;font-size:10px;line-height:1.55;color:var(--faint);word-break:keep-all}
+.pactmsg{margin:8px 0 0;font-family:var(--font-body);font-size:10px;line-height:1.55;color:var(--mint-2);word-break:keep-all}
+.pactmsg.warn{color:#A8520A}
+.pactcopy{display:none;margin-top:8px;border:1px dashed var(--line-2);border-radius:12px;
+  background:rgba(255,255,255,.86);padding:9px 10px}
+.pactcopy.on{display:block}
+.pactcopy textarea{display:block;width:100%;border:0;background:transparent;resize:none;
+  font-family:var(--font-body);font-size:11px;line-height:1.6;color:var(--ink-2);min-height:96px;padding:0}
+.pactcopy textarea:focus{outline:none}
+.pactcopy span{display:block;margin-top:4px;font-size:9.5px;color:var(--faint)}
+
+.pactmine{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.pactmine-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pactmine-head b{font-size:12.5px;color:var(--ink);letter-spacing:.01em}
+.pactmine-head span{font-family:var(--font-mono);font-size:10px;color:var(--mint-2);letter-spacing:.04em}
+.pactmine-r{display:flex;align-items:center;gap:8px}
+.pactmine-r button{font-family:var(--font-body);font-size:10px;font-weight:700;color:var(--mint-2);
+  border:1px solid rgba(44,184,148,.4);background:rgba(44,184,148,.08);padding:5px 9px;border-radius:999px}
+.pactmine-row{display:flex;align-items:center;gap:7px}
+.mi-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pactmine-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.pactmine-item{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;text-align:left;padding:10px 11px;
+  border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.86)}
+.pactmine-item .mi-w{font-size:11.5px;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pactmine-item .mi-s{font-family:var(--font-mono);font-size:9px;color:var(--faint);letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pactmine-item .mi-d{margin-left:auto;flex:none;font-family:var(--font-mono);font-size:9.5px;color:var(--amber-2);
+  padding:3px 7px;border-radius:999px;background:rgba(240,162,46,.14)}
+.pactmine-del{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);
+  color:var(--faint);font-size:11px;display:grid;place-items:center;background:none}
+.pactmine-del.arm{width:auto;padding:0 9px;border-radius:999px;color:#B04A2C;border-color:rgba(224,106,68,.6);
+  background:rgba(224,106,68,.1);font-size:9.5px;font-weight:700}
+.pactempty{margin-top:8px;padding:14px;border:1px dashed var(--line-2);border-radius:12px;
+  text-align:center;font-size:10.5px;color:var(--faint);line-height:1.6}
+
+.pactimgwrap{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:18px;background:rgba(4,7,15,.72)}
+.pactimgwrap.on{display:grid}
+.pactimgbox{width:100%;max-width:400px;max-height:90vh;overflow-y:auto;border-radius:18px;background:#FFFDF7;
+  padding:12px;border:1px solid rgba(240,162,46,.5)}
+.pactimgbox img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.pactimgbox .pacthint{color:var(--muted)}
+.pactimg-acts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -2472,6 +2639,16 @@ body.ny-lock{overflow:hidden}
           </div>
         </div>
       </div>
+
+      <button class="pactban" id="pactBan" type="button" aria-label="금주 약속카드 만들기">
+        <span class="pactban-ic" aria-hidden="true">🤝</span>
+        <span class="pactban-tx">
+          <span class="pactban-k">WITNESS PLEDGE · 약속카드</span>
+          <b>금주 약속카드 만들기</b>
+          <span class="pactban-s" id="pactBanSub">가족·친구에게 먼저 약속하면, 흔들리는 밤이 달라져요</span>
+        </span>
+        <span class="pactban-go" id="pactBanGo">만들기</span>
+      </button>
 
       <button class="nyban" id="nyBan" type="button" aria-label="2027 새해 30일 금주 챌린지 열기">
         <span class="nyban-ic" aria-hidden="true">🎍</span>
@@ -3090,6 +3267,16 @@ body.ny-lock{overflow:hidden}
         <p class="lead">같은 시간을 건너는 사람들의 짧은 한 줄을 모았어요. 읽고, 공감하고, 나도 한 줄 남겨보세요.</p>
       </div>
 
+      <div class="pactjoin" id="pactJoin">
+        <div class="pactjoin-top">
+          <span class="eb">Together Pledge</span>
+          <b>🤝 금주 약속카드</b>
+        </div>
+        <p>혼자 다짐하면 흔들릴 때가 있어요. 와이프·친구·아이들에게 먼저 약속하고, 만든 카드를 카톡으로 보내보세요.</p>
+        <button class="pactjoin-btn" id="pactJoinBtn" type="button">🤝 금주 약속카드 만들기</button>
+        <div class="pactjoin-list" id="pactJoinList"></div>
+      </div>
+
       <div class="cmnotice" role="note" id="cmNotice">
         <span class="ic" aria-hidden="true">🕊️</span>
         <p><b>솔직히 먼저 알려드려요</b>현재는 시제품 화면이라 예시 이야기와 내가 쓴 글이 함께 보이며, 정식 앱 출시 시 실제 사용자들의 실시간 글이 연결됩니다.</p>
@@ -3620,6 +3807,101 @@ body.ny-lock{overflow:hidden}
     </div>
 
     <p class="nyhint" style="margin-top:14px">타임오너 시제품 · 예약과 인증 기록은 이 기기의 화면(localStorage)에만 저장됩니다. 결제·배송은 아직 열려 있지 않아요.</p>
+  </div>
+</div>
+
+<div class="pactwrap" id="pactWrap" aria-hidden="true">
+  <div class="pactsheet" role="dialog" aria-modal="true" aria-labelledby="pactTitle">
+    <div class="pacthead">
+      <span class="eb">WITNESS PLEDGE · 금주 약속카드</span>
+      <button id="pactClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <h2 id="pactTitle">🤝 금주 약속카드</h2>
+    <p class="pactlead">10초면 끝나요. 누군가에게 먼저 약속하면, 그 한 장이 흔들리는 밤을 잡아줍니다. 만든 카드는 <b>카톡으로 보내거나 이미지로 저장</b>할 수 있어요.</p>
+
+    <div class="pactform">
+      <label class="pfield">
+        <span class="pk">1 · 도전자 <em>NAME</em></span>
+        <input id="pactName" type="text" maxlength="12" autocomplete="nickname" placeholder="내 이름 또는 닉네임 (예: 현영)">
+      </label>
+
+      <div class="pfield">
+        <span class="pk">2 · 증인 (받는 분) <em>WITNESS</em></span>
+        <input id="pactWitness" type="text" maxlength="12" autocomplete="off" placeholder="약속을 받을 사람 (예: 와이프)">
+        <div class="pchips" id="pactWitnessChips" role="group" aria-label="증인 추천"></div>
+      </div>
+
+      <div class="pfield">
+        <span class="pk">3 · 도전 기간 <em>PERIOD</em></span>
+        <div class="pchips" id="pactDaysChips" role="group" aria-label="도전 기간 선택"></div>
+        <p class="pnote" id="pactPeriodNote">오늘부터 7일</p>
+      </div>
+
+      <div class="pfield">
+        <span class="pk">4 · 실패 시 벌칙 <em>FORFEIT</em></span>
+        <div class="pchips" id="pactForfeitChips" role="group" aria-label="벌칙 추천"></div>
+        <input id="pactForfeit" type="text" maxlength="20" autocomplete="off" placeholder="직접 입력 (예: 치킨, 커피 10잔)">
+      </div>
+
+      <div class="pfield">
+        <span class="pk">5 · 한마디 각오 <em>VOW</em></span>
+        <div class="pchips" id="pactVowChips" role="group" aria-label="각오 추천"></div>
+        <input id="pactVow" type="text" maxlength="40" autocomplete="off" placeholder="나만의 각오 한마디">
+      </div>
+    </div>
+
+    <div class="pactprev">
+      <div class="pcard" id="pactCard">
+        <div class="pcard-top">
+          <span class="pcard-eb">TIME OWNER · 365</span>
+          <span class="pcard-cert" id="pactCardCert">NO. TO-000000-0000</span>
+        </div>
+        <div class="pcard-title">금주 약속카드<em>WITNESS PLEDGE</em></div>
+        <div class="pcard-issue" id="pactCardIssued">2026.12.06 발급</div>
+        <div class="pcard-hr" aria-hidden="true"></div>
+        <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> 님은<br>2026.12.06 – 2026.12.12 (7일) 동안<b>금주합니다!</b></p>
+        <p class="pcard-clause" id="pactCardClause">한 잔이라도 마시면 <b>와이프</b> 님께 <b>치킨</b> 쏩니다</p>
+        <div class="pcard-body">
+          <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
+          <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
+        </div>
+        <div class="pcard-foot"><span>타임오너 · 365 금주</span><span>timeowners.github.io</span></div>
+      </div>
+    </div>
+
+    <div class="pactacts">
+      <button class="pactbtn solid" id="pactSave" type="button">약속카드 저장하기</button>
+      <button class="pactbtn amber" id="pactShare" type="button">💬 카톡으로 약속 보내기</button>
+      <div class="pactrow">
+        <button class="pactbtn ghost" id="pactCopy" type="button">📋 문구 복사하기</button>
+        <button class="pactbtn ghost" id="pactPng" type="button">🖼️ 카드 이미지(PNG) 저장</button>
+      </div>
+      <p class="pactmsg" id="pactMsg"></p>
+      <p class="pacthint">카톡은 공유창에서 카카오톡을 고르면 돼요. 공유창이 안 열리면 <b>문구 복사하기</b>로 붙여넣어 주세요. 인앱 브라우저에서는 이미지 저장이 막힐 수 있어 미리보기 화면을 함께 띄웁니다.</p>
+    </div>
+
+    <div class="pactcopy" id="pactCopyOut">
+      <textarea id="pactCopyText" rows="7" readonly aria-label="복사할 약속 문구"></textarea>
+      <span>복사 버튼이 막히는 화면에서는 위 글을 길게 눌러 복사해 주세요.</span>
+    </div>
+
+    <div class="pactmine">
+      <div class="pactmine-head"><b>내 약속카드</b><span class="pactmine-r"><span id="pactMineCount">0장</span><button id="pactNew" type="button">＋ 새 카드</button></span></div>
+      <div class="pactmine-list" id="pactMineList"></div>
+    </div>
+
+    <p class="pacthint" style="margin-top:12px">저장한 약속카드는 이 기기의 화면(localStorage)에만 남아요. 정식 앱에서는 카톡 알림과 함께 증인에게 도착합니다.</p>
+  </div>
+</div>
+
+<div class="pactimgwrap" id="pactImgWrap" aria-hidden="true">
+  <div class="pactimgbox" role="dialog" aria-modal="true" aria-label="약속카드 이미지 미리보기">
+    <img id="pactImg" alt="만든 금주 약속카드 이미지">
+    <div class="pactimg-acts">
+      <a class="pactbtn solid" id="pactImgSave" download="타임오너-금주약속카드.png" href="#">이미지 저장 / 공유</a>
+      <button class="pactbtn ghost" id="pactImgClose" type="button">닫기</button>
+    </div>
+    <p class="pacthint" id="pactImgHint">이미지가 자동으로 저장되지 않았다면 위 버튼을 누르거나, 이미지를 길게 눌러 저장해 주세요.</p>
   </div>
 </div>
 
@@ -4209,6 +4491,140 @@ body.ny-lock{overflow:hidden}
     return o;
   }
 
+  /* ---- 금주 약속카드: 카드 한 장당 한 키 (to.pact.TO-YYMMDD-XXXX) ---- */
+  var PACT_PREFIX = 'to.pact.';
+  var PACT_DAYS = [7, 14, 30, 100];
+  var PACT_LINK = 'https://timeowners.github.io/';
+  var PACT_TITLE = '타임오너 · 365 금주';
+  var PACT_VOW = '오늘의 한 잔보다 내일의 나를 택한다.';
+
+  function dotDate(iso){ return String(iso == null ? '' : iso).replace(/-/g, '.'); }
+  function pactDays(v){
+    var n = Number(v);
+    return PACT_DAYS.indexOf(n) >= 0 ? n : 7;
+  }
+  function pactPeriod(startISO, days){
+    var n = pactDays(days);
+    var s = /^\d{4}-\d{2}-\d{2}$/.test(String(startISO)) ? String(startISO) : todayISO();
+    var e = addDays(s, n - 1);
+    return { start: s, end: e, days: n, label: dotDate(s) + ' – ' + dotDate(e) };
+  }
+  function pactTrim(v, max){
+    var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    return s.slice(0, max);
+  }
+  function pactCert(iso, rand){
+    var s = /^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? String(iso) : todayISO();
+    var base = s.slice(2).replace(/-/g, '');
+    var r = Number(rand);
+    if (!(r >= 0)) r = Math.random();
+    var n = Math.floor((r % 1) * 1679616);
+    var code = n.toString(36).toUpperCase();
+    while (code.length < 4) code = '0' + code;
+    return 'TO-' + base + '-' + code;
+  }
+  function pactIdOk(id){ return /^TO-\d{6}-[0-9A-Z]{4}$/.test(String(id == null ? '' : id)); }
+  function pactNorm(rec){
+    var r = rec || {};
+    var p = pactPeriod(r.start, r.days);
+    var issued = /^\d{4}-\d{2}-\d{2}$/.test(String(r.issued)) ? String(r.issued) : todayISO();
+    return {
+      id: pactIdOk(r.id) ? String(r.id) : '',
+      challenger: pactTrim(r.challenger, 12),
+      witness: pactTrim(r.witness, 12),
+      days: p.days,
+      start: p.start,
+      end: p.end,
+      forfeit: pactTrim(r.forfeit, 20) || '치킨',
+      vow: pactTrim(r.vow, 40) || PACT_VOW,
+      issued: issued,
+      ts: Math.max(0, Math.round(Number(r.ts) || 0))
+    };
+  }
+  function pactRead(store, id){
+    if (!pactIdOk(id)) return null;
+    var raw = store.get(PACT_PREFIX + id, '');
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || Object.prototype.toString.call(o) === '[object Array]') return null;
+      var c = pactNorm(o);
+      c.id = String(id);
+      return c;
+    } catch (e) { return null; }
+  }
+  function pactKeys(store){
+    var keys = store.keys(), out = [];
+    for (var i = 0; i < keys.length; i++){
+      if (keys[i].indexOf(PACT_PREFIX) === 0) out.push(keys[i].slice(PACT_PREFIX.length));
+    }
+    return out.sort().reverse();
+  }
+  function pactList(store){
+    var ids = pactKeys(store), out = [];
+    for (var i = 0; i < ids.length; i++){
+      var c = pactRead(store, ids[i]);
+      if (c) out.push(c);
+    }
+    out.sort(function(a, b){
+      if (a.issued !== b.issued) return a.issued < b.issued ? 1 : -1;
+      if (b.ts !== a.ts) return b.ts - a.ts;
+      return a.id < b.id ? 1 : -1;
+    });
+    return out;
+  }
+  function pactWrite(store, rec){
+    var c = pactNorm(rec);
+    if (!c.id){
+      var tries = 0;
+      do { c.id = pactCert(c.issued); tries++; } while (store.get(PACT_PREFIX + c.id, '') && tries < 8);
+    }
+    if (!c.ts) c.ts = Date.now();
+    store.set(PACT_PREFIX + c.id, JSON.stringify(c));
+    return c;
+  }
+  function pactForfeitParts(c){
+    var n = pactNorm(c);
+    var f = n.forfeit;
+    var chore = /(하기|청소|집안일|설거지|요리|운동|심부름|빨래)$/.test(f);
+    f = f.replace(/\s*(쏘기|하기)$/, '');
+    if (!f) f = '치킨';
+    if (chore && !/(을|를)$/.test(f)) f += '을';
+    return { obj: f, verb: chore ? '합니다' : '쏩니다', chore: chore };
+  }
+  function pactWitness(c){
+    var n = pactNorm(c);
+    return n.witness || '내 소중한 사람';
+  }
+  function pactClause(c){
+    var p = pactForfeitParts(c);
+    return '한 잔이라도 마시면 ' + pactWitness(c) + ' 님께 ' + p.obj + ' ' + p.verb;
+  }
+  function pactDecl(c){
+    var n = pactNorm(c);
+    return (n.challenger || '○○') + ' 님은 ' + dotDate(n.start) + ' – ' + dotDate(n.end)
+      + ' (' + n.days + '일) 동안 금주합니다!';
+  }
+  function pactShareText(c, withLink){
+    var n = pactNorm(c);
+    var t = '🤝 금주 약속카드\n\n'
+      + pactDecl(n) + '\n'
+      + pactClause(n) + '\n\n'
+      + '“' + n.vow + '”\n\n'
+      + '증인 ' + pactWitness(n) + ' · 인증번호 ' + (n.id || '발급 예정') + '\n'
+      + PACT_TITLE;
+    if (withLink !== false) t += '\n' + PACT_LINK;
+    return t;
+  }
+  function pactDday(c, todayIs){
+    var n = pactNorm(c);
+    var t = /^\d{4}-\d{2}-\d{2}$/.test(String(todayIs)) ? String(todayIs) : todayISO();
+    if (t < n.start) return { day: 0, label: 'D' + (dayNumber(n.start, t) - 1), state: 'before' };
+    if (t > n.end) return { day: n.days, label: 'D+' + n.days, state: 'done' };
+    var d = dayNumber(n.start, t);
+    return { day: d, label: 'D+' + d, state: 'during' };
+  }
+
   root.TOLogic = {
     pad2: pad2,
     todayISO: todayISO,
@@ -4257,7 +4673,28 @@ body.ny-lock{overflow:hidden}
     writeAudit: writeAudit,
     PREFIX: PREFIX,
     NOTE_PREFIX: NOTE_PREFIX,
-    AUDIT_PREFIX: AUDIT_PREFIX
+    AUDIT_PREFIX: AUDIT_PREFIX,
+    PACT_PREFIX: PACT_PREFIX,
+    PACT_DAYS: PACT_DAYS,
+    PACT_LINK: PACT_LINK,
+    PACT_TITLE: PACT_TITLE,
+    PACT_VOW: PACT_VOW,
+    dotDate: dotDate,
+    pactDays: pactDays,
+    pactPeriod: pactPeriod,
+    pactCert: pactCert,
+    pactIdOk: pactIdOk,
+    pactNorm: pactNorm,
+    pactRead: pactRead,
+    pactWrite: pactWrite,
+    pactKeys: pactKeys,
+    pactList: pactList,
+    pactForfeitParts: pactForfeitParts,
+    pactWitness: pactWitness,
+    pactClause: pactClause,
+    pactDecl: pactDecl,
+    pactShareText: pactShareText,
+    pactDday: pactDday
   };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 /* ==LOGIC-END== */
@@ -7263,6 +7700,511 @@ body.ny-lock{overflow:hidden}
     if (w && w.classList.contains('on')) nyClose();
   });
 
+  /* ================= 금주 약속카드 (Witness Pledge) ================= */
+  var PACT_WITNESS_CHIPS = ['와이프', '남편', '단짝 친구', '우리 가족', '아이들', '부모님', '직장 동료'];
+  var PACT_FORFEIT_CHIPS = [
+    { label: '🍗 치킨 쏘기', value: '치킨' },
+    { label: '☕ 커피 10잔', value: '커피 10잔' },
+    { label: '💸 5만 원', value: '5만 원' },
+    { label: '🧹 집안일', value: '집안일' }
+  ];
+  var PACT_VOW_CHIPS = [
+    { label: '오늘보다 내일의 나', value: '오늘의 한 잔보다 내일의 나를 택한다.' },
+    { label: '아침을 되찾기', value: '술 대신 아침 10분을 되찾겠습니다.' },
+    { label: '가족과의 약속', value: '가족과의 약속이 나의 결심보다 세다.' },
+    { label: '흔들리면 이 카드', value: '흔들리는 밤엔 이 약속카드를 다시 본다.' }
+  ];
+  var pactDaysSel = 7;
+  var pactEditId = '';
+  var pactArmId = '';
+  var pactArmTimer = null;
+
+  function pactEl(id){ return document.getElementById(id); }
+  function pactVal(id){ var el = pactEl(id); return el && el.value != null ? String(el.value) : ''; }
+  function pactSetMsg(msg, warn){
+    var el = pactEl('pactMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'pactmsg' + (warn ? ' warn' : '');
+  }
+  function pactFormCard(){
+    var start = L.todayISO();
+    return L.pactNorm({
+      id: pactEditId,
+      challenger: pactVal('pactName'),
+      witness: pactVal('pactWitness'),
+      days: pactDaysSel,
+      start: start,
+      forfeit: pactVal('pactForfeit'),
+      vow: pactVal('pactVow'),
+      issued: start
+    });
+  }
+  function pactCertLabel(c){
+    if (c.id) return c.id;
+    return 'TO-' + String(c.issued).slice(2).replace(/-/g, '') + '-••••';
+  }
+  function pactPaintCard(c){
+    var cert = pactEl('pactCardCert');
+    if (cert) cert.textContent = 'NO. ' + pactCertLabel(c);
+    var iss = pactEl('pactCardIssued');
+    if (iss) iss.textContent = L.dotDate(c.issued) + ' 발급';
+    var decl = pactEl('pactCardDecl');
+    if (decl){
+      decl.innerHTML = '<span class="pname">' + esc(c.challenger || '○○') + '</span> 님은<br>'
+        + L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일) 동안'
+        + '<b>금주합니다!</b>';
+    }
+    var parts = L.pactForfeitParts(c);
+    var clause = pactEl('pactCardClause');
+    if (clause){
+      clause.innerHTML = '한 잔이라도 마시면 <b>' + esc(L.pactWitness(c)) + '</b> 님께 <b>'
+        + esc(parts.obj) + '</b> ' + parts.verb;
+    }
+    var vow = pactEl('pactCardVow');
+    if (vow) vow.textContent = c.vow;
+    var note = pactEl('pactPeriodNote');
+    if (note) note.textContent = L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' · 오늘부터 ' + c.days + '일';
+  }
+  function pactSyncChips(){
+    var w = pactVal('pactWitness').trim(), f = pactVal('pactForfeit').trim(), v = pactVal('pactVow').trim();
+    $$('#pactWitnessChips [data-pw]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pw') === w); });
+    $$('#pactForfeitChips [data-pf]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pf') === f); });
+    $$('#pactVowChips [data-pv]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pv') === v); });
+    $$('#pactDaysChips [data-pd]').forEach(function(b){ b.classList.toggle('on', L.pactDays(b.getAttribute('data-pd')) === pactDaysSel); });
+  }
+  function pactRender(){
+    pactPaintCard(pactFormCard());
+    pactSyncChips();
+  }
+  function pactRenderMine(){
+    var list = L.pactList(store);
+    var cnt = pactEl('pactMineCount');
+    if (cnt) cnt.textContent = list.length + '장';
+    var box = pactEl('pactMineList');
+    if (!box) return;
+    if (!list.length){
+      box.innerHTML = '<p class="pactempty">아직 만든 약속카드가 없어요.<br>첫 약속을 남기면 여기에 쌓여요.</p>';
+      return;
+    }
+    var html = '', today = L.todayISO();
+    for (var i = 0; i < list.length; i++){
+      var c = list[i], d = L.pactDday(c, today), armed = pactArmId === c.id;
+      html += '<div class="pactmine-row">'
+        + '<button class="pactmine-item" type="button" data-pact="' + esc(c.id) + '">'
+        + '<span class="mi-l"><b class="mi-w">' + esc(L.pactWitness(c)) + '</b>'
+        + '<span class="mi-s">' + c.days + '일 · ' + esc(L.dotDate(c.start)) + '–' + esc(L.dotDate(c.end)) + ' · ' + esc(c.id) + '</span></span>'
+        + '<span class="mi-d">' + esc(d.label) + '</span></button>'
+        + '<button class="pactmine-del' + (armed ? ' arm' : '') + '" type="button" data-pactdel="' + esc(c.id) + '"'
+        + ' aria-label="' + (armed ? '한 번 더 누르면 삭제' : '약속카드 삭제') + '">' + (armed ? '삭제' : '✕') + '</button>'
+        + '</div>';
+    }
+    box.innerHTML = html;
+  }
+  function pactRenderEntry(){
+    var list = L.pactList(store), today = L.todayISO();
+    var ban = pactEl('pactBan'), sub = pactEl('pactBanSub'), go = pactEl('pactBanGo');
+    if (ban) ban.classList.toggle('has', list.length > 0);
+    if (sub){
+      if (list.length){
+        var c = list[0], d = L.pactDday(c, today);
+        sub.textContent = '내 약속카드 ' + list.length + '장 · ' + L.pactWitness(c) + ' 님과 ' + c.days + '일 약속 (' + d.label + ')';
+      } else {
+        sub.textContent = '가족·친구에게 먼저 약속하면, 흔들리는 밤이 달라져요';
+      }
+    }
+    if (go) go.textContent = list.length ? '보기' : '만들기';
+    var jl = pactEl('pactJoinList');
+    if (!jl) return;
+    if (!list.length){ jl.innerHTML = ''; return; }
+    var html = '';
+    for (var i = 0; i < list.length && i < 3; i++){
+      var c2 = list[i], d2 = L.pactDday(c2, today);
+      html += '<button class="pactjoin-item" type="button" data-pactjoin="' + esc(c2.id) + '">'
+        + '<b>' + esc(L.pactWitness(c2)) + '</b><em>' + c2.days + '일 약속</em>'
+        + '<span class="mid">' + esc(d2.label) + '</span></button>';
+    }
+    jl.innerHTML = html;
+  }
+  function pactBuildChips(){
+    var i, html = '', w = pactEl('pactWitnessChips');
+    for (i = 0; i < PACT_WITNESS_CHIPS.length; i++){
+      html += '<button class="pchip" type="button" data-pw="' + esc(PACT_WITNESS_CHIPS[i]) + '">' + esc(PACT_WITNESS_CHIPS[i]) + '</button>';
+    }
+    if (w) w.innerHTML = html;
+
+    html = '';
+    for (i = 0; i < L.PACT_DAYS.length; i++){
+      html += '<button class="pchip day" type="button" data-pd="' + L.PACT_DAYS[i] + '">' + L.PACT_DAYS[i] + '일</button>';
+    }
+    var d = pactEl('pactDaysChips');
+    if (d) d.innerHTML = html;
+
+    html = '';
+    for (i = 0; i < PACT_FORFEIT_CHIPS.length; i++){
+      html += '<button class="pchip" type="button" data-pf="' + esc(PACT_FORFEIT_CHIPS[i].value) + '">' + esc(PACT_FORFEIT_CHIPS[i].label) + '</button>';
+    }
+    var f = pactEl('pactForfeitChips');
+    if (f) f.innerHTML = html;
+
+    html = '';
+    for (i = 0; i < PACT_VOW_CHIPS.length; i++){
+      html += '<button class="pchip" type="button" data-pv="' + esc(PACT_VOW_CHIPS[i].value) + '">' + esc(PACT_VOW_CHIPS[i].label) + '</button>';
+    }
+    var v = pactEl('pactVowChips');
+    if (v) v.innerHTML = html;
+  }
+  function pactCheck(){
+    var c = pactFormCard();
+    if (!c.challenger){
+      pactSetMsg('도전자 이름을 먼저 적어 주세요. (예: 현영)', true);
+      var n = pactEl('pactName'); if (n && n.focus) n.focus();
+      return null;
+    }
+    if (!c.witness){
+      pactSetMsg('약속을 받을 증인을 적어 주세요. (예: 와이프)', true);
+      var w = pactEl('pactWitness'); if (w && w.focus) w.focus();
+      return null;
+    }
+    return c;
+  }
+  function pactEnsureSaved(){   // 공유·이미지 전에 카드를 기록에 남겨 둔다
+    var c = pactFormCard();
+    if (!c.challenger || !c.witness) return null;
+    var saved = null;
+    try { saved = L.pactWrite(store, c); } catch (e) { return c; }
+    pactEditId = saved.id;
+    pactPaintCard(saved);
+    pactRenderMine(); pactRenderEntry();
+    return saved;
+  }
+  function pactSave(){
+    var c = pactCheck();
+    if (!c) return null;
+    var saved = null;
+    try { saved = L.pactWrite(store, c); }
+    catch (e){
+      pactSetMsg(L.isQuotaError(e) ? '저장 공간이 부족해요. 사진이 많은 노트를 정리한 뒤 다시 시도해 주세요.' : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
+      return null;
+    }
+    pactEditId = saved.id;
+    pactPaintCard(saved);
+    pactRenderMine(); pactRenderEntry();
+    pactSetMsg('약속카드를 저장했어요 · 인증번호 ' + saved.id, false);
+    ptToast('약속카드 저장', L.pactWitness(saved) + ' 님과의 ' + saved.days + '일 약속');
+    try { if (navigator.vibrate) navigator.vibrate([10, 30, 10]); } catch (e) {}
+    return saved;
+  }
+  function pactCopyText(text, label){
+    var out = pactEl('pactCopyOut'), ta = pactEl('pactCopyText');
+    if (out && ta){ ta.value = text; out.classList.add('on'); }
+    var done = false;
+    var tmp = document.createElement('textarea');
+    tmp.value = text; tmp.setAttribute('readonly', '');
+    tmp.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(tmp);
+    try { tmp.select(); tmp.setSelectionRange(0, tmp.value.length); done = document.execCommand('copy'); } catch (e) { done = false; }
+    document.body.removeChild(tmp);
+    if (done){
+      ptToast('복사했어요', '카톡 대화창에 붙여넣어 주세요');
+      pactSetMsg((label || '약속 문구') + '를 복사했어요. 카톡에 붙여넣으면 돼요.', false);
+    } else {
+      if (ta){ try { ta.focus(); ta.select(); } catch (e) {} }
+      ptToast('문구를 열었어요', '아래 글을 길게 눌러 복사해 주세요');
+      pactSetMsg('복사가 막혀 문구를 열었어요. 길게 눌러 복사해 주세요.', true);
+    }
+  }
+  function pactShare(){
+    var c = pactEnsureSaved();
+    if (!c){ pactCheck(); return; }
+    var text = L.pactShareText(c, false);
+    var title = '🤝 금주 약속카드 · ' + (c.challenger || '도전자');
+    var nav = window.navigator;
+    if (nav && typeof nav.share === 'function'){
+      var p = null;
+      try { p = nav.share({ title: title, text: text, url: L.PACT_LINK }); }
+      catch (e) { p = null; }
+      if (p && typeof p.then === 'function'){
+        p.then(function(){
+          pactSetMsg('공유창을 열었어요. 카카오톡을 골라 보내면 돼요.', false);
+        }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          pactCopyText(L.pactShareText(c, true), '약속 문구');
+        });
+        return;
+      }
+      if (p) { pactSetMsg('공유창을 열었어요. 카카오톡을 골라 보내면 돼요.', false); return; }
+    }
+    pactCopyText(L.pactShareText(c, true), '약속 문구');   // 공유창이 없는 화면
+  }
+  function pactRound(g, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+  function pactWrapLines(g, text, maxW){
+    var chars = String(text == null ? '' : text).split(''), out = [], line = '';
+    for (var i = 0; i < chars.length; i++){
+      var t = line + chars[i];
+      if (line && g.measureText(t).width > maxW){ out.push(line); line = chars[i]; }
+      else line = t;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  function pactPaintCanvas(g, cv, c){
+    var W = 1080, H = 1350;
+    cv.width = W; cv.height = H;
+    var L0 = 96, R0 = W - 96;
+    var mono = function(size, color, weight){
+      g.font = (weight || 600) + ' ' + size + 'px "JetBrains Mono","Barlow Condensed",monospace';
+      g.fillStyle = color;
+    };
+    var head = function(size, color){
+      g.font = '400 ' + size + 'px "Black Han Sans","Pretendard",sans-serif';
+      g.fillStyle = color;
+    };
+    var body = function(size, color, weight){
+      g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo",sans-serif';
+      g.fillStyle = color;
+    };
+
+    var bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FFFCF2'); bg.addColorStop(.52, '#FFFFFF'); bg.addColorStop(1, '#FFF6E2');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    var sun = g.createRadialGradient(W * .86, H * .09, 10, W * .86, H * .09, 430);
+    sun.addColorStop(0, 'rgba(248,190,80,.55)'); sun.addColorStop(.55, 'rgba(248,190,80,.16)'); sun.addColorStop(1, 'rgba(248,190,80,0)');
+    g.fillStyle = sun; g.fillRect(0, 0, W, H);
+
+    var mint = g.createRadialGradient(W * .04, H * .97, 10, W * .04, H * .97, 520);
+    mint.addColorStop(0, 'rgba(44,184,148,.18)'); mint.addColorStop(1, 'rgba(44,184,148,0)');
+    g.fillStyle = mint; g.fillRect(0, 0, W, H);
+
+    g.strokeStyle = 'rgba(240,162,46,.55)'; g.lineWidth = 3;
+    pactRound(g, 38, 38, W - 76, H - 76, 26); g.stroke();
+    g.save(); g.setLineDash([12, 9]); g.strokeStyle = 'rgba(240,162,46,.42)'; g.lineWidth = 2;
+    pactRound(g, 60, 60, W - 120, H - 120, 18); g.stroke(); g.restore();
+
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    mono(26, '#A8520A', 700); g.fillText('TIME OWNER · 365', L0, 150);
+    g.textAlign = 'right';
+    mono(24, '#68798D', 500); g.fillText('NO. ' + (c.id || '발급 예정'), R0, 150);
+
+    g.textAlign = 'left';
+    head(74, '#1E293B'); g.fillText('금주 약속카드', L0, 258);
+    mono(22, '#0A7A61', 600); g.fillText('W I T N E S S   P L E D G E', L0, 304);
+    mono(24, '#68798D', 500); g.fillText(L.dotDate(c.issued) + ' 발급', L0, 352);
+
+    var hr = g.createLinearGradient(L0, 0, R0, 0);
+    hr.addColorStop(0, 'rgba(240,162,46,.6)'); hr.addColorStop(1, 'rgba(240,162,46,0)');
+    g.fillStyle = hr; g.fillRect(L0, 388, R0 - L0, 2);
+
+    body(46, '#334155', 600); g.fillText((c.challenger || '○○') + ' 님은', L0, 468);
+    mono(34, '#A8520A', 700); g.fillText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end), L0, 534);
+    body(32, '#55647A', 500); g.fillText('(' + c.days + '일) 동안', L0, 586);
+    head(82, '#8A4008'); g.fillText('금주합니다!', L0, 682);
+
+    var bx = L0, by = 742, bw = R0 - L0, bh = 178;
+    g.save();
+    pactRound(g, bx, by, bw, bh, 22);
+    g.fillStyle = 'rgba(44,184,148,.08)'; g.fill();
+    g.setLineDash([10, 8]); g.lineWidth = 2; g.strokeStyle = 'rgba(44,184,148,.55)'; g.stroke();
+    g.restore();
+    body(30, '#55647A', 500); g.fillText('한 잔이라도 마시면', bx + 34, by + 58);
+    var parts = L.pactForfeitParts(c);
+    body(40, '#1E293B', 700);
+    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, bw - 68);
+    if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
+    for (var i = 0; i < lines.length; i++) g.fillText(lines[i], bx + 34, by + 116 + i * 48);
+
+    body(32, '#55647A', 400);
+    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 540);
+    if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
+    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], L0, 992 + i * 44);
+
+    g.save();
+    g.translate(852, 1078); g.rotate(-9 * Math.PI / 180);
+    g.beginPath(); g.arc(0, 0, 100, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(224,106,68,.72)'; g.lineWidth = 6; g.stroke();
+    g.beginPath(); g.arc(0, 0, 86, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(224,106,68,.45)'; g.lineWidth = 2; g.stroke();
+    g.textAlign = 'center';
+    head(30, '#B04A2C'); g.fillText('오늘부터', 0, -8);
+    head(56, '#B04A2C'); g.fillText('1일', 0, 60);
+    g.restore();
+
+    g.fillStyle = 'rgba(240,162,46,.4)'; g.fillRect(L0, 1206, R0 - L0, 2);
+    g.textAlign = 'left'; mono(24, '#8A4008', 700); g.fillText('타임오너 · 365 금주', L0, 1262);
+    g.textAlign = 'right'; mono(24, '#55647A', 500); g.fillText('timeowners.github.io', R0, 1262);
+    g.textAlign = 'left';
+  }
+  function pactDrawImage(c){
+    try {
+      var cv = document.createElement('canvas');
+      if (!cv || !cv.getContext) return '';
+      var g = cv.getContext('2d');
+      if (!g) return '';
+      pactPaintCanvas(g, cv, c);
+      return cv.toDataURL ? cv.toDataURL('image/png') : '';
+    } catch (e) { return ''; }
+  }
+  function pactPng(){
+    var c = pactEnsureSaved();
+    if (!c){ pactCheck(); return; }
+    var url = pactDrawImage(c);
+    if (!url){
+      pactSetMsg('이 화면에서는 카드 이미지를 만들 수 없어요. 문구 복사로 보내 주세요.', true);
+      return;
+    }
+    var img = pactEl('pactImg');
+    if (img) img.src = url;
+    var a = pactEl('pactImgSave');
+    if (a){ a.href = url; a.setAttribute('download', '타임오너-금주약속카드-' + pactCertLabel(c) + '.png'); }
+    var w = pactEl('pactImgWrap');
+    if (w){ w.classList.add('on'); w.setAttribute('aria-hidden', 'false'); }
+    try { if (a && a.click) a.click(); } catch (e) {}
+    pactSetMsg('카드 이미지를 만들었어요. 자동 저장이 안 되면 미리보기 이미지를 길게 눌러 저장해 주세요.', false);
+  }
+  function pactImgClose(){
+    var w = pactEl('pactImgWrap');
+    if (!w) return;
+    w.classList.remove('on'); w.setAttribute('aria-hidden', 'true');
+  }
+  function pactLoad(id){
+    var c = L.pactRead(store, id);
+    if (!c) return;
+    pactEditId = c.id;
+    pactDaysSel = c.days;
+    if (pactEl('pactName')) pactEl('pactName').value = c.challenger;
+    if (pactEl('pactWitness')) pactEl('pactWitness').value = c.witness;
+    if (pactEl('pactForfeit')) pactEl('pactForfeit').value = c.forfeit;
+    if (pactEl('pactVow')) pactEl('pactVow').value = c.vow;
+    pactRender();
+    pactSetMsg('저장된 약속카드를 불러왔어요 · ' + c.id, false);
+  }
+  function pactNewCard(){
+    pactEditId = '';
+    pactDaysSel = 7;
+    if (pactEl('pactName')) pactEl('pactName').value = '';
+    if (pactEl('pactWitness')) pactEl('pactWitness').value = '';
+    if (pactEl('pactForfeit')) pactEl('pactForfeit').value = '치킨';
+    if (pactEl('pactVow')) pactEl('pactVow').value = L.PACT_VOW;
+    pactSetMsg('', false);
+    pactRender();
+  }
+  function pactDelete(id){
+    if (pactArmId !== id){
+      pactArmId = id;
+      pactRenderMine();
+      if (pactArmTimer) clearTimeout(pactArmTimer);
+      pactArmTimer = setTimeout(function(){ pactArmId = ''; pactRenderMine(); }, 3200);
+      return;
+    }
+    pactArmId = '';
+    if (pactArmTimer) clearTimeout(pactArmTimer);
+    try { store.del(L.PACT_PREFIX + id); } catch (e) {}
+    if (pactEditId === id) pactEditId = '';
+    pactRenderMine(); pactRenderEntry(); pactRender();
+    ptToast('약속카드를 지웠어요', '언제든 다시 만들 수 있어요');
+  }
+  function pactOpen(id){
+    if (id) pactLoad(id);
+    else if (!pactEditId && !pactVal('pactName').trim()){
+      var list = L.pactList(store);          // 이미 만든 카드가 있으면 그 카드부터 보여 준다
+      if (list.length) pactLoad(list[0].id);
+    }
+    pactRenderMine(); pactRenderEntry();
+    var w = pactEl('pactWrap');
+    if (!w) return;
+    w.classList.add('on');
+    w.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pact-lock');
+    var s = document.querySelector('.pactsheet');
+    if (s) s.scrollTop = 0;
+  }
+  function pactClose(){
+    var w = pactEl('pactWrap');
+    if (!w) return;
+    w.classList.remove('on');
+    w.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pact-lock');
+    pactArmId = '';
+    pactImgClose();
+  }
+  function pactBoot(){
+    if (pactEl('pactForfeit') && !pactVal('pactForfeit').trim()) pactEl('pactForfeit').value = '치킨';
+    if (pactEl('pactVow') && !pactVal('pactVow').trim()) pactEl('pactVow').value = L.PACT_VOW;
+    pactBuildChips();
+    pactRender();
+    pactRenderMine();
+    pactRenderEntry();
+  }
+
+  if (pactEl('pactBan')) pactEl('pactBan').addEventListener('click', function(){ pactOpen(); });
+  if (pactEl('pactJoinBtn')) pactEl('pactJoinBtn').addEventListener('click', function(){ pactOpen(); });
+  if (pactEl('pactClose')) pactEl('pactClose').addEventListener('click', pactClose);
+  if (pactEl('pactWrap')) pactEl('pactWrap').addEventListener('click', function(e){ if (e.target === this) pactClose(); });
+  if (pactEl('pactSave')) pactEl('pactSave').addEventListener('click', function(){ pactSave(); });
+  if (pactEl('pactShare')) pactEl('pactShare').addEventListener('click', pactShare);
+  if (pactEl('pactCopy')) pactEl('pactCopy').addEventListener('click', function(){
+    var c = pactEnsureSaved();
+    if (!c){ pactCheck(); return; }
+    pactCopyText(L.pactShareText(c, true), '약속 문구');
+  });
+  if (pactEl('pactPng')) pactEl('pactPng').addEventListener('click', pactPng);
+  if (pactEl('pactNew')) pactEl('pactNew').addEventListener('click', pactNewCard);
+  if (pactEl('pactImgClose')) pactEl('pactImgClose').addEventListener('click', pactImgClose);
+  if (pactEl('pactImgWrap')) pactEl('pactImgWrap').addEventListener('click', function(e){ if (e.target === this) pactImgClose(); });
+
+  ['pactName', 'pactWitness', 'pactForfeit', 'pactVow'].forEach(function(id){
+    var el = pactEl(id);
+    if (el) el.addEventListener('input', function(){ pactSetMsg('', false); pactRender(); });
+  });
+  function pactChipClick(boxId, attr, apply){
+    var box = pactEl(boxId);
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[' + attr + ']') : null;
+      if (!b) return;
+      apply(b.getAttribute(attr));
+      pactSetMsg('', false);
+      pactRender();
+    });
+  }
+  pactChipClick('pactWitnessChips', 'data-pw', function(v){ if (pactEl('pactWitness')) pactEl('pactWitness').value = v; });
+  pactChipClick('pactDaysChips', 'data-pd', function(v){ pactDaysSel = L.pactDays(v); });
+  pactChipClick('pactForfeitChips', 'data-pf', function(v){ if (pactEl('pactForfeit')) pactEl('pactForfeit').value = v; });
+  pactChipClick('pactVowChips', 'data-pv', function(v){ if (pactEl('pactVow')) pactEl('pactVow').value = v; });
+
+  if (pactEl('pactMineList')){
+    pactEl('pactMineList').addEventListener('click', function(e){
+      var t = e.target;
+      var del = t && t.closest ? t.closest('[data-pactdel]') : null;
+      if (del){ pactDelete(del.getAttribute('data-pactdel')); return; }
+      var item = t && t.closest ? t.closest('[data-pact]') : null;
+      if (item) pactLoad(item.getAttribute('data-pact'));
+    });
+  }
+  if (pactEl('pactJoinList')){
+    pactEl('pactJoinList').addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-pactjoin]') : null;
+      if (b) pactOpen(b.getAttribute('data-pactjoin'));
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var iw = pactEl('pactImgWrap');
+    if (iw && iw.classList.contains('on')){ pactImgClose(); return; }
+    var w = pactEl('pactWrap');
+    if (w && w.classList.contains('on')) pactClose();
+  });
+
   /* ---------- boot ---------- */
   function boot(){
     try {
@@ -7287,6 +8229,7 @@ body.ny-lock{overflow:hidden}
     renderPoints();
     nyRenderAll();
     nyFillGoods();
+    pactBoot();
     setInterval(function(){ renderWindow(); nyTick(); }, 60000);
     window.addEventListener('resize', function(){ arcLen = 0; paintArc(pct(shownDay())); });
     document.addEventListener('visibilitychange', function(){
