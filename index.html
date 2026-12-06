@@ -7,8 +7,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>술뚝 · 365 금주</title>
-<meta name="description" content="술뚝 · 365 금주 — 내 인생, 내 시간의 주인은 술이 아니라 나다. 매일의 금주 기록과 365일 동행.">
+<title>술뚝</title>
+<meta name="description" content="술뚝 — 내 인생, 내 시간의 주인은 술이 아니라 나다. 매일의 금주 기록과 365일 동행.">
 <style>
 /* ============ tokens ============ */
 *,*::before,*::after{box-sizing:border-box}
@@ -2975,6 +2975,156 @@ body.story-lock{overflow:hidden}
   .pcard-stamp{top:44px;right:4px;width:44px}
   .pcard.long .pcard-decl{margin-top:28px}
 }
+
+/* ============ KO / EN 언어 전환 ============ */
+.topright{display:flex;align-items:center;gap:8px;flex:none}
+.langsw{
+  display:inline-flex;align-items:center;gap:1px;padding:3px;
+  border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  box-shadow:0 1px 0 rgba(30,41,59,.03);
+}
+.langsw button{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;line-height:1;
+  padding:6px 7px;border-radius:999px;color:var(--faint);
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.langsw button.on{background:var(--amber);color:#3B2400;font-weight:600}
+.langsw button:active{transform:scale(.94)}
+@media (max-width:359px){
+  .langsw button{font-size:9.5px;padding:6px 6px;letter-spacing:.04em}
+  .topright{gap:6px}
+}
+/* ============ AD · 건강 · 논알콜 파트너 ============ */
+.ads{margin:18px 0 4px;padding:12px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(247,251,254,.7))}
+.adshead{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.adeb{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.16em;padding:3px 6px;border-radius:6px;
+  background:rgba(30,41,59,.08);color:var(--faint)}
+.adshead>b{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.adslist{display:flex;flex-direction:column;gap:7px}
+.adcard{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;border:1px solid var(--line);
+  background:var(--panel-solid);text-align:left;width:100%;min-width:0}
+.adcard:active{transform:scale(.995)}
+.adico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(160deg,var(--sky-soft),var(--mint-soft))}
+.adtx{display:flex;flex-direction:column;min-width:0;gap:1px}
+.adtx em{font-style:normal;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;color:var(--faint)}
+.adtx b{font-size:12px;color:var(--ink);font-weight:700}
+.adtx span{font-size:10.5px;color:var(--muted);line-height:1.45}
+.adgo{flex:none;margin-left:auto;font-size:15px;color:var(--faint)}
+.adsnote{margin:8px 2px 0;font-size:9.5px;color:var(--faint);line-height:1.5}
+.adsnote b{font-weight:600;color:var(--muted)}
+.adinfowrap{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(16,24,38,.45);backdrop-filter:blur(2px)}
+.adinfowrap.on{display:flex}
+.adinfobox{width:100%;max-width:360px;border-radius:20px;background:var(--panel-2);padding:18px 18px 14px;
+  box-shadow:var(--shadow);border:1px solid var(--line)}
+.adinfobox h3{margin:0 0 4px;font-family:var(--font-head);font-weight:400;font-size:17px;color:var(--ink)}
+.adinfobox p{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.adinfobox code{font-family:var(--font-mono);font-size:10.5px;padding:1px 4px;border-radius:5px;background:rgba(30,41,59,.07)}
+.adinfoacts{display:flex;gap:8px;margin-top:14px}
+.adinfoacts button{flex:1;padding:10px;border-radius:12px;font-size:12px;font-weight:700}
+.adinfoacts .ok{background:var(--amber);color:#3B2400}
+.adinfoacts .gh{background:rgba(30,41,59,.06);color:var(--ink-2)}
+@media (max-width:359px){.adtx span{font-size:10px}.adico{width:30px;height:30px;font-size:15px}}
+/* ============ 카드 꾸미기 (테마 · 스티커) ============ */
+.deco{margin:12px 0 2px;padding:10px 10px 8px;border:1px dashed var(--line-2);border-radius:16px;background:rgba(255,255,255,.55)}
+.decrow{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.deck{flex:none;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint);padding-top:7px}
+.dechips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.dchip{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel-solid);font-size:10.5px;color:var(--ink-2);white-space:nowrap;min-width:0}
+.dchip i{font-style:normal;font-size:12px;line-height:1}
+.dchip.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber-deep);font-weight:600}
+.dchip.lock{color:var(--faint);background:rgba(255,255,255,.45)}
+.dchip.lock em{font-style:normal;font-family:var(--font-mono);font-size:9px;color:var(--faint)}
+.dchip:active{transform:scale(.97)}
+.decmsg{margin:2px 0 0;font-size:10.5px;color:var(--amber-deep);line-height:1.55}
+.decmsg:empty{display:none}
+.dlink{margin-left:4px;padding:3px 8px;border-radius:999px;background:var(--amber);color:#3B2400;font-size:10px;font-weight:700}
+.htitle{margin:6px 0 0;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.75);border:1px solid rgba(201,162,78,.5);font-size:10.5px;font-weight:700;color:#8A5A12}
+.htitle[hidden]{display:none}
+.cmtitle{display:inline-flex;margin-top:3px;padding:2px 8px;border-radius:999px;background:var(--amber-soft);
+  color:var(--amber-deep);font-size:9.5px;font-weight:700}
+.cmtitle[hidden]{display:none}
+.pcard-stamp .pcs-deco{display:none;position:absolute;inset:0;align-items:center;justify-content:center;
+  font-size:26px;line-height:1;z-index:1}
+.pcard-stamp.st-crown .pcs-ring,.pcard-stamp.st-crown .pcs-bar,.pcard-stamp.st-crown .pcs-day,
+.pcard-stamp.st-flame .pcs-ring,.pcard-stamp.st-flame .pcs-bar,.pcard-stamp.st-flame .pcs-day,
+.pcard-stamp.st-trophy .pcs-ring,.pcard-stamp.st-trophy .pcs-bar,.pcard-stamp.st-trophy .pcs-day{display:none}
+.pcard-stamp.st-crown .pcs-deco,.pcard-stamp.st-flame .pcs-deco,.pcard-stamp.st-trophy .pcs-deco{display:flex}
+.pcard-stamp.st-crown,.pcard-stamp.st-flame,.pcard-stamp.st-trophy{background:linear-gradient(160deg,#FFFDF7,#F4E3C4);border:2px solid rgba(201,162,78,.7);top:76px;width:46px}
+@media (max-width:359px){.pcard-stamp.st-crown,.pcard-stamp.st-flame,.pcard-stamp.st-trophy{top:64px;width:42px}}
+.storybadge{display:inline-block;margin-left:6px;font-size:20px;line-height:1;vertical-align:middle}
+.storybadge[hidden]{display:none}
+/* 테마: 샴페인 골드 */
+body[data-cardtheme="gold"] .pcard{background:linear-gradient(160deg,#FFF8E9,#F6DFC0 58%,#F1D2A9);box-shadow:0 0 0 1.5px #C9A24E inset, var(--shadow)}
+body[data-cardtheme="gold"] .pc-poster{background:linear-gradient(180deg,#FFF7E7 0%,#FDF0DA 38%,#F7DFBE 68%,#FFF6E6 100%)}
+body[data-cardtheme="gold"] .pc-blob.c1{background:radial-gradient(circle at 38% 38%,#FFD9A8,#FFEBD0 72%,rgba(255,235,208,0))}
+body[data-cardtheme="gold"] .pc-blob.c2{background:radial-gradient(circle at 56% 44%,#F3D9B4,#FBF0DF 72%,rgba(251,240,223,0))}
+body[data-cardtheme="gold"] .pc-blob.c3{background:radial-gradient(circle at 46% 46%,#FFD98A,#FFF3D6 72%,rgba(255,243,214,0))}
+body[data-cardtheme="gold"] .pc-eb,body[data-cardtheme="gold"] .pc-chal{background:rgba(255,255,255,.8);color:#8A5A12;border-color:rgba(201,162,78,.55)}
+body[data-cardtheme="gold"] .pcard-decl,body[data-cardtheme="gold"] .pcard-clause{color:#5F4A28}
+body[data-cardtheme="gold"] .pcard-decl .pname{color:#4A3512}
+body[data-cardtheme="gold"] .pcard-decl b,body[data-cardtheme="gold"] .pc-title{color:#B07A1E}
+body[data-cardtheme="gold"] .pcard-bub{background:linear-gradient(180deg,#FFFCF4,#FBEFD8)}
+body[data-cardtheme="gold"] .pcard-vow{color:#6A5230}
+/* 테마: 포레스트 민트 */
+body[data-cardtheme="mint"] .pcard{background:linear-gradient(160deg,#F2FBF4,#DDF1E4 60%,#CFE9D8);box-shadow:0 0 0 1.5px #7FB894 inset, var(--shadow)}
+body[data-cardtheme="mint"] .pc-poster{background:linear-gradient(180deg,#F3FCF6 0%,#EAF8EF 40%,#DFF3E6 66%,#F4FBF6 100%)}
+body[data-cardtheme="mint"] .pc-blob.c1{background:radial-gradient(circle at 38% 38%,#CBEBD3,#E9F7ED 72%,rgba(233,247,237,0))}
+body[data-cardtheme="mint"] .pc-blob.c2{background:radial-gradient(circle at 56% 44%,#BEE7CE,#E6F6EC 72%,rgba(230,246,236,0))}
+body[data-cardtheme="mint"] .pc-blob.c3{background:radial-gradient(circle at 46% 46%,#D9EFC8,#F0FAE6 72%,rgba(240,250,230,0))}
+body[data-cardtheme="mint"] .pc-eb,body[data-cardtheme="mint"] .pc-chal{background:rgba(255,255,255,.82);color:#1F7A5C;border-color:rgba(120,180,150,.5)}
+body[data-cardtheme="mint"] .pcard-decl,body[data-cardtheme="mint"] .pcard-clause{color:#3F5B4B}
+body[data-cardtheme="mint"] .pcard-decl .pname{color:#22453A}
+body[data-cardtheme="mint"] .pcard-decl b,body[data-cardtheme="mint"] .pc-title{color:#1E8F73}
+body[data-cardtheme="mint"] .pcard-bub{background:linear-gradient(180deg,#FBFEFC,#EAF7EF)}
+body[data-cardtheme="mint"] .pcard-vow{color:#4C6A5C}
+/* 테마: 미드나잇 골드 */
+body[data-cardtheme="night"] .pcard{background:linear-gradient(160deg,#0E1526,#1B2440 58%,#0A1020);box-shadow:0 0 0 1.5px #C9A24E inset, var(--shadow)}
+body[data-cardtheme="night"] .pc-poster{background:linear-gradient(180deg,#131C33 0%,#1A2440 40%,#111A2E 68%,#0D1526 100%)}
+body[data-cardtheme="night"] .pc-poster::after{box-shadow:inset 0 0 0 1px rgba(201,162,78,.5)}
+body[data-cardtheme="night"] .pc-blob.c1{background:radial-gradient(circle at 38% 38%,rgba(201,162,78,.42),rgba(30,40,66,0) 72%)}
+body[data-cardtheme="night"] .pc-blob.c2{background:radial-gradient(circle at 56% 44%,rgba(84,120,160,.4),rgba(20,30,52,0) 72%)}
+body[data-cardtheme="night"] .pc-blob.c3{background:radial-gradient(circle at 46% 46%,rgba(240,200,120,.34),rgba(20,30,52,0) 72%)}
+body[data-cardtheme="night"] .pc-eb,body[data-cardtheme="night"] .pc-chal{background:rgba(255,255,255,.1);color:#F0D9A0;border-color:rgba(201,162,78,.5)}
+body[data-cardtheme="night"] .pc-title{color:#F2DFB0}
+body[data-cardtheme="night"] .pcard-decl,body[data-cardtheme="night"] .pcard-clause{color:#D9D2C2}
+body[data-cardtheme="night"] .pcard-decl .pname{color:#F6E7C2}
+body[data-cardtheme="night"] .pcard-decl b{color:#F2C36B}
+body[data-cardtheme="night"] .pcard-bub{background:linear-gradient(180deg,#1C263F,#151E33)}
+body[data-cardtheme="night"] .pcard-bubtag{background:#2A3654;color:#EFD9A6}
+body[data-cardtheme="night"] .pcard-vow{color:#E7D9BC}
+body[data-cardtheme="night"] .pc-cap,body[data-cardtheme="night"] .pcard-cert{color:#C9B98F}
+body[data-cardtheme="night"] .pcard-stamp{background:linear-gradient(180deg,#1B2440,#131C33);border-color:rgba(201,162,78,.6)}
+/* 스토리 카드 테마 */
+body[data-cardtheme="gold"] .storystage{background:linear-gradient(180deg,#FFF8EA,#F8E6CB)}
+body[data-cardtheme="gold"] .ss-cover .ssk{background:rgba(255,255,255,.85);color:#8A5A12;border:1px solid rgba(201,162,78,.5)}
+body[data-cardtheme="gold"] .ss-cover h3,body[data-cardtheme="gold"] .ssday b{color:#4A3512}
+body[data-cardtheme="gold"] .ss-cover .ssd{color:#A9741E}
+body[data-cardtheme="mint"] .storystage{background:linear-gradient(180deg,#F4FCF7,#E4F4EA)}
+body[data-cardtheme="mint"] .ss-cover .ssk{background:rgba(255,255,255,.85);color:#1F7A5C;border:1px solid rgba(120,180,150,.5)}
+body[data-cardtheme="mint"] .ss-cover h3,body[data-cardtheme="mint"] .ssday b{color:#22453A}
+body[data-cardtheme="mint"] .ss-cover .ssd{color:#1E8F73}
+body[data-cardtheme="night"] .storystage{background:linear-gradient(180deg,#141D33,#0C1322);color:#EDE4CE}
+body[data-cardtheme="night"] .ss-cover .ssk{background:rgba(255,255,255,.1);color:#F0D9A0;border:1px solid rgba(201,162,78,.5)}
+body[data-cardtheme="night"] .ss-cover h3,body[data-cardtheme="night"] .ssday b{color:#F6E7C2}
+body[data-cardtheme="night"] .ss-cover .ssd{color:#E0BE6E}
+body[data-cardtheme="night"] .ss-cover .ssp{background:rgba(255,255,255,.12);color:#EDE4CE}
+body[data-cardtheme="night"] .ss-cover .ssq{color:#E4D8BF}
+body[data-cardtheme="night"] .ssstat,body[data-cardtheme="night"] .sscell{background:rgba(255,255,255,.08)}
+body[data-cardtheme="night"] .ssstat span,body[data-cardtheme="night"] .sscell span{color:#C9BFA6}
+body[data-cardtheme="night"] .ssstat b,body[data-cardtheme="night"] .sscell b{color:#F6E7C2}
+/* 언어별로만 보이는 블록 */
+.ko-care{display:block}
+html[lang="en"] .ko-care{display:none}
+.en-care{display:none}
+html[lang="en"] .en-care{display:block}
+.en-only{display:none}
+html[lang="en"] .en-only{display:block}
+html[lang="en"] .ko-only{display:none}
 </style>
 </head>
 <body>
@@ -2986,15 +3136,20 @@ body.story-lock{overflow:hidden}
         <path d="M7 3h10M7 21h10M8 3c0 4 2 5.4 4 7 2-1.6 4-3 4-7M8 21c0-4 2-5.4 4-7 2 1.6 4 3 4 7"/>
       </svg>
       <b>술뚝</b>
-      <span>365</span>
     </div>
       <button class="pvtop" id="pvTop"><b>미리보기</b> ✕</button>
+    <div class="topright">
+    <div class="langsw" id="langSw" role="group" aria-label="언어 · Language">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <button class="iconbtn" id="openSet" aria-label="내 기록 설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.56V21a2 2 0 11-4 0v-.09A1.7 1.7 0 008.5 19.3a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.56-1H3a2 2 0 110-4h.09A1.7 1.7 0 004.7 8.5a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9.1a1.7 1.7 0 001-1.56V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.56 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9.1a1.7 1.7 0 001.56 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.56 1z"/>
       </svg>
     </button>
+    </div>
   </header>
 
   <main>
@@ -3014,7 +3169,7 @@ body.story-lock{overflow:hidden}
 
         <div class="h-top">
           <div class="h-brand">
-            <span class="word">술뚝 · 365</span>
+            <span class="word">술뚝</span>
             <span class="sub">술 대신 되찾은 시간</span>
           </div>
           <button class="ptbadge" id="ptBadge" aria-label="포인트함 열기">
@@ -3023,6 +3178,7 @@ body.story-lock{overflow:hidden}
         </div>
 
         <p class="h-slogan">내 인생, 내 시간의 주인은 술이 아니라 나다</p>
+        <div class="htitle" id="todayTitle" hidden></div>
 
         <div class="h-main">
           <div class="dnum"><span id="dayNum">1</span><span class="unit">일차</span></div>
@@ -3120,7 +3276,7 @@ body.story-lock{overflow:hidden}
             <button class="stampbtn" id="stampBtn" aria-label="오늘도 술 안 마셨다 출석 도장 찍기">
               <svg class="curved" viewBox="0 0 172 172" aria-hidden="true">
                 <defs><path id="circ" d="M86,86 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
-                <text text-anchor="middle"><textPath href="#circ" startOffset="25%">술뚝 · 365 DAYS</textPath></text>
+                <text text-anchor="middle"><textPath href="#circ" startOffset="25%">술뚝 · ALCOHOL-FREE</textPath></text>
               </svg>
               <span class="ring" aria-hidden="true"></span>
               <span class="ink" id="ink" aria-hidden="true"></span>
@@ -3141,7 +3297,7 @@ body.story-lock{overflow:hidden}
         <div class="quote">
           <span class="qmark" aria-hidden="true">“</span>
           <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
-          <span class="qa" id="quoteAuthor">— 술뚝 365</span>
+          <span class="qa" id="quoteAuthor">— 술뚝</span>
         </div>
       </section>
 
@@ -3758,6 +3914,13 @@ body.story-lock{overflow:hidden}
         </div>
         <p class="mpmsg" id="recoPrepMsg"></p>
       </div>
+
+      <!-- ---------- AD · 건강 · 논알콜 파트너 (contents.json partners) ---------- -->
+      <div class="ads" id="adsBlock">
+        <div class="adshead"><span class="adeb">AD</span><b>건강 · 논알콜 파트너</b></div>
+        <div class="adslist" id="adsList"></div>
+        <p class="adsnote" id="adsNote">지금은 <b>준비 자리</b>예요 · 제휴·협찬 링크는 <b>contents.json</b>의 partners에 넣으면 바로 연결됩니다.</p>
+      </div>
     </section>
 
     <!-- ======================= 함께 · 응원광장 ======================= -->
@@ -3797,6 +3960,7 @@ body.story-lock{overflow:hidden}
           <div class="cmwho">
             <input class="cmnick" id="cmNick" type="text" maxlength="12" value="오늘도 한 걸음" aria-label="익명 닉네임">
             <span class="cmday" id="cmMyDay">D+5</span>
+            <span class="cmtitle" id="cmTitle" hidden></span>
           </div>
         </div>
         <textarea class="cmtext" id="cmText" rows="3" maxlength="140" aria-label="나의 한 줄" placeholder="오늘 버틴 일, 작은 변화, 내일의 다짐… 짧아도 괜찮아요."></textarea>
@@ -3810,7 +3974,7 @@ body.story-lock{overflow:hidden}
 
       <p class="cmfoot">응원광장은 서로를 심판하지 않아요. 비방이나 조언 강요 없이, 오늘의 한 줄만 남겨주세요. 위급한 순간에는 ‘SOS·도움’ 탭에서 바로 연결할 수 있어요.</p>
 
-      <p class="foot">술뚝 · 365<br>PROTOTYPE</p>
+      <p class="foot">술뚝<br>PROTOTYPE</p>
     </section>
 
     <!-- ======================= SOS ======================= -->
@@ -3935,6 +4099,7 @@ body.story-lock{overflow:hidden}
           <p class="helplead">전화 한 통으로 시작할 수 있어요. 상담은 무료이고, 이야기는 비밀로 지켜집니다.</p>
         </div>
 
+        <div class="ko-care">
         <div class="hotline">
           <span class="k">365일 24시간 · 전국</span>
           <a href="tel:15770199">1577-0199</a>
@@ -4096,6 +4261,40 @@ body.story-lock{overflow:hidden}
         </div>
 
         <p class="fine">기관 정보 출처: 보건복지부 지정 전문병원 현황(2026), 중독바로알기(bgnmh.go.kr), A.A. 한국, 정신건강 위기상담전화 1577-0199. 주소·전화·지정 상태는 바뀔 수 있으니 방문 전에 확인하길 권해요. 응급 상황이면 119에 먼저 연락하세요.</p>
+        </div>
+
+        <div class="en-care">
+          <div class="hotline">
+            <span class="k">USA · Canada · 24/7 · free</span>
+            <a href="tel:18006624357">1-800-662-4357</a>
+            <span>SAMHSA National Helpline · treatment referral and information, in English and Spanish</span>
+          </div>
+
+          <div class="callrow">
+            <div class="cb"><b>UK · Drinkline</b><span>Free, confidential advice about your own or someone else's drinking</span></div>
+            <a class="callnum" href="tel:03001231110">0300 123 1110</a>
+          </div>
+          <div class="callrow">
+            <div class="cb"><b>Australia · National Alcohol &amp; Other Drug Hotline</b><span>24/7 · free and confidential</span></div>
+            <a class="callnum" href="tel:1800250015">1800 250 015</a>
+          </div>
+          <div class="callrow">
+            <div class="cb"><b>Alcoholics Anonymous · Meeting Finder</b><span>Local meetings worldwide, in person and online</span></div>
+            <a class="callnum" href="https://www.aa.org/find-aa">aa.org</a>
+          </div>
+          <div class="callrow">
+            <div class="cb"><b>SMART Recovery</b><span>Free self-management meetings, online and in person</span></div>
+            <a class="callnum" href="https://www.smartrecovery.org/">smartrecovery.org</a>
+          </div>
+
+          <div class="subh">If someone is in immediate danger</div>
+          <p class="subnote">Call your local emergency number first: 911 in the US and Canada, 999 in the UK, 000 in Australia, 112 in the EU, 119 in Korea. For seizures, hallucinations, high fever or chest pain after stopping alcohol, get medical help now — do not wait it out.</p>
+
+          <div class="subh">Finding treatment where you live</div>
+          <p class="subnote">Search "alcohol treatment" or "addiction counseling" with your city, or ask your doctor for a referral. In Korea, the 1577-0199 line connects you to a free community addiction center; switch the app back to 한국어 to see the full list of Korean centers and hospitals.</p>
+
+          <p class="fine">Helpline numbers and meeting times change — check the official page before you call. This app is not a medical service; for diagnosis and treatment, see a clinician. In an emergency, call your local emergency number.</p>
+        </div>
       </div>
     </section>
 
@@ -4189,15 +4388,16 @@ body.story-lock{overflow:hidden}
           <span class="meta" id="ptRoadBal">0P</span>
         </div>
         <div class="ptbox">
-          <p class="lead2">출석·노트·SOS·자가진단으로 포인트를 쌓아 건강한 대체 루틴과 기부로 바꿔요. 병원 진료비 할인은 의료법상 불가라, 비의료 리워드와 공공 캠페인으로만 연결합니다.</p>
-          <div class="ptmini"><span class="ic">🥤</span><span class="tx">논알콜 음료 · 허브티 체험 쿠폰</span><span class="cost">100P</span></div>
-          <div class="ptmini"><span class="ic">🏛️</span><span class="tx">지자체 · 지원센터 완주 바우처 응모권</span><span class="cost">200P</span></div>
-          <div class="ptmini"><span class="ic">🤝</span><span class="tx">회복 지원 기관 1,000원 매칭 기부</span><span class="cost">150P</span></div>
+          <p class="lead2">출석·노트·SOS·자가진단으로 포인트를 쌓아 앱 안의 칭호와 카드 꾸미기, AI 심층 코칭으로 바꿔요. 돈이 오가는 교환은 없고, 병원 진료비 할인도 의료법상 다루지 않아요.</p>
+          <div class="ptmini"><span class="ic">🏅</span><span class="tx">칭호 배지 · 작심삼일 돌파 → 술뚝 마스터</span><span class="cost">100P~</span></div>
+          <div class="ptmini"><span class="ic">✨</span><span class="tx">카드 테마 · 샴페인 골드 / 포레스트 민트 / 미드나잇 골드</span><span class="cost">150P~</span></div>
+          <div class="ptmini"><span class="ic">👑</span><span class="tx">스티커 · 마스터 왕관 / 불꽃 결심 / 트로피</span><span class="cost">100P~</span></div>
+          <div class="ptmini"><span class="ic">🤖</span><span class="tx">AI 코치 심층 코칭 패스 · 3주 플랜</span><span class="cost">200P</span></div>
           <button class="ptopen" id="ptOpen2">포인트함 열기 · <span id="ptRoadBal2">0P</span></button>
         </div>
       </section>
 
-      <p class="foot">술뚝 · 365<br>PROTOTYPE</p>
+      <p class="foot">술뚝<br>PROTOTYPE</p>
     </section>
   </main>
 </div>
@@ -4209,6 +4409,17 @@ body.story-lock{overflow:hidden}
 </div>
 
 <div class="pttoast" id="ptToast" role="status" aria-live="polite"></div>
+
+<div class="adinfowrap" id="adInfo" aria-hidden="true">
+  <div class="adinfobox" role="dialog" aria-modal="true" aria-labelledby="adInfoTitle">
+    <h3 id="adInfoTitle">제휴 배너 준비 자리</h3>
+    <p>아직 연결된 제휴 링크가 없어요. <code>contents.json</code>의 <code>partners</code> 배열에 <code>url</code>을 넣으면 이 자리에서 바로 그 링크로 열립니다. 쿠팡 파트너스나 브랜드 협찬 주소를 넣어 두면 앱을 고치지 않아도 반영돼요.</p>
+    <p>지금은 404로 이어지는 임시 링크를 만들지 않고, 준비 중이라는 안내만 보여드립니다.</p>
+    <div class="adinfoacts">
+      <button type="button" class="ok" id="adInfoClose">확인</button>
+    </div>
+  </div>
+</div>
 
 <div class="ptwrap" id="ptWrap" aria-hidden="true">
   <div class="ptsheet" role="dialog" aria-modal="true" aria-labelledby="ptTitle">
@@ -4228,14 +4439,16 @@ body.story-lock{overflow:hidden}
     </ul>
 
     <div class="ptlaw">
-      <span class="ic" aria-hidden="true">⚖️</span>
-      <p><b>의료법 안내</b> · 병원 진료비 직접 할인은 의료법상 불가합니다. 포인트는 <b>비의료 건강·대체 리워드</b>와 <b>공공 캠페인·기부 연계</b>에만 씁니다.</p>
+      <span class="ic" aria-hidden="true">🎟️</span>
+      <p><b>앱 안에서 바로 쓰는 리워드</b> · 돈이 오가는 교환은 없어요. 포인트는 <b>칭호·카드 꾸미기·AI 심층 코칭</b>처럼 이 앱 안에서만 쓰이고, 병원 진료비 할인은 의료법상 불가라 다루지 않아요.</p>
     </div>
 
-    <h3>교환할 수 있는 리워드</h3>
+    <h3>포인트로 여는 것들</h3>
     <div class="ptlist" id="ptList"></div>
 
-    <h3>내 교환권 <span id="ptVCount" style="color:var(--faint);font-weight:400"></span></h3>
+    <p class="ptsub" style="margin-top:-4px">테마·스티커는 <b>약속카드 · 스토리카드 화면</b>의 칩에서 탭 한 번으로 갈아입을 수 있어요.</p>
+
+    <h3>내 해금함 <span id="ptVCount" style="color:var(--faint);font-weight:400"></span></h3>
     <div class="ptvlist" id="ptVouchers"></div>
   </div>
 </div>
@@ -4285,7 +4498,7 @@ body.story-lock{overflow:hidden}
       <div class="nycert-card">
         <span class="nycert-eb">CERTIFICATE OF 30 DAYS</span>
         <b>30일 금주 완주 인증</b>
-        <span class="nycert-period">2027.01.01 – 01.30 · 술뚝 365</span>
+        <span class="nycert-period">2027.01.01 – 01.30 · 술뚝</span>
         <div class="nycert-row"><span>아낀 술값</span><b id="nyCertMoney">0원</b></div>
         <div class="nycert-row"><span>되찾은 시간</span><b id="nyCertTime">0분</b></div>
         <div class="nycert-row"><span>출석</span><b>30 / 30</b></div>
@@ -4371,10 +4584,10 @@ body.story-lock{overflow:hidden}
           <span class="pc-spk s2" aria-hidden="true"></span>
           <span class="pc-spk s3" aria-hidden="true"></span>
           <div class="pc-top">
-            <span class="pc-eb">⚡ 술뚝 · 365</span>
+            <span class="pc-eb">⚡ 술뚝</span>
             <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
           </div>
-          <div class="pcard-stamp" aria-label="오늘부터 1일 미니 달력 스티커"><i class="pcs-ring rc-l" aria-hidden="true"></i><i class="pcs-ring rc-r" aria-hidden="true"></i><span class="pcs-bar">DAY 1</span><span class="pcs-day"><b>오늘부터</b><em>1일!</em></span></div>
+          <div class="pcard-stamp st-day" id="pactStamp" aria-label="오늘부터 1일 미니 달력 스티커"><span class="pcs-deco" id="pactStampDeco" aria-hidden="true">🗓</span><i class="pcs-ring rc-l" aria-hidden="true"></i><i class="pcs-ring rc-r" aria-hidden="true"></i><span class="pcs-bar">DAY 1</span><span class="pcs-day"><b>오늘부터</b><em>1일!</em></span></div>
           <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
           <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
           <div class="pcard-bub">
@@ -4392,6 +4605,12 @@ body.story-lock{overflow:hidden}
         </div>
         <span class="pcard-issue" id="pactCardIssued">2026.12.06 발급</span>
       </div>
+    </div>
+
+    <div class="deco" id="pactDeco">
+      <div class="decrow"><span class="deck">THEME</span><div class="dechips" id="pactThemeChips"></div></div>
+      <div class="decrow"><span class="deck">STICKER</span><div class="dechips" id="pactStickerChips"></div></div>
+      <p class="decmsg" id="pactDecoMsg"></p>
     </div>
 
     <div class="pactacts">
@@ -4436,8 +4655,14 @@ body.story-lock{overflow:hidden}
       <span class="eb">🎬 STORY · 내 기록 한 편</span>
       <button id="storyClose" type="button" aria-label="스토리 닫기">✕</button>
     </div>
-    <h2 id="storyTitle">내 금주 스토리</h2>
+    <h2 id="storyTitle">내 금주 스토리 <span class="storybadge" id="storyBadge" hidden></span></h2>
     <p class="storylead">금주 노트와 사진·영상, 건강 기록을 시간 순서로 한 편에 담았어요. <b>표지 – 요약 – 기록 – 마무리</b> 순으로 넘겨 보세요.</p>
+
+    <div class="deco" id="storyDeco">
+      <div class="decrow"><span class="deck">THEME</span><div class="dechips" id="storyThemeChips"></div></div>
+      <div class="decrow"><span class="deck">STICKER</span><div class="dechips" id="storyStickerChips"></div></div>
+      <p class="decmsg" id="storyDecoMsg"></p>
+    </div>
 
     <div class="storysum" id="storySum"></div>
 
@@ -4623,6 +4848,7 @@ body.story-lock{overflow:hidden}
         <button type="button" class="cxq" data-cxq="퇴근 후 술 생각 날 때 뭘로 대신할까?">퇴근 후 술 생각 날 때 뭘로 대신할까?</button>
         <button type="button" class="cxq" data-cxq="잠이 안 와서 한 잔만 하고 싶어">잠이 안 와서 한 잔만 하고 싶어</button>
         <button type="button" class="cxq" data-cxq="한 번 마셨는데 다시 시작해도 될까?">한 번 마셨는데 다시 시작해도 될까?</button>
+        <button type="button" class="cxq deep" id="cxDeepChip" data-cxq="심층 코칭 3주 플랜" hidden>🧠 심층 코칭 · 3주 플랜</button>
       </div>
       <div class="cxinrow">
         <textarea class="cxinput" id="cxInput" rows="1" placeholder="코치에게 물어보기 (예: 내일 상사가 술 먹자고 해요)"></textarea>
@@ -5115,7 +5341,7 @@ body.story-lock{overflow:hidden}
   var PACT_PREFIX = 'to.pact.';
   var PACT_DAYS = [7, 14, 30, 100];
   var PACT_LINK = 'https://timeowners.github.io/';
-  var PACT_TITLE = '술뚝 · 365 금주';
+  var PACT_TITLE = '술뚝';
   var PACT_VOW = '오늘의 한 잔보다 내일의 나를 택한다.';
 
   function dotDate(iso){ return String(iso == null ? '' : iso).replace(/-/g, '.'); }
@@ -5227,6 +5453,19 @@ body.story-lock{overflow:hidden}
   }
   function pactShareText(c, withLink){
     var n = pactNorm(c);
+    if (root.TOLang && root.TOLang.getLang() === 'en'){
+      var tr = function(s){ return String(s); };
+      var w = pactWitness(n);
+      var t2 = '🤝 Sobriety Pact\n\n'
+        + (n.challenger || 'Me') + ' pledges to stay alcohol-free for ' + n.days + ' days\n'
+        + dotDate(n.start) + ' – ' + dotDate(n.end) + '\n\n'
+        + 'One drink, and I owe ' + w + ' a ' + pactForfeitParts(n).obj + '.\n\n'
+        + '“' + n.vow + '”\n\n'
+        + 'Witness ' + w + ' · No. ' + (n.id || 'to be issued') + '\n'
+        + '술뚝';
+      if (withLink !== false) t2 += '\n' + PACT_LINK;
+      return t2;
+    }
     var t = '🤝 금주 약속카드\n\n'
       + pactDecl(n) + '\n'
       + pactClause(n) + '\n\n'
@@ -5433,6 +5672,24 @@ body.story-lock{overflow:hidden}
     return sign + s.weightDelta + 'kg';
   }
   function storyCaption(s){
+    if (root.TOLang && root.TOLang.getLang() === 'en'){
+      var L2 = [(s.sample ? '[Sample] ' : '') + '🌅 My sobriety story · Day ' + s.day];
+      L2.push('The ' + s.day + ' days I took back from alcohol, one page at a time.');
+      var a2 = [];
+      if (s.checkinCount) a2.push(s.checkinCount + ' check-ins');
+      if (s.streak) a2.push(s.streak + '-day streak');
+      if (a2.length) L2.push('· ' + a2.join(' · '));
+      var b2 = [];
+      if (s.noteCount) b2.push(s.noteCount + ' notes');
+      if (s.mediaCount) b2.push(s.mediaCount + ' photos/videos');
+      if (b2.length) L2.push('· ' + b2.join(' · '));
+      if (s.weightDelta !== null && s.weightDelta !== undefined){
+        L2.push('· Weight ' + s.weightFirst + 'kg → ' + s.weightLast + 'kg (' + storyWeightText(s) + ')');
+      }
+      if (s.lastText && s.lastText.text) L2.push('', '“' + storyTrim(s.lastText.text, 70) + '”');
+      L2.push('', '#SULTUK #alcoholfree #soberstory #365days', STORY_LINK);
+      return L2.join('\n');
+    }
     var lines = [(s.sample ? '[예시] ' : '') + '🌅 내 금주 스토리 · ' + s.day + '일째 (D+' + s.day + ')'];
     lines.push('술 대신 되찾은 ' + s.day + '일, 이렇게 지나갔어요.');
     var a = [];
@@ -5451,7 +5708,15 @@ body.story-lock{overflow:hidden}
     return lines.join('\n');
   }
   function storySample(startISO, todayIs){
-    var texts = [
+    var EN = !!(root.TOLang && root.TOLang.getLang() === 'en');
+    var texts = EN ? [
+      { mood: 'tired', text: 'Day one. I walked straight past the convenience store on the way home. Nothing much, yet oddly proud.' },
+      { mood: 'win', text: 'At the company dinner: “Water for me tonight.” I thought twice, then said it.' },
+      { mood: 'work', text: 'Walked thirty minutes instead of drinking. I fall asleep faster now.' },
+      { mood: 'calm', text: 'I had forgotten weekends could be this long. Two coffees, one chapter.' },
+      { mood: 'fresh', text: 'A little lighter on the scale. But the lighter mornings came first.' },
+      { mood: 'win', text: 'A week today. Tomorrow, another one without a drink.' }
+    ] : [
       { mood: 'tired', text: '첫날. 퇴근길에 편의점 앞을 그냥 지나쳤다. 별일 아닌데 이상하게 뿌듯했다.' },
       { mood: 'win', text: '회식 자리에서 “오늘은 물로” 한마디. 두 번 생각했지만 결국 말했다.' },
       { mood: 'work', text: '술 대신 저녁에 30분 걸었다. 잠이 오는 시간이 빨라졌다.' },
@@ -5579,6 +5844,1014 @@ body.story-lock{overflow:hidden}
   };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 /* ==LOGIC-END== */
+/* ==I18N-START== */
+(function(root){
+  'use strict';
+  var KEY = 'to.lang';
+  var DICT = {
+ "술뚝": "SULTUK",
+ "술 대신 되찾은 시간": "Reclaim Your Time, Alcohol-Free",
+ "내 인생, 내 시간의 주인은 술이 아니라 나다": "My life, my time — owned by me, not alcohol.",
+ "미리보기": "Preview",
+ "내 기록 설정": "My settings",
+ "화면 이동": "Navigate",
+ "오늘": "Today",
+ "중독탈출기": "Stories",
+ "함께": "Community",
+ "SOS·도움": "SOS · Help",
+ "365 로드맵": "Roadmap",
+ "일차": "days",
+ "오늘 아직": "Not yet today",
+ "되찾은 시간": "Time reclaimed",
+ "아낀 술값": "Money saved",
+ "WITNESS PLEDGE · 약속카드": "WITNESS PLEDGE · SOBRIETY PACT",
+ "금주 약속카드 만들기": "Create a sobriety pact",
+ "가족·친구에게 먼저 약속하면, 흔들리는 밤이 달라져요": "Promise someone first — the shaky nights change.",
+ "만들기": "Create",
+ "보기": "View",
+ "예약": "Reserve",
+ "새해 30일 금주 챌린지": "New Year 30-Day Challenge",
+ "1월 1일부터 30일 · 지금 예약하면 함께 시작해요": "Jan 1 – 30 · Reserve now and start together",
+ "일차 미리보기": "Day preview",
+ "테스트용 · 실제 기록은 그대로": "For testing · your real record stays",
+ "첫날": "Day 1",
+ "고비": "The hump",
+ "일주일": "Week 1",
+ "2주": "2 weeks",
+ "한 달": "1 month",
+ "100일": "100 days",
+ "1년": "1 year",
+ "실제로 돌아가기": "Back to real",
+ "유혹 시간대": "Danger window",
+ "18시": "6 pm",
+ "21시": "9 pm",
+ "00시": "12 am",
+ "03시": "3 am",
+ "06시": "6 am",
+ "밤 9시부터 새벽 2시가 제일 위험한 구간이에요. 그 시간에 할 루틴을 미리 정해두면 훨씬 수월해요.": "The riskiest stretch is 9 pm to 2 am. Decide your routine for that window in advance and it gets much easier.",
+ "오늘의 출석": "Today's check-in",
+ "일 연속": "day streak",
+ "술뚝 · ALCOHOL-FREE": "SULTUK · ALCOHOL-FREE",
+ "오늘도": "Today,",
+ "술 안 마셨다": "Alcohol-Free",
+ "오늘 밤, 도장 한 번 찍어두세요": "Stamp it once tonight, before bed",
+ "2주 전": "2 weeks ago",
+ "오늘의 한 줄": "Today's line",
+ "오늘 마시지 않은 것이 오늘의 성과다.": "Not drinking today is today's achievement.",
+ "— 술뚝": "— SULTUK",
+ "건강 체크": "Health check",
+ "몸무게": "Weight",
+ "첫 기록 대비": "since first entry",
+ "몸무게를 두 번 이상 기록하면 추이 그래프가 그려져요.": "Log your weight twice or more and the trend line appears.",
+ "수면": "Sleep",
+ "컨디션": "Condition",
+ "오늘 수치": "Today's numbers",
+ "오늘로": "Today",
+ "수면 시간": "Sleep",
+ "시간": "h",
+ "혈압": "Blood pressure",
+ "아침 컨디션": "Morning condition",
+ "기타 수치 메모": "Other readings",
+ "기록 저장": "Save record",
+ "금주 노트": "Sobriety notes",
+ "오늘의 기록": "Today's entry",
+ "사진 · 영상": "Photo · video",
+ "사진은 함께 저장 · 영상 파일은 미리보기만": "Photos save with your note · videos preview only",
+ "📷 사진 첨부": "📷 Add photo",
+ "🎬 짧은 영상 미리보기": "🎬 Video preview",
+ "사진 1장": "1 photo",
+ "노트를 저장하면 함께 남아요": "Saved along with your note",
+ "크게 보기": "View",
+ "바꾸기": "Replace",
+ "빼기": "Remove",
+ "영상 파일은 용량 문제로 현재 화면에서만 미리보기 되며 영구 보관하려면 링크를 입력해 주세요": "Video files preview on this screen only (file size); paste a link to keep one.",
+ "미리보기 끄기": "Turn preview off",
+ "영상 링크": "Video link",
+ "저장": "Save",
+ "MY SOBRIETY STORY · 내 기록 한 편": "MY SOBRIETY STORY · ONE EPISODE",
+ "금주 스토리 만들기": "Build my sobriety story",
+ "노트·사진·건강 기록을 한 편의 스토리로 엮어 드려요": "Your notes, photos and health logs, woven into one story.",
+ "포인트함 열기": "Open my points",
+ "2027 새해 30일 금주 챌린지 열기": "Open the New Year 30-day challenge",
+ "오늘도 술 안 마셨다 출석 도장 찍기": "Stamp today: alcohol-free",
+ "그래프로 볼 지표": "Metric to chart",
+ "몸무게 kg": "Weight in kg",
+ "수축기 혈압": "Systolic",
+ "이완기 혈압": "Diastolic",
+ "아침 컨디션 1~5점": "Morning condition, 1 to 5",
+ "예: γ-GTP 45, 공복혈당 98": "e.g. γ-GTP 45, fasting glucose 98",
+ "오늘의 컨디션 고르기": "Pick today's condition",
+ "오늘 하루는 어땠나요? 술 대신 채운 것, 버틴 순간 한 줄.": "How was today? What filled the space instead — one line.",
+ "오늘의 금주 메모": "Today's sobriety note",
+ "첨부한 사진 미리보기": "Attached photo preview",
+ "유튜브·쇼츠·인스타 링크 (선택)": "YouTube · Shorts · Instagram link (optional)",
+ "지금 이 10분,": "The next ten minutes,",
+ "그리고 연결되는 곳": "and where to reach out",
+ "10분 버티기": "10-minute hold",
+ "자가진단": "Self check",
+ "기관·병원": "Care near you",
+ "SOS 버티기": "SOS hold",
+ "15초 테스트": "15-second test",
+ "지금": "Now",
+ "술 땡겨요?": "Craving a drink?",
+ "10분 동안 할 일을 하나씩 바꿔드릴게요.": "For ten minutes I'll swap in one small task at a time.",
+ "지금 필요한 건 결심이 아니라 다른 할 일이에요.": "What you need isn't willpower — it's something else to do.",
+ "남은 시간": "Time left",
+ "지금 해볼 것": "Do this now",
+ "그만 버티기": "Stop holding",
+ "위기 방어 성공!": "Craving held off!",
+ "한 번 더": "Go again",
+ "오늘은 여기까지": "That's enough for today",
+ "오늘 방어": "Today",
+ "누적 방어": "All time",
+ "아직 방어 기록이 없어요": "No holds logged yet",
+ "잠깐의 유혹은 대개 10분 안에 지나갑니다.": "A craving usually passes within ten minutes.",
+ "그 10분을 나만의 대체 루틴으로 채워보세요.": "Fill those ten minutes with your own replacement routine.",
+ "내 음주 습관,": "My drinking,",
+ "지금 얼마나 위험할까": "how risky is it right now?",
+ "세계보건기구(WHO)가 만든 AUDIT를 한국 실정에 맞춘 10문항 선별검사예요. 최근 1년을 떠올리며 답해 주세요. 1분이면 끝나요.": "The WHO's AUDIT — a 10-question screening check. Think about the last 12 months; it takes a minute. Not a diagnosis.",
+ "AI 금주 컨설팅": "AI sobriety coaching",
+ "상황 2~3개만 고르면 이번 주 맞춤 플랜 3가지를 만들어 드려요": "Pick two or three situations and I'll build three plans for this week.",
+ "시작 ›": "Start ›",
+ "채점 기준": "Scoring for",
+ "남성": "Male",
+ "여성": "Female",
+ "처음부터": "Start over",
+ "이 검사는 진단이 아니라 위험도를 가늠하는 참고용 선별검사예요. 정확한 진단은 전문의 상담으로 확인해 주세요. 결과와 상관없이 걱정된다면 아래 '기관·병원'에서 상담처를 찾아볼 수 있어요.": "This is a screening check for risk, not a diagnosis. For a real diagnosis, talk to a doctor. If you're worried whatever the score, open 'Care near you' below.",
+ "혼자 끊기 어려울 때,": "When stopping alone feels impossible,",
+ "연결되는 곳": "here's where to reach out",
+ "Together · 응원광장": "Together · Cheer Square",
+ "혼자 지나는 밤이": "Nights don't have to be",
+ "아니라는 걸,": "spent alone —",
+ "여기서 알았어요": "I learned that here.",
+ "같은 시간을 건너는 사람들의 짧은 한 줄을 모았어요. 읽고, 공감하고, 나도 한 줄 남겨보세요.": "One short line each, from people crossing the same hours. Read, nod, then leave your own.",
+ "🤝 금주 약속카드": "🤝 Sobriety pact card",
+ "혼자 다짐하면 흔들릴 때가 있어요. 와이프·친구·아이들에게 먼저 약속하고, 만든 카드를 카톡으로 보내보세요.": "Promises made alone wobble. Promise your partner, a friend or your kids first — then send the card they can hold you to.",
+ "🤝 금주 약속카드 만들기": "🤝 Create a sobriety pact",
+ "솔직히 먼저 알려드려요": "Straight up, first:",
+ "현재는 시제품 화면이라 예시 이야기와 내가 쓴 글이 함께 보이며, 정식 앱 출시 시 실제 사용자들의 실시간 글이 연결됩니다.": "This is a prototype, so sample stories and your own posts appear together. In the full app, real people's posts stream in live.",
+ "전체": "All",
+ "고비 넘김": "Hurdles",
+ "변화 후기": "Changes",
+ "오늘의 다짐": "Today's vow",
+ "한 줄 남기기": "Leave a line",
+ "응원광장은 서로를 심판하지 않아요. 비방이나 조언 강요 없이, 오늘의 한 줄만 남겨주세요. 위급한 순간에는 ‘SOS·도움’ 탭에서 바로 연결할 수 있어요.": "Cheer Square doesn't judge. No put-downs, no unsolicited advice — just one line about today. In a crisis, the SOS · Help tab connects you right away.",
+ "이야기 분류": "Story categories",
+ "익명 닉네임": "Anonymous nickname",
+ "나의 한 줄": "My line",
+ "오늘 버틴 일, 작은 변화, 내일의 다짐… 짧아도 괜찮아요.": "What you got through, a small change, tomorrow's vow… short is fine.",
+ "Detox Escape · 중독탈출기": "Detox Escape · Stories",
+ "중독에서 빠져나온": "Stories of people who",
+ "사람들의 기록": "walked out of addiction",
+ "30일부터 4년까지, 각자의 속도로 술을 놓아준 사람들의 후기와 다큐·전문가 이야기, 하루씩 쌓아온 금주 기록까지 한자리에 모았어요.": "Thirty days to four years: people who let go of alcohol at their own pace, documentaries and expert talks, and a day-by-day sobriety log — all in one place.",
+ "검색 결과 0건": "No results",
+ "🔎 유튜브에서 더 찾기": "🔎 Search more on YouTube",
+ "걸린 항목이 없어요. 다른 낱말로 찾아보거나, 아래 유튜브 검색으로 이어가 보세요.": "Nothing matched. Try another word, or continue with the YouTube search below.",
+ "금주 후기": "Sobriety stories",
+ "다큐": "Documentaries",
+ "전문가": "Experts",
+ "금주 도서": "Sobriety books",
+ "유튜버들의 금주 후기": "YouTubers' sobriety stories",
+ "한 달을 끊어본 도전부터 4년을 이어온 기록까지, 그리고 365일을 하루씩 채운 타임오너의 시리즈까지. 채널도 방식도 다르지만 결론은 비슷해요 — 끊으니 몸과 하루가 달라졌다고.": "From a one-month challenge to a four-year streak, plus 365 days logged one at a time. Different channels, different methods, the same conclusion — body and days change when you stop.",
+ "제목과 채널명을 YouTube에서 직접 확인한 실제 영상만 담았어요. 카드를 누르면 YouTube로 열립니다.": "Only real videos, with titles and channels checked on YouTube. Tap a card to open it there.",
+ "시리즈": "Series",
+ "타임오너": "Time Owner",
+ "9편 · 1~365일차": "9 videos · Day 1–365",
+ "(시리즈) 타임오너 · 365일 일일금주영상": "(Series) Time Owner · 365 Daily Sobriety Videos",
+ "1일차부터 365일차까지, 하루 한 편씩 남긴 금주 기록입니다. 아래 일차 칩을 누르면 그날의 영상을 바로 볼 수 있어요 — 1·3·7·14·30·60·100·200·365일차.": "One video for each day from 1 to 365. Tap a day chip to open that day's video — 1, 3, 7, 14, 30, 60, 100, 200, 365.",
+ "1일차 기록이에요. 칩을 눌러 다른 일차로 넘겨보세요.": "You're on Day 1. Tap a chip to move to another day.",
+ "1일차 · 마지막 술": "Day 1 · The last drink",
+ "3일차 · 금단현상": "Day 3 · Withdrawal",
+ "7일차 · 일주일의 변화": "Day 7 · One week in",
+ "14일차 · 술과 사회": "Day 14 · Alcohol and society",
+ "30일차 · 술자리": "Day 30 · Drinking occasions",
+ "60일차 · 꾸준함": "Day 60 · Consistency",
+ "100일차 · 100일 달성": "Day 100 · Hundred days",
+ "200일차 · 200일 달성": "Day 200 · Two hundred days",
+ "365일차 · 1년 완주": "Day 365 · One full year",
+ "🚀 금주 시작": "🚀 Getting started",
+ "😣 금단현상": "😣 Withdrawal",
+ "📈 1주 변화": "📈 First week",
+ "🧠 중독 이해": "🧠 Understanding addiction",
+ "🍻 술자리": "🍻 Social drinking",
+ "⏳ 꾸준함": "⏳ Consistency",
+ "💯 100일": "💯 100 days",
+ "💯 200일": "💯 200 days",
+ "🏁 1년 완주": "🏁 One year done",
+ "오늘 해볼 것": "Try today",
+ "술 마시던 그 시간에 할 일을 하나 정해두세요. 첫날은 결심보다 환경을 바꾸는 날이에요.": "Decide what fills the hour you used to drink. Day one is about changing your surroundings, not your resolve.",
+ "잠이 얕은 밤이면 물 한 잔, 가벼운 스트레칭. 금단현상은 대개 며칠 안에 옅어집니다.": "On a shallow-sleep night: a glass of water, light stretching. Withdrawal usually fades within days.",
+ "일주일 동안 몸에 생긴 작은 변화를 한 줄로 적어보세요. 다음 주에 비교가 됩니다.": "Write one line about a small change in your body this week. Next week you'll have something to compare.",
+ "내 음주를 ‘의지’가 아니라 ‘환경’의 문제로 한 번 다시 보세요.": "Try seeing your drinking as a problem of surroundings, not of willpower.",
+ "한 달 채운 나에게 상 하나. 아낀 술값으로 술 대신 쓸 물건을 사보세요.": "A prize for a month done: spend what you saved on something other than alcohol.",
+ "지금 반복하고 있는 하루 루틴 중 하나만 골라 3개월 더 가보세요.": "Pick one routine you already repeat and keep it for three more months.",
+ "100일을 채웠다면 오늘 소감을 한 줄 남겨두세요. 200일째 다시 읽습니다.": "If you've reached 100 days, leave one line about how it feels. You'll reread it at 200.",
+ "남은 165일의 목표를 다시 적어보세요. 절반을 넘기면 방심이 옵니다.": "Write down a goal for the next 165 days. Past halfway is where people get careless.",
+ "영상의 10가지 중 지금 내게 가장 약한 것 하나를 골라 이번 주에 해보세요.": "Pick the one of the ten that's weakest for you right now and work on it this week.",
+ "이 시리즈 9편은 타임오너(@timeowner) 채널의 실제 ‘일일금주영상’과 바로 연결돼 있어요 — 1·3·7·14·30·60·365일차는 일반 영상, 100·200일차는 Shorts입니다. 카드의 제목과 요약은 그 영상의 제목과 설명에서 가져왔고, 영상이 올라온 날짜도 함께 적었어요. 썸네일이나 ‘영상 보기’를 누르면 YouTube에서 열립니다.": "These nine videos link straight to the real daily sobriety series on the Time Owner channel — days 1, 3, 7, 14, 30, 60 and 365 are full videos; 100 and 200 are Shorts. Titles, summaries and upload dates come from each video. Tap a thumbnail or 'Watch' to open it on YouTube.",
+ "30일": "30 days",
+ "2년": "2 years",
+ "4년": "4 years",
+ "9개월": "9 months",
+ "2부": "Part 2",
+ "5분": "5 min",
+ "28분": "28 min",
+ "8분": "8 min",
+ "가족용": "For families",
+ "의사": "Doctors",
+ "▶ 유튜브에서 보기": "▶ Watch on YouTube",
+ "함께 보면 좋은 금주·치료 다큐": "Documentaries worth watching together",
+ "금주 후기 영상과 함께 보면 좋은, 술과 중독을 더 깊이 다룬 방송 다큐를 골랐어요. 시간 날 때 한 편씩 보면 좋아요.": "Broadcast documentaries that go deeper into alcohol and addiction — good companions to the stories above, one at a time.",
+ "제목과 채널을 YouTube에서 직접 확인한 실제 영상만 담았어요. 누르면 YouTube로 열립니다.": "Only real videos, with titles and channels checked on YouTube. Tap to open.",
+ "의사·전문가에게 듣기": "Hear from doctors and experts",
+ "정신건강의학과 전문의와 대학병원이 직접 설명하는 영상만 모았어요. 금단 증상, 불면, 가족 대처, 재발까지.": "Only videos where psychiatrists and university hospitals explain it themselves: withdrawal, insomnia, helping a family member, relapse.",
+ "의사·기관 이름과 영상 제목은 YouTube에서 확인한 그대로 적었어요. 진단과 처방은 꼭 진료로 확인해 주세요.": "Doctor and hospital names and video titles are exactly as listed on YouTube. For diagnosis and prescriptions, see a clinician.",
+ "금주에 도움이 되는 책": "Books that help",
+ "영상보다 조용히 읽고 싶은 날에. 중독치료 · 마음치료 · 금주 주제로 여섯 권을 골랐어요.": "For days you'd rather read quietly: six books on addiction care, the mind, and sobriety.",
+ "중독치료": "Addiction care",
+ "마음치료": "Mind care",
+ "금주": "Sobriety",
+ "예스24에서 보기": "View on Yes24",
+ "교보문고에서 보기": "View on Kyobo",
+ "A.A. 한국 안내 보기": "A.A. Korea guide",
+ "서점 링크는 예스24 · 교보문고 · A.A. 한국 안내 페이지로 이어집니다. 판매처와 가격은 달라질 수 있어요.": "Book links open Yes24, Kyobo and the A.A. Korea guide. Sellers and prices vary.",
+ "가까운 상담·치료 기관이 필요하면, 지역을 넣어 바로 찾아볼 수 있어요.": "If you need a clinic or counselor nearby, enter your area to find one.",
+ "🏥 기관·병원에서 찾기": "🏥 Find care nearby",
+ "내 추천 보관함": "My saved picks",
+ "내가 좋았던 영상이나 책을 직접 모아 두는 곳이에요. 여기 저장한 카드는 위 검색에도 함께 걸립니다.": "Keep the videos and books that helped you. Anything saved here also shows up in search above.",
+ "＋ 추천 추가하기": "＋ Add a pick",
+ "🎬 영상": "🎬 Video",
+ "📚 책": "📚 Book",
+ "제목": "Title",
+ "필수": "required",
+ "링크": "Link",
+ "선택": "optional",
+ "한 줄 추천 이유": "Why you recommend it",
+ "보관함에 저장": "Save to my picks",
+ "닫기": "Close",
+ "아직 저장한 추천이 없어요. 좋았던 영상이나 책을 하나 남겨 보세요.": "Nothing saved yet. Add one video or book that helped.",
+ "저장한 추천은 이 기기(localStorage)에만 남습니다. 다른 기기와는 자동으로 동기화되지 않아요.": "Saved picks stay on this device only (localStorage); they don't sync across devices.",
+ "나도 추천하기": "Recommend something",
+ "다른 사람에게도 알려 주고 싶은 영상·책이 있다면 제보해 주세요. 보내주신 추천은 목록을 고칠 때 함께 살펴볼게요.": "Have a video or book worth passing on? Send it in — we'll look at it when we update the list.",
+ "🙋 제보 양식 열기 (구글 폼)": "🙋 Open the suggestion form (Google Form)",
+ "내 보관함에 먼저 저장하기": "Save to my picks first",
+ "제보 양식은 새 창에서 열립니다. 내 보관함에 먼저 저장해 두고 나중에 보내도 돼요.": "The form opens in a new window. You can save it to your picks first and send it later.",
+ "제보 양식 준비 중": "Suggestion form coming soon",
+ "아래 내용을 복사해 운영자에게 전달하거나, 내 추천 보관함에 먼저 저장할 수 있어요.": "Copy the text below to send to the team, or save it to your picks first.",
+ "내용 복사": "Copy text",
+ "내 보관함에 저장": "Save to my picks",
+ "영상 · 다큐 · 전문가 · 책 검색 (예: 불면, 뇌, 회고록)": "Search videos, docs, experts, books (e.g. sleep, brain, memoir)",
+ "중독탈출기 검색": "Search Stories",
+ "검색어 지우기": "Clear search",
+ "중독탈출기 목차": "Stories contents",
+ "일차 선택": "Choose a day",
+ "구분": "Type",
+ "영상·책 제목 (예: 술은 잘못이 없다)": "Video or book title",
+ "https://... (유튜브·서점 링크)": "https://… (YouTube or bookshop link)",
+ "나에게 좋았던 이유 (예: 3일차 밤에 보면 힘이 나요)": "Why it helped you",
+ "제보할 추천 내용": "Recommendation to send",
+ "% 왔어요": "% of the way",
+ "2027 새해": "New Year 2027",
+ "🎍 2027 새해 30일 금주 챌린지": "🎍 New Year 2027 · 30-day sobriety challenge",
+ "1월 1일부터 30일까지, 새해 첫 한 달을 술 없이 시작해요. 매일 도장을 찍고 30일을 채우면 완주 인증서와 술뚝 굿즈 신청이 열립니다.": "Start the first month of the year alcohol-free, Jan 1–30. Stamp every day, and at 30 days the completion certificate and SULTUK goods order open.",
+ "30일 출석": "30 check-ins",
+ "🎍 1월 1일 시작 예약하기": "🎍 Reserve a Jan 1 start",
+ "예약·인증 화면 자세히 보기 →": "See the reservation & certificate screen →",
+ "예약은 이 화면에만 저장돼요. 결제는 없고, 정식 앱에서는 1월 1일 시작 알림과 연결됩니다.": "Your reservation is stored on this screen only. No payment; in the full app it links to a Jan 1 start reminder.",
+ "3일차 · 첫 배지": "Day 3 · First badge",
+ "작심삼일 돌파, 첫 고비 넘기기": "Past the three-day hump",
+ "잠김": "Locked",
+ "7일차 · 첫 주": "Day 7 · First week",
+ "일주일의 변화 확인": "See the first week's change",
+ "14일차 · 2주": "Day 14 · Two weeks",
+ "금단현상 극복하기": "Riding out withdrawal",
+ "30일차 · 한 달": "Day 30 · One month",
+ "술자리 권유 넘기기": "Declining invitations",
+ "100일차 · 백일": "Day 100 · Hundred days",
+ "100일 달성": "100 days reached",
+ "365일차 · 1년": "Day 365 · One year",
+ "술 없는 사계절, 내 시간을 되찾은 1년": "Four seasons sober, a year of my own time back",
+ "약속카드": "Pact card",
+ "🤝 지인과 함께하는 금주 약속카드": "🤝 A sobriety pact with someone you know",
+ "돈 대신 가족·친구에게 포토카드 한 장으로 약속해 보세요. 실패 벌칙과 각오를 담아 카톡으로 바로 보낼 수 있어요.": "Instead of money, promise family or a friend with one photo card — forfeit and vow included, ready to send.",
+ "약속 상대": "Who you promise",
+ "가족 · 친구 · 동료": "Family · friends · colleagues",
+ "카드에 담는 것": "What's on the card",
+ "기간 · 벌칙 · 각오": "Period · forfeit · vow",
+ "보내는 법": "How to send",
+ "카톡·문자로 사진 한 장": "One photo by KakaoTalk or text",
+ "만든 카드는 이 기기에 저장되고, 보낸 사람에게는 사진 한 장으로 전해져요.": "The card is saved on this device and reaches whoever you send it to as a single photo.",
+ "같은 일차 응원방": "Rooms for the same day",
+ "비슷한 일차의 사람들이 매일 한 줄씩 남기는 곳. 고비 넘긴 이야기와 변화 후기를 읽다 보면 덜 외롭습니다.": "Where people at a similar day leave a line each day. Reading how others got through the wall makes it less lonely.",
+ "응원광장 둘러보기": "Browse Cheer Square",
+ "지금은 예시 이야기와 내가 쓴 글이 함께 보이는 시제품 화면이에요. 정식 앱에서는 실제 사용자들의 글이 실시간으로 연결됩니다.": "This prototype shows sample stories alongside your own posts. In the full app, real posts arrive live.",
+ "포인트 & 리워드": "Points & rewards",
+ "출석·노트·SOS·자가진단으로 포인트를 쌓아 건강한 대체 루틴과 기부로 바꿔요. 병원 진료비 할인은 의료법상 불가라, 비의료 리워드와 공공 캠페인으로만 연결합니다.": "Earn points for check-ins, notes, SOS holds and self-checks, then turn them into healthy replacement routines and donations. Medical-fee discounts aren't allowed by law, so rewards stay non-medical or go to public campaigns.",
+ "논알콜 음료 · 허브티 체험 쿠폰": "Non-alcoholic drinks · herbal tea voucher",
+ "포인트함 열기 ·": "Open my points ·",
+ "내 포인트": "My points",
+ "오늘 출석하면 +10P": "+10P when you check in today",
+ "하루 한 번씩 쌓이고, 교환하면 바로 내려가요.": "One a day, and the balance drops as soon as you redeem.",
+ "오늘 출석 도장": "Today's check-in stamp",
+ "금주 노트 쓰기": "Sobriety note",
+ "SOS 10분 방어": "10-minute SOS hold",
+ "AUDIT-K 자가진단": "AUDIT-K self check",
+ "의료법 안내": "A note on the law",
+ "· 병원 진료비 직접 할인은 의료법상 불가합니다. 포인트는": "· Direct discounts on medical fees aren't allowed under medical law. Points go only to",
+ "비의료 건강·대체 리워드": "non-medical health and replacement rewards",
+ "와": "and",
+ "공공 캠페인·기부 연계": "public campaigns and donations",
+ "에만 씁니다.": ".",
+ "교환할 수 있는 리워드": "Rewards you can redeem",
+ "내 교환권": "My vouchers",
+ "2027년 1월 1일부터 30일, 새해 첫 한 달을 술 없이 시작해요. 매일 도장을 찍고 30일을 채우면": "Jan 1–30, 2027: start the year's first month alcohol-free. Stamp every day and at 30 days the",
+ "완주 인증서": "completion certificate",
+ "술뚝 굿즈 신청": "SULTUK goods order",
+ "이 열립니다.": "open.",
+ "시작 예약": "Reserve a start",
+ "2027년 1월 1일부터 30일 금주 챌린지 함께 시작하기": "Join the Jan 1–30, 2027 sobriety challenge",
+ "30일 출석 캘린더": "30-day check-in calendar",
+ "2027.01.01 – 01.30 · 하루 도장 1번": "Jan 1 – 30, 2027 · one stamp a day",
+ "체험용 30일 완주 미리보기": "Preview a 30-day finish",
+ "1월 1일부터 매일 밤 도장이 이 칸에 하나씩 채워져요.": "From Jan 1, one square fills each night.",
+ "🎁 30칸을 모두 채우면 인증서가 열려요": "🎁 Fill all 30 squares to open your certificate",
+ "아직": "Still",
+ "칸이에요. 완주 인증서와 굿즈 신청 화면은 위의": "squares in. The certificate and goods screens are at the",
+ "로 지금 바로 확인해 볼 수 있어요.": "link above — you can look now.",
+ "🎁 30일 완주 인증서 & 굿즈 신청": "🎁 30-day certificate & SULTUK goods",
+ "30일 금주 완주 인증": "30 days alcohol-free",
+ "2027.01.01 – 01.30 · 술뚝": "Jan 1 – 30, 2027 · SULTUK",
+ "출석": "Check-ins",
+ "30일을 채운 기록으로 인증서가 열렸어요.": "Thirty days logged — your certificate is open.",
+ "📋 SNS 인증 텍스트 복사": "📋 Copy the social post text",
+ "복사 버튼이 막히는 화면에서는 위 글을 길게 눌러 복사해 주세요.": "If the copy button is blocked, press and hold the text above to copy.",
+ "🎁 술뚝 굿즈 신청서 열기": "🎁 Open the SULTUK goods order",
+ "이름": "Name",
+ "연락처": "Phone",
+ "주소": "Address",
+ "사이즈": "Size",
+ "선택 안 함": "No preference",
+ "메모": "Notes",
+ "신청서 저장": "Save order",
+ "시제품 화면입니다. 지금 저장한 신청서는 이 화면에만 남고 실제로 발송되지 않아요. 정식 출시 시": "This is a prototype. The order stays on this screen and is never sent. At launch it connects to",
+ "수령 안내": "delivery notice",
+ "실제 배송": "real shipping",
+ "으로 연결됩니다.": ".",
+ "술뚝 시제품 · 예약과 인증 기록은 이 기기의 화면(localStorage)에만 저장됩니다. 결제·배송은 아직 열려 있지 않아요.": "SULTUK prototype · reservations and certificates are stored on this device only (localStorage). Payment and shipping aren't open yet.",
+ "💌 가족·친구에게 보내는 약속": "💌 A promise to family or a friend",
+ "10초면 끝나요. 누군가에게 먼저 약속하면, 그 한 장이 흔들리는 밤을 잡아줍니다. 만든 카드는": "Ten seconds. Promise someone first, and that one card holds a shaky night together. The card you make can be",
+ "카톡으로 보내거나 이미지로 저장": "sent by KakaoTalk or saved as an image",
+ "할 수 있어요.": "— your choice.",
+ "1 · 도전자": "1 · Who's taking it on",
+ "2 · 증인 (받는 분)": "2 · Witness (who receives it)",
+ "3 · 도전 기간": "3 · The period",
+ "오늘부터 7일": "7 days from today",
+ "4 · 실패 시 벌칙": "4 · Forfeit if you slip",
+ "5 · 한마디 각오": "5 · A word of resolve",
+ "⚡ 술뚝": "⚡ SULTUK",
+ "🎉 7일 금주 챌린지": "🎉 7-day sobriety challenge",
+ "오늘부터": "From today",
+ "1일!": "1 day!",
+ "금주 약속카드": "Sobriety Pact",
+ "님은": "pledges",
+ "(7일)": "(7 days)",
+ "금주합니다!": "to stay alcohol-free!",
+ "😵 실패하면": "😵 If I slip",
+ "한 잔이라도 마시면": "One drink, and I owe",
+ "님께": "to",
+ "쏩니다": "",
+ "오늘의 한 잔보다 내일의 나를 택한다.": "I choose tomorrow's me over tonight's drink.",
+ "약속카드 저장하기": "Save the pact card",
+ "💬 카톡으로 약속 보내기": "💬 Send the pact by KakaoTalk",
+ "📋 문구 복사하기": "📋 Copy the message",
+ "🖼️ 카드 이미지(PNG) 저장": "🖼️ Save the card image (PNG)",
+ "카톡으로는 약속카드가": "On KakaoTalk the pact arrives as a",
+ "카드 이미지(사진)": "card image",
+ "로 전해져요. 공유창이 안 열리면 카드 이미지를 저장한 뒤 카톡 대화창에서 사진을 골라 보내 주세요. 인앱 브라우저에서는 이미지 저장이 막힐 수 있어 미리보기 화면을 함께 띄웁니다.": ". If the share sheet doesn't open, save the card image and pick it as a photo in your KakaoTalk chat. In-app browsers sometimes block saving, so a preview opens alongside.",
+ "내 약속카드": "My pact cards",
+ "＋ 새 카드": "＋ New card",
+ "저장한 약속카드는 이 기기의 화면(localStorage)에만 남아요. 정식 앱에서는 카톡 알림과 함께 증인에게 도착합니다.": "Saved pacts stay on this device only (localStorage). In the full app they reach your witness along with a KakaoTalk alert.",
+ "이미지 저장 / 공유": "Save / share image",
+ "이미지가 자동으로 저장되지 않았다면 위 버튼을 누르거나, 이미지를 길게 눌러 저장한 뒤 카톡 대화창에서 사진으로 보내 주세요.": "If the image didn't save, tap the button above, or press and hold the image to save it, then send it as a photo in KakaoTalk.",
+ "복사할 문구": "Message to copy",
+ "받는 분 이름": "Witness's name",
+ "도로명 주소": "Street address",
+ "배송 요청 사항 (선택)": "Delivery notes (optional)",
+ "내 이름 또는 닉네임 (예: 현영)": "Your name or nickname",
+ "약속을 받을 사람 (예: 와이프)": "Who receives the promise (e.g. my wife)",
+ "증인 추천": "Suggested witnesses",
+ "도전 기간 선택": "Choose the period",
+ "벌칙 추천": "Suggested forfeits",
+ "직접 입력 (예: 치킨, 커피 10잔)": "Type your own (e.g. fried chicken)",
+ "각오 추천": "Suggested vows",
+ "나만의 각오 한마디": "Your own line of resolve",
+ "오늘부터 1일 미니 달력 스티커": "A one-day mini calendar sticker, from today",
+ "복사할 약속 문구": "Pact message to copy",
+ "약속카드 이미지 미리보기": "Pact card image preview",
+ "만든 금주 약속카드 이미지": "Your saved pact card image",
+ "🎬 STORY · 내 기록 한 편": "🎬 STORY · ONE EPISODE",
+ "내 금주 스토리": "My sobriety story",
+ "금주 노트와 사진·영상, 건강 기록을 시간 순서로 한 편에 담았어요.": "Your notes, photos, videos and health logs, gathered into one story in time order.",
+ "표지 – 요약 – 기록 – 마무리": "Cover – summary – entries – closing",
+ "순으로 넘겨 보세요.": "— swipe through in that order.",
+ "📖 스토리 보기": "📖 Read the story",
+ "🗓 타임라인": "🗓 Timeline",
+ "오래된 순": "Oldest first",
+ "‹ 이전": "‹ Back",
+ "다음 ›": "Next ›",
+ "▶ 자동 재생 3초": "▶ Auto-play, 3 s",
+ "↺ 처음으로": "↺ Start over",
+ "첫 기록을 남기면": "Leave your first entry and",
+ "내 금주 스토리가 만들어져요": "your sobriety story writes itself",
+ "금주 노트 한 줄이나 몸무게 하나만 남겨도, 오늘부터 한 장씩 스토리가 쌓여요.": "One line of notes or a single weight entry is enough — from today the story builds a page at a time.",
+ "🎬 예시 스토리 미리보기": "🎬 Preview a sample story",
+ "예시로 보는 스토리예요 · 내 실제 기록은 그대로 남아 있어요": "A sample story · your real records stay untouched",
+ "📣 내 금주 스토리 자랑하기": "📣 Share my sobriety story",
+ "🖼 요약 포토카드 PNG 저장": "🖼 Save the summary photo card (PNG)",
+ "사진·영상·건강 기록은 이 기기에 남긴 것만 모아요. 정식 앱에서는 가족·친구에게 스토리 한 장으로 바로 보낼 수 있어요.": "Only what you've saved on this device is gathered. In the full app you can send family and friends the whole story as one card.",
+ "📣 SHARE · 자랑하기": "📣 SHARE",
+ "버튼을 누르면": "Tap the button and a",
+ "요약 포토카드(PNG)": "summary photo card (PNG)",
+ "가 만들어져 저장되고,": "is made and saved, and the",
+ "해시태그 자랑 문구": "hashtag caption",
+ "가 복사돼요. 휴대폰에서는 공유창이 열려 앱을 골라 바로 보낼 수 있어요.": "is copied. On a phone the share sheet opens so you can pick an app and send it straight away.",
+ "카카오톡": "KakaoTalk",
+ "친구·단톡방에 보내기": "Send to a friend or group chat",
+ "인스타그램": "Instagram",
+ "스토리·피드에 올리기": "Post to a story or feed",
+ "틱톡": "TikTok",
+ "사진 한 장으로 올리기": "Post as one photo",
+ "네이버 밴드": "Naver Band",
+ "밴드에 올리기": "Post to Band",
+ "스레드": "Threads",
+ "한 줄과 사진으로 올리기": "Post a line with a photo",
+ "📤 다른 앱으로": "📤 Other apps",
+ "공유": "Share",
+ "🖼 이미지": "🖼 Image",
+ "📋 문구": "📋 Text",
+ "복사": "Copy",
+ "카카오톡·인스타그램·틱톡은 앱 안에서 바로 올리는 기능을 지원하지 않아요. 이미지 저장과 문구 복사까지 해 두고, 앱을 열어 붙여넣으면 돼요.": "KakaoTalk, Instagram and TikTok can't be posted to from inside an app. Save the image and copy the text, then open the app and paste.",
+ "복사가 막히면 위 글을 길게 눌러 복사해 주세요.": "If copying is blocked, press and hold the text above.",
+ "스토리 닫기": "Close story",
+ "스토리 보기 방식": "Story view",
+ "스토리 순서 바꾸기": "Reorder story",
+ "공유 시트 닫기": "Close share sheet",
+ "복사할 자랑 문구": "Caption to copy",
+ "금주 스토리 포토카드 미리보기": "Sobriety story photo card preview",
+ "내 금주 스토리 요약 포토카드": "My sobriety story summary card",
+ "오늘의 한 잔보다 내일의 나를 택했어요": "I chose tomorrow's me over tonight's drink",
+ "예시 스토리": "Sample story",
+ "안내": "Note",
+ "금주 시작일": "Start date",
+ "주 1회 술자리": "Drinking nights per week",
+ "회": "×",
+ "회당 술값": "Cost per night",
+ "원": "₩",
+ "회당 아끼는 시간": "Time saved per night",
+ "2시간": "2 h",
+ "3시간": "3 h",
+ "4시간": "4 h",
+ "5시간": "5 h",
+ "이 값들은 되찾은 시간과 아낀 술값을 계산하는 데만 쓰여요. 도장·SOS 기록은 실제 날짜로 따로 남습니다.": "These numbers only drive the time-and-money saved. Stamps and SOS holds are logged by real date.",
+ "스마트 알림": "Smart reminders",
+ "지금 내게 필요한 순간에만 오는 알림 네 가지예요. 마음에 드는 것만 켜 두세요.": "Four reminders that arrive only when they matter. Turn on the ones you like.",
+ "실제 시스템 푸쉬는 추후 웹앱/스토어 앱 출시 시 연동되며, 현재는 알림 문구와 시간대를 미리 설계해 보는 화면입니다.": "Real push arrives with the web/store app later. For now this screen is where you design the wording and timing in advance.",
+ "아침 8시 · 상쾌한 아침": "8 am · A clear morning",
+ "오늘의 다짐 · 몸무게 체크": "Today's vow · weight check",
+ "오전 8:00": "8:00 am",
+ "Day 3 · 오늘의 한 걸음": "Day 3 · Today's step",
+ "어제는 7.2시간 잤어요. 오늘의 다짐 한 줄 확인하고, 몸무게 한 번만 기록해 볼까요?": "You slept 7.2 hours last night. Check your vow for today, and log your weight just once?",
+ "저녁 위험 시간대": "Evening danger window",
+ "유혹 골든타임 10분 SOS 방어": "The 10-minute golden window — SOS hold",
+ "시작": "Start",
+ "끝": "End",
+ "금·토 강조": "Emphasize Fri/Sat",
+ "오후 8:00": "8:00 pm",
+ "지금이 제일 위험한 시간이에요": "This is the riskiest hour",
+ "10분만 버티면 지나가요. SOS 버티기를 켜고 물 한 잔부터 해볼까요?": "Ten minutes and it passes. Start an SOS hold and begin with a glass of water?",
+ "밤 10시 30분 · 하루 마무리": "10:30 pm · Wrapping up the day",
+ "오늘 미기록자만 도장 챙기기": "Stamp only if today's still blank",
+ "오후 10:30": "10:30 pm",
+ "오늘 도장이 아직 비어 있어요": "Today's stamp is still empty",
+ "한 줄만 남겨도 오늘이 남아요. 도장 한 번 찍고 편히 주무세요.": "One line is enough to keep today. Stamp once and sleep easy.",
+ "마일스톤 축하": "Milestone cheer",
+ "3 · 7 · 14 · 30 · 100 · 365일 달성": "Day 3, 7, 14, 30, 100, 365 reached",
+ "달성한 날 저녁": "Evening you reach it",
+ "3일차 달성! 첫 배지예요": "Day 3! Your first badge",
+ "가장 흔들리는 사흘을 지났어요. 오늘 도장을 찍으면 첫 배지가 열려요.": "You're past the three shakiest days. Stamp today and your first badge opens.",
+ "노트 사진 크게 보기": "View note photo",
+ "사진 닫기": "Close photo",
+ "포인트함 닫기": "Close points",
+ "2027년 1월 출석 30칸": "30 check-in squares for January 2027",
+ "위험 시간대 시작": "Danger window start",
+ "위험 시간대 끝": "Danger window end",
+ "줄이기": "Decrease",
+ "늘리기": "Increase",
+ "현재 시제품에서는 입력하신 점수와 패턴 기반 맞춤 코칭이 제공되며, 정식 앱 출시 시 실시간 AI 상담 모델이 연결됩니다. 의학적 진단·치료를 대신하는 비의료 생활 습관 코칭입니다.": "This prototype gives pattern-based coaching from your score; launch connects a live AI counseling model. It is non-medical habit coaching, not diagnosis or treatment.",
+ "지금, 어떤 순간이": "Which moments are",
+ "가장 힘든가요?": "hardest right now?",
+ "2~3개만 골라 주세요. 자가진단을 마쳤다면 AUDIT-K 점수와 위험 단계까지 함께 반영됩니다.": "Pick two or three. If you've done the self check, your AUDIT-K score and risk level are worked in too.",
+ "주로 마시는 상황": "When you usually drink",
+ "가장 걱정되는 고비": "The wall you dread most",
+ "0 / 3 선택": "0 / 3 selected",
+ "선택 지우기": "Clear selections",
+ "이번 주 맞춤 플랜 만들기 →": "Build this week's plan →",
+ "Step 3 · 1:1 AI 코치": "Step 3 · 1:1 AI coach",
+ "대화 지우기": "Clear chat",
+ "코치에게 물어보세요": "Ask your coach",
+ "점수·상황·금주 일차를 함께 기억하고 답해 드려요. 아래 버튼을 눌러도 되고, 직접 적어도 됩니다.": "I remember your score, situations and day count when I answer. Tap a prompt below or type your own.",
+ "← 이번 주 플랜 다시 보기": "← Back to this week's plan",
+ "오늘 회식인데 거절 멘트 알려줘": "Company dinner tonight — give me a line to decline",
+ "퇴근 후 술 생각 날 때 뭘로 대신할까?": "What can I do instead when I crave a drink after work?",
+ "잠이 안 와서 한 잔만 하고 싶어": "I can't sleep and want just one drink",
+ "한 번 마셨는데 다시 시작해도 될까?": "I slipped once — can I just start again?",
+ "시제품 · 규칙 기반 코칭 · 의학적 진단이 아닙니다": "Prototype · rule-based coaching · not medical diagnosis",
+ "코치에게 물어보기 (예: 내일 상사가 술 먹자고 해요)": "Ask the coach (e.g. my boss wants to drink tomorrow)",
+ "보내기": "Send",
+ "플랜 다시 보기": "Back to plan",
+ "- 이번 주 플랜 다시 보기": "Back to this week's plan",
+ "지난번에 고른 상황을 불러왔어요. 그대로 만들거나 새로 골라도 됩니다.": "I loaded the situations you picked last time — keep them or choose again.",
+ "상황을 2개 이상 골라 주세요. 하나만 골라도 되지만, 둘이면 플랜이 더 정확해집니다.": "Pick at least two situations. One works, but two makes the plan sharper.",
+ "상쾌함": "Fresh",
+ "운동함": "Worked out",
+ "평온함": "Calm",
+ "유혹 이겨냄": "Beat a craving",
+ "피곤함": "Tired",
+ "매우 나쁨": "Very poor",
+ "나쁨": "Poor",
+ "보통": "Okay",
+ "좋음": "Good",
+ "최상": "Great",
+ "오늘 기분: ": "Today's mood: ",
+ "기록 1회": "1 entry",
+ "기록 없음": "—",
+ "아직 기록 없음": "No entries yet",
+ "아직 건강 기록이 없어요.": "No health entries yet.",
+ "몸무게부터 숫자 하나씩 남겨보세요.": "Start with a weight — one number is enough.",
+ "기타 메모": "Other notes",
+ "수면 ": "Sleep ",
+ "컨디션 ": "Condition ",
+ "숫자를 다시 확인해 주세요. 범위를 벗어난 값은 저장할 수 없어요.": "Check the numbers — out-of-range values can't be saved.",
+ "혈압은 수축기와 이완기를 함께 적어 주세요.": "Enter both systolic and diastolic for blood pressure.",
+ "수치를 하나 이상 적어 주세요.": "Enter at least one number.",
+ "오늘 수치를 저장했어요": "Saved today's numbers",
+ " 수치를 저장했어요": " numbers saved",
+ " 기록을 불러왔어요. 고쳐서 저장하면 덮어써요.": " entry loaded — saving overwrites it.",
+ "그 날 수치": "Numbers for that day",
+ "시작 전": "Before start",
+ " · 오늘": " · today",
+ "를 두 번 이상 기록하면 추이 그래프가 그려져요.": " needs two or more entries to draw a trend.",
+ "오전": "am",
+ "오후": "pm",
+ "아직 쓴 노트가 없어요.": "No notes yet.",
+ "오늘 한 줄부터 남겨보세요.": "Start with one line about today.",
+ "이 노트를 지울까요? 지우면 되돌릴 수 없어요.": "Delete this note? It can't be undone.",
+ "취소": "Cancel",
+ "삭제": "Delete",
+ "내 영상 보기": "Watch my video",
+ "수정": "Edit",
+ "수정 내용이 비어 있어요. 지우려면 삭제를 눌러 주세요.": "The edit is empty. Use Delete to remove it.",
+ "오늘의 기록 · ": "Today's entry · ",
+ "영상 미리보기를 껐어요. 링크는 그대로 남아 있어요.": "Video preview off — the link stays.",
+ "사진을 뺐어요. 저장하면 사진 없이 남아요.": "Photo removed. Saving keeps the note without it.",
+ "사진을 뺐어요. 저장을 다시 눌러 주세요.": "Photo removed — tap Save again.",
+ "노트와 함께 저장돼요 · ": "Saved with your note · ",
+ "오늘 쓴 노트를 불러왔어요. 고쳐서 저장하면 덮어써요.": "Loaded today's note — saving overwrites it.",
+ "영상 링크를 확인해 주세요. https:// 로 시작하는 주소만 저장할 수 있어요.": "Check the video link — only http(s) addresses can be saved.",
+ "기분을 하나 고르거나 메모·사진·영상을 남겨 주세요.": "Pick a mood, or leave a note, photo or video.",
+ "저장 공간이 부족해 노트를 저장하지 못했어요. ": "Not enough storage to save the note. ",
+ "사진을 빼고 저장하거나, ": "Save without the photo, or ",
+ "노트를 몇 편 지운 뒤 다시 시도해 주세요.": "delete a few notes and try again.",
+ "사진 빼고 저장": "Save without photo",
+ "노트를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.": "Couldn't save the note. Try again in a moment.",
+ "저장했어요 · ": "Saved · ",
+ "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.": "Couldn't save. Try again in a moment.",
+ "노트를 고쳐 저장했어요 · ": "Note updated · ",
+ "노트를 지웠어요 · ": "Note deleted · ",
+ "사진을 줄이는 중…": "Shrinking the photo…",
+ "이 사진은 열 수 없어요. 다른 사진을 골라 주세요.": "That photo can't be opened. Pick another one.",
+ "사진을 붙였어요 · ": "Photo added · ",
+ ". 저장을 눌러 주세요.": ". Tap Save.",
+ ". 저장을 누르면 노트에 함께 남아요.": ". Save and it stays with the note.",
+ "영상 파일만 미리 볼 수 있어요.": "Only video files can be previewed.",
+ "영상이 너무 커요(60MB 초과). 더 짧은 영상으로 고르거나 링크를 입력해 주세요.": "That video is too large (over 60 MB). Pick a shorter one or paste a link.",
+ "15초 버티기": "15-second hold",
+ "마지막 방어 ": "Last hold ",
+ "돌아오는 사이 ": "While you were away, ",
+ "이 지났어요. ": " passed. ",
+ "번째 방어예요. 이제 물 한 잔 마시고 3분만 스트레칭해 보세요.": " hold today. Now a glass of water and three minutes of stretching.",
+ "돌아오는 사이 버티기가 끝났어요. 오늘 ": "Your hold finished while you were away. Today's ",
+ "번째 방어입니다. 이제 물 한 잔 마시고 3분만 스트레칭해 보세요.": " hold. Now a glass of water and three minutes of stretching.",
+ "SOS 방어 성공": "SOS hold",
+ "💧 물 한 잔": "💧 A glass of water",
+ "탄산수나 물을 한 컵 천천히 마셔보세요. 갈증이 먼저일 때가 많아요.": "Slowly drink a glass of water or sparkling water. Thirst is often what comes first.",
+ "🚶 바깥 10분": "🚶 10 minutes outside",
+ "신발 신고 집 앞만 한 바퀴. 방 안에서 결론을 내리지 말기.": "Shoes on, one lap around the block. Don't decide anything indoors.",
+ "💪 스트레칭 3분": "💪 3 minutes of stretching",
+ "목·어깨·허리 순서로 천천히. 몸이 풀리면 생각도 같이 풀립니다.": "Neck, shoulders, back — slowly. As the body loosens, so does the mind.",
+ "📖 좋은 글귀 한 줄": "📖 One good line",
+ "아침에 읽은 문장을 소리 내어 한 번. “오늘 마시지 않은 게 오늘의 성과다.”": "Read this morning's line out loud once. “Not drinking today is today's achievement.”",
+ "🧊 양치": "🧊 Brush your teeth",
+ "냉장고 문 닫고 양치부터. 민트향은 유혹을 자주 끊어줍니다.": "Close the fridge, brush first. Mint cuts a craving short.",
+ "🍲 든든한 한 끼": "🍲 A proper meal",
+ "일단 배부터 채우고 다시 생각하기. 공복이면 술맛이 좋아져요.": "Fill up first, think afterwards. Hunger makes alcohol taste better.",
+ "📞 한 줄 보내기": "📞 Send one line",
+ "누구에게든 “지금 술 땡긴다” 한 줄. 혼자 참는 게 제일 어려워요.": "Text anyone: “I'm craving a drink right now.” Holding it alone is the hardest part.",
+ "회복의 한 줄": "A line for recovery",
+ "금주 격언": "Sobriety proverb",
+ "지금이 유혹 시간이에요": "You're in the danger window",
+ "전혀 없다": "Never",
+ "월 1회 미만": "Less than monthly",
+ "월 1회": "Monthly",
+ "주 1회": "Weekly",
+ "거의 매일": "Daily or almost daily",
+ "술은 얼마나 자주 마십니까?": "How often do you have a drink containing alcohol?",
+ "전혀 안 마심": "Never",
+ "월 1회 이하": "Monthly or less",
+ "월 2~4회": "2 to 4 times a month",
+ "주 2~3회": "2 to 3 times a week",
+ "주 4회 이상": "4 or more times a week",
+ "술을 마시는 날은 보통 몇 잔 정도 마십니까? (소주 기준)": "On a day when you drink, how many drinks do you have?",
+ "1~2잔": "1 to 2",
+ "3~4잔": "3 to 4",
+ "5~6잔": "5 to 6",
+ "7~9잔": "7 to 9",
+ "10잔 이상": "10 or more",
+ "한 번에 소주 1병(또는 맥주 4병) 이상 마시는 날이 얼마나 자주 있습니까?": "How often do you have six or more drinks on one occasion?",
+ "지난 1년간, 술을 마시기 시작하면 멈출 수 없었던 때가 얼마나 자주 있었습니까?": "In the last year, how often have you found you couldn't stop once you started?",
+ "지난 1년간, 평소 할 수 있었던 일을 음주 때문에 실패한 적이 얼마나 자주 있었습니까?": "In the last year, how often have you failed to do what was expected of you because of drinking?",
+ "지난 1년간, 술 마신 다음 날 아침 해장술이 필요했던 적이 얼마나 자주 있었습니까?": "In the last year, how often have you needed a drink in the morning to get going?",
+ "지난 1년간, 음주 후에 죄책감이 들거나 후회한 적이 얼마나 자주 있었습니까?": "In the last year, how often have you felt guilt or regret after drinking?",
+ "지난 1년간, 음주 때문에 전날 밤에 있었던 일이 기억나지 않았던 적이 얼마나 자주 있었습니까?": "In the last year, how often have you been unable to remember the night before because of drinking?",
+ "음주로 인해 자신이나 다른 사람이 다친 적이 있습니까?": "Have you or someone else been injured because of your drinking?",
+ "없었다": "No",
+ "있지만 지난 1년간은 없었다": "Yes, but not in the last year",
+ "지난 1년간 있었다": "Yes, in the last year",
+ "친척·친구·의사가 술 마시는 것을 걱정하거나 끊기를 권유한 적이 있습니까?": "Has a relative, friend or doctor been concerned about your drinking or suggested you cut down?",
+ "기준 · 남 0~9 정상 / 10~19 위험 / 20+ 의심 &nbsp;·&nbsp; 여 0~5 정상 / 6~9 위험 / 10+ 의심": "Cut-offs · Men 0–9 normal / 10–19 hazardous / 20+ probable · Women 0–5 normal / 6–9 hazardous / 10+ probable",
+ "/ 40점": "/ 40",
+ "🤖 내 결과로 AI 금주 컨설팅 받기": "🤖 Get AI coaching from my result",
+ "상담·병원 보기": "Find care",
+ "다시 하기": "Retake",
+ "자가진단 완료": "Self check done",
+ "최근 자가진단": "Recent self checks",
+ " 단계": "",
+ "알코올 사용장애 의심 단계": "Probable alcohol use disorder",
+ "음주량과 횟수를 조절하기 어려운 상태일 수 있어요. 이 단계는 술을 줄이는 것으로는 부족하고, 끊고 치료하는 계획이 필요합니다. 알코올 질환 전문병원이나 중독관리통합지원센터에서 진단과 치료 방법을 상담해 보세요. 혼자 결정하지 않아도 됩니다.": "You may find it hard to control how much and how often you drink. At this level, cutting down is usually not enough — a plan to stop and get treatment works better. Talk to an addiction clinic or a community addiction service about diagnosis and options. You don't have to decide alone.",
+ "위험 음주 단계": "Hazardous drinking",
+ "음주량과 횟수가 많은 편이에요. 아직 큰 문제가 눈에 띄지 않아도 이 습관이 이어지면 몸과 관계에 부담이 쌓입니다. 술 마시지 않는 날 정하기, 작은 잔으로 천천히 마시기, 안주 챙기기부터 시작해 보고, 중독관리통합지원센터의 무료 상담을 받아보세요.": "Your amount and frequency are on the high side. Nothing may look broken yet, but this pattern piles strain on your body and relationships. Start with alcohol-free days, smaller glasses, food alongside — and a free consultation at a community addiction service.",
+ "정상 범위": "Normal",
+ "지금까지는 비교적 안전한 음주 습관을 지니고 있어요. 이 상태를 지켜 주세요. 점수는 지난 1년을 기준으로 하니, 6개월에 한 번 다시 확인해 보면 좋아요.": "So far your drinking looks relatively safe. Keep it that way. The score covers the past year, so recheck every six months.",
+ "솔직히 먼저 알려드려요 ": "Straight up, first: ",
+ "힘내요": "Cheer",
+ "응원 한마디": "Reply",
+ "한마디를 적어주세요": "Write a line",
+ "짧아도 괜찮아요": "Short is fine",
+ "방금 전": "just now",
+ "응원 한마디를 남겼어요": "Reply posted",
+ "이 글이 조금 덜 외로울 거예요": "Might make this post feel less lonely",
+ "한 번 더 누르면 삭제": "Tap again to delete",
+ "내 글을 지웠어요": "Your post is deleted",
+ "언제든 다시 남길 수 있어요": "You can post again anytime",
+ "한 줄이 비어 있어요": "Your line is empty",
+ "한 줄 남겼어요": "Line posted",
+ "응원광장 맨 위에 올라갔어요": "It's at the top of Cheer Square",
+ "이 분류에는 아직 이야기가 없어요.": "No stories in this category yet.",
+ "위에서 첫 한 줄을 남겨보세요.": "Leave the first line above.",
+ "아직 한마디가 없어요. 첫 응원을 남겨보세요.": "No replies yet. Be the first to cheer.",
+ "익명": "Anonymous",
+ "내 글": "My post",
+ "짧은 응원 한마디 (60자)": "A short cheer (60 chars)",
+ "남기기": "Post",
+ "이야기": "stories",
+ "오늘도 한 걸음": "One step today",
+ "막차타고집에": "LastTrainHome",
+ "어제 회식에서 “약 먹어서 오늘은 못 마셔요”라고 했어요. 거짓말하는 것 같아 민망했는데, 아무도 더 안 물었어요. 자리도 생각보다 일찍 파했고요. 다음 회식도 이 말로 버텨보려고요.": "At yesterday's company dinner I said “I'm on medication so I can't drink.” I felt awkward, like I was lying — but nobody asked again. The evening even ended earlier than usual. I'll use that line next time too.",
+ "저도 그 말 씁니다. 생각보다 다들 아무렇지 않아요.": "I use that line too. People care far less than you'd think.",
+ "주말아침": "WeekendMorning",
+ "토요일 아침 9시에 눈이 떴어요. 원래 이 시간이면 숙취로 누워 있었는데. 냉장고에 남은 맥주 한 캔이 자꾸 보여서 결국 싱크대에 따라 버렸습니다. 아까운 것 같다가도, 지금 마시면 오후가 통째로 사라질 게 뻔해서요.": "I woke at 9 on Saturday morning — a time I'd normally be lying there hungover. That last can of beer in the fridge kept catching my eye, so I poured it down the sink. Felt wasteful for a second, then thought: drink it now and the whole afternoon disappears.",
+ "천천히": "Slowly",
+ "따라 버리는 그 손이 제일 어려운데 잘하셨어요.": "Pouring it out is the hardest part — well done.",
+ "퇴근길산책": "WalkHome",
+ "이번 주는 유독 힘들었어요. 금요일 밤 편의점 앞을 세 번 지나쳤고, 세 번째엔 발이 거의 들어갔어요. 그래도 그냥 집에 왔습니다. 오늘은 그것만으로 충분한 것 같아요. 내일은 10분만 더 걸어볼게요.": "This week was unusually hard. I passed the convenience store three times on Friday night and nearly walked in on the third. But I just came home. Today that feels like enough. Tomorrow I'll walk ten minutes longer.",
+ "거울보는사람": "MirrorWatcher",
+ "2주째인데 아침 얼굴이 달라요. 붓기가 빠졌다는 말을 회사에서 들었어요. 체중계는 2kg인데 거울은 5kg 빠진 것 같습니다. 숫자보다 얼굴이 먼저 알려주네요.": "Two weeks in and my morning face is different. Someone at work said the puffiness was gone. The scale says 2 kg, the mirror says 5. My face tells me before the numbers do.",
+ "오늘도한걸음": "OneStepToday",
+ "저도 2주차인데 얼굴이 먼저예요. 신기하죠.": "I'm at two weeks too and it's my face first. Strange, isn't it.",
+ "두아이아빠": "TwoKidsDad",
+ "어제 아이가 “아빠 냄새가 달라졌어”라고 했어요. 술 냄새가 아니라는 건지, 그냥 냄새가 좋다는 건지 물어보고 싶었지만 그냥 웃었습니다. 그 한마디에 30일이 다 보상됐어요.": "Yesterday my kid said “Dad, you smell different.” I wanted to ask whether they meant no alcohol smell or just a nice smell — but I just smiled. That one sentence paid for all thirty days.",
+ "이 글 읽고 좀 울컥했어요. 감사합니다.": "This got me a bit emotional. Thank you.",
+ "운동화한켤레": "OnePairOfSneakers",
+ "퇴근하고 30분 걷기를 60일째 하고 있어요. 원래 그 시간이 제일 술 땡기던 시간이었는데, 운동화를 신으면 그 시간이 하루 중 제일 좋은 시간이 됐습니다. 루틴이 의지를 이겼어요.": "Sixty days of walking thirty minutes after work. That used to be my worst craving hour; now, once the shoes are on, it's the best hour of the day. Routine beat willpower.",
+ "저도 오늘 운동화 샀습니다. 내일부터 시작해볼게요.": "Bought sneakers today too. Starting tomorrow.",
+ "백일째": "DayOneHundred",
+ "100일 전엔 하루가 술로 끝났는데, 지금은 아침이 먼저 시작돼요. 어제는 아내가 “요즘 주말이 길다”고 했습니다. 그 말이 제일 뿌듯했어요. 365일도 이렇게 하루씩일 것 같아요.": "A hundred days ago my days ended with alcohol; now mornings start first. Last night my wife said “weekends feel long these days.” That made me proudest. I think 365 will come the same way — one day at a time.",
+ "100일 축하드려요. 저도 그 말 듣고 싶네요.": "Congratulations on 100 days. I'd love to hear that too.",
+ "물한잔": "OneGlassOfWater",
+ "오늘의 다짐: 9시에 물 한 잔 마시고, 10시엔 핸드폰 내려놓고 잘 거예요. 술 생각이 오면 그냥 “지금은 아니야”라고 소리 내어 말해보려고요. 내일 아침의 나에게 부탁합니다.": "Today's vow: a glass of water at nine, phone down and bed at ten. When the thought of a drink comes, I'll say out loud: “not now.” To tomorrow morning's me — here's my promise.",
+ "오늘 남은 적립 ": "Still to earn today: ",
+ "오늘 적립 완료 · 내일 또 쌓여요": "All earned today · more tomorrow",
+ "P 교환": "P",
+ "회 교환": " redeemed",
+ "아직 교환한 리워드가 없어요. 100P부터 바꿀 수 있어요.": "No rewards redeemed yet. You can start at 100P.",
+ "포인트가 부족해요": "Not enough points",
+ "필요 ": "Need ",
+ " · 지금 ": " · you have ",
+ "교환권 발급 · ": "Voucher issued · ",
+ "P 사용": "P used",
+ "점": "pts",
+ "예시 기록으로 만든 스토리": "A story built from sample entries",
+ "금주 일수": "Days sober",
+ "연속": "Streak",
+ "일기": "Entries",
+ "사진·영상": "Photos · video",
+ "몸무게 변화": "Weight change",
+ "최근 7일": "Last 7 days",
+ "기록한 날": "logged",
+ "이날 남긴 기록이에요.": "What you left on this day.",
+ "예시 기록이에요. 내 기록을 남기면 이 자리에 내 이야기가 담겨요.": "This is a sample entry — your own words will sit here once you write them.",
+ "내 영상 열기": "Open my video",
+ "오늘도 한 잔 없이": "One more day without a drink,",
+ "내일의 나를 택했어요": "choosing tomorrow's me",
+ "일, 이만큼 쌓였어요": " — here's what's built up",
+ "이 기록 사진 크게 보기": "View this day's photo",
+ "와이프": "Wife",
+ "남편": "Husband",
+ "단짝 친구": "Best friend",
+ "우리 가족": "My family",
+ "아이들": "My kids",
+ "부모님": "My parents",
+ "직장 동료": "Coworker",
+ "🍗 치킨 쏘기": "🍗 Fried chicken on me",
+ "☕ 커피 10잔": "☕ 10 coffees",
+ "💸 5만 원": "💸 ₩50,000",
+ "🧹 집안일": "🧹 Chores",
+ "오늘보다 내일의 나": "Tomorrow's me over tonight",
+ "아침을 되찾기": "Mornings back",
+ "가족과의 약속": "A promise to family",
+ "흔들리면 이 카드": "When I wobble, this card",
+ "내 소중한 사람": "someone I love",
+ "아직 만든 약속카드가 없어요.": "No pact cards yet.",
+ "첫 약속을 남기면 여기에 쌓여요.": "Your first promise will collect here.",
+ "내 약속카드 저장하기": "Save my pact card",
+ "약속카드 삭제": "Delete pact card",
+ "✕": "✕",
+ "저장한 약속카드": "Saved pacts",
+ "· 오늘부터 ": " · from today: ",
+ "오늘부터 ": "from today: ",
+ "일": "days",
+ "🎁 굿즈 신청서 접기": "🎁 Hide the goods order",
+ "🎁 굿즈 신청서 보기 (저장됨)": "🎁 View the goods order (saved)",
+ "아직 ": "Still ",
+ "칸이에요. 완주 인증서와 굿즈 신청 화면은 위의 ": " to go. The certificate and goods screens are at the ",
+ "지금은 예약만 저장돼요. 결제는 없고, 정식 앱에서는 1월 1일 시작 알림으로 이어집니다.": "Right now this only saves your reservation. No payment; in the full app it becomes a Jan 1 start reminder.",
+ "2027 새해 30일 금주 챌린지에 함께 하시겠어요?": "Joining the New Year 2027 30-day sobriety challenge?",
+ "네, 함께 할게요": "Yes, count me in",
+ "나중에 할게요": "Maybe later",
+ "이미 이 기기에 예약이 저장돼 있어요. 1월 1일부터 매일 도장을 찍으면 30일 뒤 완주 인증서가 열립니다.": "Your reservation is saved on this device. Stamp every day from Jan 1 and the certificate opens at 30 days.",
+ "예약을 취소할까요?": "Cancel the reservation?",
+ "한 번 더 누르면 취소돼요": "Tap again to cancel",
+ "예약을 취소했어요": "Reservation cancelled",
+ "30일 미리보기를 켰어요. 실제 기록은 그대로예요.": "30-day preview on. Your real records are untouched.",
+ "30일 미리보기를 껐어요.": "30-day preview off.",
+ "굿즈 신청서를 저장했어요": "Goods order saved",
+ "이름과 연락처를 적어 주세요": "Enter a name and phone number",
+ "인증 텍스트를 복사했어요": "Post text copied",
+ "인증 텍스트를 복사하지 못했어요. 길게 눌러 복사해 주세요.": "Couldn't copy the text — press and hold to copy.",
+ "복사했어요": "Copied",
+ "복사하지 못했어요. 길게 눌러 복사해 주세요.": "Couldn't copy — press and hold to copy.",
+ "1월 1일부터 30일, 새해 첫 한 달을 술 없이 시작해요. 매일 도장을 찍고 30일을 채우면 완주 인증서와 술뚝 굿즈 신청이 열립니다.": "Start the first month of the year alcohol-free, Jan 1–30. Stamp every day, and at 30 days the completion certificate and SULTUK goods order open.",
+ "오늘 아직 안 찍었어요": "Not stamped yet today",
+ "첫 기록을 남기면 내 금주 스토리가 만들어져요": "Leave your first entry and your story begins",
+ "1일차 기록부터 보세요. 칩을 누르면 그 일차의 영상으로 바뀝니다.": "Start with Day 1 — tap a chip to switch to that day's video.",
+ "금단": "Withdrawal",
+ "1주 변화": "First week",
+ "중독 이해": "Addiction",
+ "술자리": "Social",
+ "꾸준함": "Consistency",
+ "도전자 이름을 먼저 적어 주세요. (예: 현영)": "Enter the challenger's name first (e.g. Alex).",
+ "치킨": "fried chicken",
+ "커피 10잔": "10 coffees",
+ "집안일": "chores",
+ "아직 일기·건강 기록이 없어요.": "No notes or health records yet.",
+ "금주 노트 한 줄을 남기면 여기에 시간 순서로 쌓여요.": "One line of notes and it stacks up here in time order.",
+ "“오늘의 한 잔보다 내일의 나를 택한다.”": "“I choose tomorrow's me over tonight's drink.”",
+ "내 금주 스토리 자랑하기": "Share my sobriety story",
+ "탄산수나 물을 한 컵 천천히 마셔보세요.": "Slowly drink a glass of water or sparkling water.",
+ "전화 한 통으로 시작할 수 있어요. 상담은 무료이고, 이야기는 비밀로 지켜집니다.": "One phone call is enough to start. Calls are free, and what you say stays private.",
+ "약속카드 만들기": "Create a pact card",
+ "응원광장": "Cheer Square",
+ "검색 결과 ": "Results: ",
+ "퇴근 후 혼술": "Drinking alone after work",
+ "회식·모임": "Company dinners",
+ "스트레스·우울": "Stress · low mood",
+ "잠이 안 올 때": "Can't sleep",
+ "주말 저녁": "Weekend evenings",
+ "거절하기 어려움": "Hard to say no",
+ "습관적 한 잔": "The habitual drink",
+ "불면·금단": "Insomnia · withdrawal",
+ "점 / 40": "/ 40",
+ "남성 기준": "male cut-off",
+ "여성 기준": "female cut-off",
+ "다시 보기": "View again",
+ "💛 힘내요": "💛 Cheer",
+ "💬 응원 한마디": "💬 Reply",
+ "어제": "Yesterday",
+ "술뚝 AI 코치": "SULTUK AI coach",
+ "남성 기준 · AUDIT-K": "male cut-off · AUDIT",
+ "여성 기준 · AUDIT-K": "female cut-off · AUDIT",
+ "위험 음주": "Hazardous",
+ "알코올 사용장애 의심": "Probable AUD",
+ "마지막 자가진단 결과가 자동으로 연동됐어요. 다시 검사하면 최신 점수로 바뀝니다.": "Your last self check is linked automatically. Retake it and the score updates.",
+ "하나 더 고르면 플랜이 더 정확해져요. (2~3개)": "Pick one more and the plan gets sharper. (2–3)",
+ "3개까지 고를 수 있어요. 하나를 빼고 다시 골라 주세요.": "Three is the maximum. Remove one and pick again.",
+ " 선택": " selected",
+ "지금 상태": "Where you are now",
+ "이번 주 3가지 실천 플랜": "Three plans for this week",
+ "이번 주, 이렇게": "This week, here is",
+ "해보면 좋겠어요": "what I would try",
+ " 기준 · AUDIT-K": " cut-off · AUDIT",
+ "상황만으로 만든 플랜이에요": "built from situations only",
+ "자가진단을 하면 위험 단계까지 반영해 다시 만들어 드려요. 결과 카드 아래 버튼으로 바로 이어집니다.": "Take the self check and I will rebuild it with your risk level — the button under the result card takes you there.",
+ "🤖 AI 코치에게 1:1로 물어보기": "🤖 Ask the AI coach",
+ "상황 다시 고르기": "Choose situations again",
+ "🎬 다큐로 더 보기": "🎬 More documentaries",
+ "🩺 전문가 영상": "🩺 Expert talks",
+ "📚 추천 도서 6권": "📚 6 recommended books",
+ "🏥 기관·병원": "🏥 Care",
+ "자가진단 전": "No self check yet",
+ "퇴근 후 혼술은 술 자체보다 \"하루를 끊는 신호\"로 굳어 있기 쉬워요. 그 신호를 다른 의식(샤워·산책·탄산수)으로 바꾸는 게 핵심입니다.": "Drinking alone after work is less about alcohol than about a signal that ends the day. Swap that signal for another ritual — a shower, a walk, sparkling water.",
+ "회식·모임은 의지보다 상황 설계가 중요해요. 미리 정한 잔 수와 거절 멘트 하나면 그 자리에서 덜 흔들립니다.": "At dinners, designing the situation beats willpower. A decided number of glasses and one line to decline keep you steadier.",
+ "스트레스·우울이 올라올 때 술은 30분쯤 기분을 올렸다가 더 떨어뜨려요. 그래서 다음 날이 더 무겁습니다.": "When stress rises, alcohol lifts the mood for about thirty minutes then drops it lower — which is why the next day is heavier.",
+ "잠이 안 올 때의 한 잔은 잠을 들게 하지만 깊은 잠을 깨요. 수면의 질을 망치는 쪽이 더 큽니다.": "A nightcap gets you to sleep but breaks the deep sleep — the damage to sleep quality is bigger.",
+ "주말 저녁은 시간이 비어서 위험해요. 금요일 오후에 주말 계획을 먼저 채워두면 그 빈틈이 줄어듭니다.": "Weekend evenings are risky because the hours are empty. Fill the weekend plan on Friday afternoon and the gap shrinks.",
+ "거절이 어려운 건 관계 때문이에요. 짧고 미리 정한 한 문장이면 훨씬 편해집니다.": "Saying no is hard because of the relationship. One short sentence, decided in advance, makes it much easier.",
+ "습관적 한 잔은 손이 먼저 움직여요. 냉장고 위치를 바꾸는 환경 개입이 의지보다 강합니다.": "The habitual drink moves your hand before your mind. Changing the fridge layout beats willpower.",
+ "불면·금단은 의지 문제가 아니라 몸의 반응이에요. 증상이 심하면 반드시 의료진과 상의해야 합니다.": "Insomnia and withdrawal are the body reacting, not a failure of will. If symptoms are severe, see a clinician.",
+ "AUDIT-K · 미응답": "AUDIT · not answered",
+ "지금은 고르신 상황만으로 플랜을 만듭니다. 1분짜리 자가진단을 마치면 위험 단계까지 반영해 드려요.": "For now the plan uses only what you picked. A one-minute self check brings your risk level into it.",
+ "📝 AUDIT-K 자가진단 하러 가기": "📝 Take the AUDIT self check",
+ "지난 리포트 · D+": "Last report · Day ",
+ "🤖 AI 금주 컨설팅 받기": "🤖 Get AI coaching",
+ "내 결과로 플랜 만들기": "Build a plan from my result",
+ "까지 왔어요. 여기까지 온 것 자체가 방법이 맞았다는 뜻입니다. 이제는 지키는 쪽에 집중하면 됩니다.": " already. Getting here means the method works — now the job is keeping it.",
+ "달성": "Reached",
+ "1년을 완주했어요. 모든 배지를 모았습니다.": "One full year. Every badge collected.",
+ "배지를 모두 향해 가는 중이에요.": "On the way to all badges.",
+ "다음 배지(": "Next badge (day ",
+ "일)까지 ": ") in ",
+ "일 남았어요.": " days.",
+ "건강 · 논알콜 파트너": "Health · non-alcohol partners",
+ "지금은 ": "For now this is a ",
+ "준비 자리": "placeholder",
+ "예요 · 제휴·협찬 링크는 ": " · affiliate and sponsor links go in ",
+ "의 partners에 넣으면 바로 연결됩니다.": " → partners, and they open right here.",
+ "제휴 배너 준비 자리": "Partner slot — ready",
+ "아직 연결된 제휴 링크가 없어요. ": "No partner link is connected yet. Add a ",
+ " 배열에 ": " URL in the ",
+ "을 넣으면 이 자리에서 바로 그 링크로 열립니다. 쿠팡 파트너스나 브랜드 협찬 주소를 넣어 두면 앱을 고치지 않아도 반영돼요.": " array of contents.json and it opens from this card — no app update needed.",
+ "지금은 404로 이어지는 임시 링크를 만들지 않고, 준비 중이라는 안내만 보여드립니다.": "We are not shipping a placeholder link that leads nowhere; until then this card only explains the slot.",
+ "확인": "Got it",
+ "논알콜 · 제로 음료": "Non-alcoholic · zero drinks",
+ "숙면 · 회복 웰니스": "Sleep · recovery wellness",
+ "금주 추천 도서": "Sobriety reading",
+ "술 대신 채우는 한 잔 — 제로 맥주·스파클링 워터 모음": "What fills the glass instead — zero beer and sparkling water",
+ "잠들기 전 30분, 몸을 가볍게 하는 루틴": "A lighter wind-down routine for the thirty minutes before bed",
+ "조용히 읽고 싶은 날의 금주·회복 책": "Books for the days you would rather read quietly"
+};
+  /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
+  var RULES = [
+    [/^(\d{4}\.\d{2}\.\d{2}) 시작$/, 'Started $1'],
+    [/^주 (\d+)회 · 회당 ([\d,]+)원 기준$/, '$1 nights a week · ₩$2 a night'],
+    [/^건너뛴 술자리 (\d+)번$/, '$1 drinking nights skipped'],
+    [/^([\d,]+)원$/, '₩$1'],
+    [/^(\d+)분$/, '$1 min'],
+    [/^(\d+)시간$/, '$1 h'],
+    [/^(\d+)시간 (\d+)분$/, '$1 h $2 min'],
+    [/^미리보기 (\d+)일차를 보는 중이에요\. 실제 기록은 (\d+)일차예요\.$/, 'Previewing Day $1. Your real record is Day $2.'],
+    [/^미리보기 (\d+)$/, 'Preview $1'],
+    [/^유혹까지 (\d+)시간 (\d+)분$/, 'Temptation in $1 h $2 min'],
+    [/^유혹까지 (\d+)분$/, 'Temptation in $1 min'],
+    [/^오늘 출석 완료 · 연속 (\d+)일$/, 'Checked in · $1-day streak'],
+    [/^오늘 도장 찍음 · (\d+)일 연속$/, 'Stamped today · $1-day streak'],
+    [/^(\d+)일 기록$/, '$1 days logged'],
+    [/^(\d+)장$/, '$1 cards'],
+    [/^(\d+)권$/, '$1 books'],
+    [/^(\d+)점$/, '$1 pts'],
+    [/^(\d+)일$/, '$1 days'],
+    [/^(\d+)일 연속$/, '$1-day streak'],
+    [/^최저 ([\d.]+)kg$/, 'Low $1 kg'],
+    [/^최고 ([\d.]+)kg$/, 'High $1 kg'],
+    [/^최저 ([\d.]+)시간$/, 'Low $1 h'],
+    [/^최고 ([\d.]+)시간$/, 'High $1 h'],
+    [/^최저 (\d+)점$/, 'Low $1'],
+    [/^최고 (\d+)점$/, 'High $1'],
+    [/^(\d+) \/ 10 응답$/, '$1 / 10 answered'],
+    [/^(\d+) \/ 3 선택$/, '$1 / 3 selected'],
+    [/^AUDIT-K · (\d{4}-\d{2}-\d{2}) 응답 · 남성 기준$/, 'AUDIT-K · $1 · male cut-off'],
+    [/^AUDIT-K · (\d{4}-\d{2}-\d{2}) 응답 · 여성 기준$/, 'AUDIT-K · $1 · female cut-off'],
+    [/^검색 결과 (\d+)건$/, '$1 results'],
+    [/^1월 1일부터 30일 금주 챌린지 · 지금 예약$/, 'Jan 1–30 sobriety challenge · reserve now'],
+    [/^다음 배지\((\d+)일\)까지 (\d+)일 남았어요\.$/, '$2 days to the next badge (day $1).'],
+    [/^오늘의 기록 · (\d+)일차 루틴$/, "Today's entry · Day $1 routine"],
+    [/^지난 리포트 · D\+(\d+)$/, 'Last report · Day $1'],
+    [/^최근 (\d+)일$/, 'Last $1 days'],
+    [/^(\d+)일차 기록이에요\./, 'You are on Day $1.'],
+    [/^AI 금주 컨설팅 · D\+(\d+) · (.+)$/, 'AI sobriety coaching · Day $1 · $2'],
+    [/^AUDIT-K · 남성 기준$/, 'AUDIT-K · male cut-off'],
+    [/^AUDIT-K · 여성 기준$/, 'AUDIT-K · female cut-off'],
+    [/^기준 · 남 0~9 정상 \/ 10~19 위험 \/ 20\+ 의심 .* 여 0~5 정상 \/ 6~9 위험 \/ 10\+ 의심$/, 'Cut-offs · Men 0–9 normal / 10–19 hazardous / 20+ probable · Women 0–5 normal / 6–9 hazardous / 10+ probable'],
+    [/^(\d+)분 · (.+)$/, '$1 min · $2'],
+    [/^오늘 · D\+(\d+)$/, 'Today · Day $1'],
+    [/^미리보기 · D\+(\d+)$/, 'Preview · Day $1'],
+    [/^수면 ([\d.]+)시간$/, 'Sleep $1 h'],
+    [/^혈압 ([\d/.]+)$/, 'BP $1'],
+    [/^컨디션 (\d+)$/, 'Condition $1'],
+    [/^기록 (\d+)회$/, '$1 logged'],
+    [/^오늘 남은 적립 (\d+)가지$/, '$1 more to earn today'],
+    [/^(\d+)P 교환$/, 'Redeem $1P'],
+    [/^(\d+)회 교환$/, 'redeemed $1×'],
+    [/^(\d+)개월 전$/, '$1 months ago'],
+    [/^(\d+)년 전$/, '$1 years ago'],
+    [/^(\d+)주 전$/, '$1 weeks ago'],
+    [/^(.+) · (\d+)개월 전$/, '$1 · $2 months ago'],
+    [/^(.+) · (\d+)년 전$/, '$1 · $2 years ago'],
+    [/^(.+) 발급$/, 'Issued $1'],
+    [/^(.+) · 오늘부터 (\d+)일$/, '$1 · $2 days from today'],
+    [/^오늘부터 (\d+)일$/, '$1 days from today'],
+    [/^금주 (\d+)일, 이만큼 쌓였어요$/, "Day $1 — here's what's built up"],
+    [/^금주 (\d+)일 · 일기 (\d+)편$/, 'Day $1 · $2 entries'],
+    [/^금주 (\d+)일$/, 'Day $1'],
+    [/^(\d+)건$/, '$1 results'],
+    [/^(\d+)개 이야기$/, '$1 stories'],
+    [/^(\d+)칸$/, '$1 squares'],
+    [/^오전 (\d+):(\d+)$/, '$1:$2 am'],
+    [/^오후 (\d+):(\d+)$/, '$1:$2 pm'],
+    [/^(\d+)초 버티기$/, '$1-second hold'],
+    [/^(\d+)분 버티기$/, '$1-minute hold'],
+    [/^마지막 방어 (.+)$/, 'Last hold $1'],
+    [/^(\d+)일 · (.+)$/, '$1 days · $2'],
+    [/^D\+(\d+)$/, 'Day $1'],
+    [/^(\d+)일차$/, 'Day $1'],
+    [/^실제 영상 · (\d+)일차$/, 'Real video · Day $1'],
+    [/^타임오너 Day (\d+) 영상 보기$/, 'Watch the Day $1 video'],
+    [/^타임오너 Day (\d+) 영상 열기$/, 'Open the Day $1 video'],
+    [/^첫 배지까지 (\d+)일 남았어요\.$/, '$1 days to your first badge.'],
+    [/^오늘 (\d+)번째 방어예요\. 이제 물 한 잔 마시고 3분만 스트레칭해 보세요\.$/, "That's hold number $1 today. Now a glass of water and three minutes of stretching."],
+    [/^내 약속카드 (\d+)장 · (.+) 님과 (\d+)일 약속 \((.+)\)$/, 'My pacts: $1 · $3 days with $2 ($4)'],
+    [/^(\d+)일 · (.+)$/, '$1 days · $2'],
+    [/^(\d+)일 약속$/, '$1-day pact'],
+    [/^(\d+)편$/, '$1 entries'],
+    [/^(\d+)개$/, '$1'],
+    [/^(\d+)번째$/, 'No. $1'],
+    [/^(\d+)번$/, '$1'],
+    [/^(\d+)분 전$/, '$1 min ago'],
+    [/^(\d+)시간 전$/, '$1 h ago'],
+    [/^(\d+)일 전$/, '$1 days ago']
+  ];
+  function norm(s){
+    return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t\r\n]+/g, ' ').trim();
+  }
+  var N = {};
+  (function(){
+    for (var k in DICT){
+      if (Object.prototype.hasOwnProperty.call(DICT, k)){
+        var v = DICT[k];
+        if (typeof v === 'string' && v) N[norm(k)] = v;
+      }
+    }
+  })();
+  function getLang(){
+    try { return root.localStorage.getItem(KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; }
+  }
+  function setLang(v){
+    try { root.localStorage.setItem(KEY, v === 'en' ? 'en' : 'ko'); } catch (e) {}
+  }
+  function tr(ko){
+    var s = norm(ko);
+    if (!s) return null;
+    if (Object.prototype.hasOwnProperty.call(N, s)) return N[s];
+    for (var i = 0; i < RULES.length; i++){
+      var m = s.match(RULES[i][0]);
+      if (m){
+        return RULES[i][1].replace(/\$(\d)/g, function(_, d){
+          var v = m[Number(d)];
+          return v == null ? '' : v;
+        });
+      }
+    }
+    return null;
+  }
+  root.TOLang = {
+    KEY: KEY,
+    getLang: getLang,
+    setLang: setLang,
+    tr: tr,
+    norm: norm,
+    dict: N
+  };
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+/* ==I18N-END== */
 </script>
 
 <script>
@@ -5589,6 +6862,184 @@ body.story-lock{overflow:hidden}
   var store = L.makeStore(LS);
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 언어 전환 (KO / EN) ----------
+     화면의 한국어를 그대로 두고, EN 모드일 때만 사전(사전+규칙)으로 바꾼다.
+     동적으로 다시 그려지는 부분은 MutationObserver가 이어서 번역한다. */
+  var TL = window.TOLang;
+  var lang = TL.getLang();
+  var LANG_ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
+  var langMO = null;
+  var LANG_TITLE = { ko: '술뚝', en: 'SULTUK' };
+  var LANG_DESC = {
+    ko: '술뚝 — 내 인생, 내 시간의 주인은 술이 아니라 나다. 매일의 금주 기록과 365일 동행.',
+    en: 'SULTUK — my life, my time, owned by me and not alcohol. Daily sober records and 365 days together.'
+  };
+
+  function isEn(){ return lang === 'en'; }
+  function ptBrand(){ return isEn() ? 'SULTUK' : '술뚝'; }
+  /* EN용 기간 표기: 3 d 2 h / 5 h 20 min / 40 min */
+  function enDur(min){
+    min = Math.max(0, Math.round(Number(min) || 0));
+    var d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60, out = '';
+    if (d > 0) out += d + ' d' + (h > 0 ? ' ' + h + ' h' : '');
+    else if (h > 0) out += h + ' h' + (m > 0 ? ' ' + m + ' min' : '');
+    else out = m + ' min';
+    return out;
+  }
+  /* JS에서 문장을 만들 때: 언어에 맞는 쪽을 고른다 */
+  function tx(ko, en){ return isEn() ? (en == null ? ko : en) : ko; }
+  /* 사전에 있는 문장이면 EN으로 (없으면 원문) */
+  function t2(ko){ if (!isEn()) return ko; var v = TL.tr(ko); return v == null ? ko : v; }
+
+  function trNode(n){
+    var v = n.nodeValue;
+    if (v == null) return;
+    if (n.__toEn !== undefined && v === n.__toEn) return;
+    var t = v.trim();
+    var en = t ? TL.tr(t) : null;
+    if (!en){ n.__toKo = v; n.__toEn = undefined; return; }
+    if (n.__toEn !== undefined) n.__toKo = v;
+    else if (n.__toKo === undefined) n.__toKo = v;
+    var i = v.indexOf(t);
+    n.__toEn = v.slice(0, i) + en + v.slice(i + t.length);
+    n.nodeValue = n.__toEn;
+  }
+  function restoreNode(n){
+    if (n.__toEn !== undefined && n.nodeValue === n.__toEn && n.__toKo !== undefined) n.nodeValue = n.__toKo;
+    n.__toKo = undefined; n.__toEn = undefined;
+  }
+  function trAttrs(el){
+    if (!el.getAttribute) return;
+    for (var i = 0; i < LANG_ATTRS.length; i++){
+      var a = LANG_ATTRS[i], v = el.getAttribute(a);
+      if (v == null || !v) continue;
+      if (el.__toEnAt && el.__toEnAt[a] !== undefined && v === el.__toEnAt[a]) continue;
+      var en = TL.tr(v);
+      if (!en){
+        if (el.__toKoAt && el.__toEnAt && el.__toEnAt[a] !== undefined){ el.__toKoAt[a] = v; delete el.__toEnAt[a]; }
+        continue;
+      }
+      if (!el.__toKoAt){ el.__toKoAt = {}; el.__toEnAt = {}; }
+      el.__toKoAt[a] = v;
+      el.__toEnAt[a] = en;
+      el.setAttribute(a, en);
+    }
+  }
+  function restoreAttrs(el){
+    if (!el.__toKoAt) return;
+    for (var a in el.__toKoAt){
+      if (!Object.prototype.hasOwnProperty.call(el.__toKoAt, a)) continue;
+      if (el.__toEnAt && el.getAttribute(a) === el.__toEnAt[a]) el.setAttribute(a, el.__toKoAt[a]);
+    }
+    el.__toKoAt = null; el.__toEnAt = null;
+  }
+  function i18nTree(root){
+    if (!root) return;
+    if (root.nodeType === 3){ trNode(root); return; }
+    if (root.nodeType !== 1) return;
+    trAttrs(root);
+    var kids = root.childNodes;
+    if (kids) for (var i = 0; i < kids.length; i++) i18nTree(kids[i]);
+  }
+  function i18nRestoreTree(root){
+    if (!root) return;
+    if (root.nodeType === 3){ restoreNode(root); return; }
+    if (root.nodeType !== 1) return;
+    restoreAttrs(root);
+    var kids = root.childNodes;
+    if (kids) for (var i = 0; i < kids.length; i++) i18nRestoreTree(kids[i]);
+  }
+
+  function langPaint(){
+    try { document.documentElement.setAttribute('lang', isEn() ? 'en' : 'ko'); } catch (e) {}
+    try { document.title = isEn() ? LANG_TITLE.en : LANG_TITLE.ko; } catch (e) {}
+    var md = document.querySelector('meta[name="description"]');
+    if (md) { try { md.setAttribute('content', isEn() ? LANG_DESC.en : LANG_DESC.ko); } catch (e) {} }
+    $$('#langSw button').forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* 언어가 바뀌면: 원래(한국어) 상태로 되돌리고 → 다시 그리고 → EN이면 번역 */
+  function relang(){
+    langPaint();
+    i18nRestoreTree(document.head);
+    i18nRestoreTree(document.body);
+    try {
+      renderHero();
+      renderStamp();
+      renderWindow();
+      renderQuote(shownDay());
+      renderVideos();
+      renderHealth();
+      renderNotes();
+      renderSos();
+      renderRoad();
+      renderPoints();
+      paintPush();
+      renderAuditPast();
+      if (auditAnswers && auditAnswers.length) auditPaint();
+      cmRender();
+      pactRender();
+      pactRenderMine();
+      pactRenderEntry();
+      nyRenderAll();
+      storyRefreshEntry();
+      storyRefresh();
+      cxRenderChat();
+      myPickRender();
+      recoFilter();
+      if (typeof renderPartners === 'function') renderPartners();
+    } catch (e) {}
+    if (isEn()){ i18nTree(document.head); i18nTree(document.body); startLangObserver(); }
+  }
+
+  function startLangObserver(){
+    if (langMO || typeof MutationObserver === 'undefined' || !document.body) return;
+    langMO = new MutationObserver(function(muts){
+      if (!isEn()) return;
+      for (var i = 0; i < muts.length; i++){
+        var m = muts[i];
+        if (m.type === 'childList'){
+          for (var j = 0; j < m.addedNodes.length; j++) i18nTree(m.addedNodes[j]);
+        } else if (m.type === 'characterData'){
+          trNode(m.target);
+        } else if (m.type === 'attributes' && m.attributeName && LANG_ATTRS.indexOf(m.attributeName) >= 0){
+          trAttrs(m.target);
+        }
+      }
+    });
+    langMO.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: LANG_ATTRS
+    });
+  }
+
+  function initLang(){
+    langPaint();
+    if (isEn()){ i18nTree(document.head); i18nTree(document.body); }
+    startLangObserver();
+  }
+
+  (function langClicks(){
+    var sw = document.getElementById('langSw');
+    if (!sw || !sw.addEventListener) return;
+    sw.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
+      if (!b) return;
+      var next = b.getAttribute('data-lang') === 'en' ? 'en' : 'ko';
+      if (next === lang) return;
+      lang = next;
+      TL.setLang(next);
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+      relang();
+      try { window.scrollTo(0, 0); } catch (err) {}
+    });
+  })();
+
 
   var K = {
     start: 'to.startDate',
@@ -5645,16 +7096,16 @@ body.story-lock{overflow:hidden}
     { text: '생각과 말과 행동이 온전히 하나가 되도록 늘 애써라.', by: '마하트마 간디' },
     { text: '내가 숲으로 간 것은, 삶을 의도적으로 살아보기 위해서였다.', by: '헨리 데이비드 소로 · 『월든』' },
     { text: '한 번에 하루씩. 오늘 마시지 않으면, 오늘은 이긴 날이다.', by: 'A.A. · 한 번에 하루씩(One day at a time)' },
-    { text: '오늘 마시지 않은 것이 오늘의 성과다.', by: '술뚝 365' },
-    { text: '술을 끊은 게 아니라, 아침을 되찾았다.', by: '술뚝 365' },
-    { text: '밤의 한 잔보다 아침의 10분이 오래 남는다.', by: '술뚝 365' },
-    { text: '기분이 아니라 시간표가 나를 바꿨다.', by: '술뚝 365' },
+    { text: '오늘 마시지 않은 것이 오늘의 성과다.', by: '술뚝' },
+    { text: '술을 끊은 게 아니라, 아침을 되찾았다.', by: '술뚝' },
+    { text: '밤의 한 잔보다 아침의 10분이 오래 남는다.', by: '술뚝' },
+    { text: '기분이 아니라 시간표가 나를 바꿨다.', by: '술뚝' },
     { text: '오늘 한 번 넘기면, 내일의 내가 조금 더 편해진다.', by: '회복의 한 줄' },
     { text: '술자리를 줄인 만큼 대화가 깊어졌다.', by: '금주 격언' },
     { text: '몸이 먼저 달라지고, 마음이 따라온다.', by: '회복의 한 줄' },
     { text: '완벽한 하루보다, 다시 시작할 수 있는 하루.', by: '회복의 한 줄' },
     { text: '10분을 버티는 대신 10분을 채운다.', by: '금주 격언' },
-    { text: '1년은 결심이 아니라 매일의 한 줄로 만들어진다.', by: '술뚝 365' },
+    { text: '1년은 결심이 아니라 매일의 한 줄로 만들어진다.', by: '술뚝' },
     { text: '갈망은 파도다. 지나가게 두면 지나간다.', by: '회복의 한 줄' },
     { text: '오늘 마시지 않겠다고 정한 사람은, 오늘만큼은 이긴다.', by: '회복의 한 줄' },
     { text: '술은 문제를 없애주지 않는다. 잠시 미뤄둘 뿐이다.', by: '금주 격언' },
@@ -5662,7 +7113,7 @@ body.story-lock{overflow:hidden}
     { text: '다시 마신 날이 있어도, 그 전의 날들은 사라지지 않는다.', by: '회복의 한 줄' },
     { text: '혼자 참지 말고, 한 사람에게만 말해도 절반이 된다.', by: '회복의 한 줄' },
     { text: '잠들기 전 10분이 다음 날의 나를 결정한다.', by: '금주 격언' },
-    { text: '내 시간의 주인이 되는 일은, 오늘 한 번의 선택으로 시작된다.', by: '술뚝 365' },
+    { text: '내 시간의 주인이 되는 일은, 오늘 한 번의 선택으로 시작된다.', by: '술뚝' },
     { text: '세상에 술 말고 맛볼게 얼마나 많은데 굳이 술맛은 안봐도 된다', by: '타임오너 Day 120' },
     { text: '길을 걷다가 중간에 넘어진다고 해서 다시 원점으로 돌아가지는 않는다', by: '타임오너 Day 138' },
     { text: '모든 악덕 중에 음주만큼 성공을 방해하는 것은 없다', by: '윌터 스코트' },
@@ -5938,6 +7389,46 @@ body.story-lock{overflow:hidden}
     { text: '유혹은 달콤하게 시작하고, 쓴 엔딩으로 끝날 수 있다.', by: '타임오너 Day 361' }
   ];
 
+  /* EN 모드 전용: 영어 원문으로 큐레이션한 36개 세트 — 날짜(KST)에 따라 매일 바뀐다. */
+  var QUOTES_EN = [
+    { text: 'Every action you take is a vote for the person you wish to become.', by: 'James Clear · Atomic Habits' },
+    { text: 'You do not rise to the level of your goals. You fall to the level of your systems.', by: 'James Clear · Atomic Habits' },
+    { text: 'First we make our habits, then our habits make us.', by: 'John Dryden' },
+    { text: 'We suffer more often in imagination than in reality.', by: 'Seneca · Letters 13' },
+    { text: 'It is not that we have a short time to live, but that we waste much of it.', by: 'Seneca · On the Shortness of Life' },
+    { text: 'While we are postponing, life speeds by.', by: 'Seneca · Letters 1' },
+    { text: 'You have power over your mind — not outside events. Realize this, and you will find strength.', by: 'Marcus Aurelius · Meditations' },
+    { text: 'The impediment to action advances action. What stands in the way becomes the way.', by: 'Marcus Aurelius · Meditations 5' },
+    { text: 'Waste no more time arguing what a good person should be. Be one.', by: 'Marcus Aurelius · Meditations 10' },
+    { text: 'No man is free who is not master of himself.', by: 'Epictetus' },
+    { text: 'First say to yourself what you would be; then do what you have to do.', by: 'Epictetus' },
+    { text: 'Between stimulus and response there is a space. In that space is our power to choose.', by: 'Viktor Frankl' },
+    { text: 'When we are no longer able to change a situation, we are challenged to change ourselves.', by: "Viktor Frankl · Man's Search for Meaning" },
+    { text: 'The curious paradox is that when I accept myself just as I am, then I can change.', by: 'Carl Rogers · On Becoming a Person' },
+    { text: 'Until you make the unconscious conscious, it will direct your life and you will call it fate.', by: 'Carl Jung' },
+    { text: 'One day at a time.', by: 'Alcoholics Anonymous' },
+    { text: 'The opposite of addiction is not sobriety. It is human connection.', by: 'Johann Hari · Chasing the Scream' },
+    { text: 'Nothing ever goes away until it has taught us what we need to know.', by: 'Pema Chödrön' },
+    { text: "You can't stop the waves, but you can learn to surf.", by: 'Jon Kabat-Zinn' },
+    { text: 'Fall seven times, stand up eight.', by: 'Japanese proverb' },
+    { text: 'A journey of a thousand miles begins with a single step.', by: 'Laozi · Tao Te Ching 64' },
+    { text: 'Knowing others is intelligence; knowing yourself is true wisdom.', by: 'Laozi · Tao Te Ching 33' },
+    { text: 'Dripping water hollows out stone, not through force but through persistence.', by: 'Ovid · Letters from Pontus 4' },
+    { text: 'He who has a why to live can bear almost any how.', by: 'Friedrich Nietzsche · Twilight of the Idols' },
+    { text: 'You must do the thing you think you cannot do.', by: 'Eleanor Roosevelt' },
+    { text: 'The best time to plant a tree was twenty years ago. The second best time is now.', by: 'Chinese proverb' },
+    { text: 'What you do every day matters more than what you do once in a while.', by: 'Gretchen Rubin' },
+    { text: 'Motivation gets you started. Habit keeps you going.', by: 'Jim Ryun' },
+    { text: 'Take care of your body. It is the only place you have to live.', by: 'Jim Rohn' },
+    { text: 'Sobriety is not a punishment. It is the return of your mornings.', by: 'SULTUK note' },
+    { text: 'The craving will pass whether you feed it or not.', by: 'SULTUK note' },
+    { text: 'You are not your worst night. You are what you do next.', by: 'SULTUK note' },
+    { text: 'Discipline is choosing between what you want now and what you want most.', by: 'SULTUK note' },
+    { text: 'Today, I will not drink. That is enough.', by: 'SULTUK note' },
+    { text: 'Ten minutes of holding on is often all a craving asks for.', by: 'SULTUK note' },
+    { text: 'I am not giving something up. I am getting my time back.', by: 'SULTUK note' }
+  ];
+
   var state = {
     start: store.get(K.start, ''),
     preview: L.num(store.get(K.preview, '0'), 0) || 0,
@@ -6016,6 +7507,8 @@ body.story-lock{overflow:hidden}
     if (state.preview > 0) $('.pvtop b').textContent = '미리보기 ' + state.preview;
 
     $('#dayNum').textContent = String(day);
+    var unitEl = $('.dnum .unit');
+    if (unitEl && isEn()) unitEl.textContent = (day === 1 ? 'day' : 'days');
     $('#startLine').textContent = dateKor(state.start) + ' 시작';
 
     var checkins = L.checkinList(store);
@@ -6024,12 +7517,19 @@ body.story-lock{overflow:hidden}
 
     var min = L.timeSavedMin(day, state.weekly, state.hours);
     var won = L.moneySaved(day, state.weekly, state.cost);
-    $('#timeVal').innerHTML = day <= 1 ? '0분' : L.formatDur(min);
     var w = L.formatWon(won);
-    $('#moneyVal').innerHTML = day <= 1 ? '0원' : w.num + '<small>' + w.unit + '</small>';
-    $('#ledgerNote').textContent = '주 ' + state.weekly + '회 · 회당 ' + L.commas(state.cost) + '원 기준';
     var sess = Math.round(L.skipSessions(day, state.weekly));
-    $('#sessNote').textContent = '건너뛴 술자리 ' + sess + '번';
+    if (isEn()){
+      $('#timeVal').textContent = day <= 1 ? '0 min' : enDur(min);
+      $('#moneyVal').innerHTML = day <= 1 ? '₩0' : '<small>₩</small>' + L.commas(won);
+      $('#ledgerNote').textContent = state.weekly + ' nights a week · ₩' + L.commas(state.cost) + ' a night';
+      $('#sessNote').textContent = sess + ' drinking nights skipped';
+    } else {
+      $('#timeVal').innerHTML = day <= 1 ? '0분' : L.formatDur(min);
+      $('#moneyVal').innerHTML = day <= 1 ? '0원' : w.num + '<small>' + w.unit + '</small>';
+      $('#ledgerNote').textContent = '주 ' + state.weekly + '회 · 회당 ' + L.commas(state.cost) + '원 기준';
+      $('#sessNote').textContent = '건너뛴 술자리 ' + sess + '번';
+    }
 
     $$('#pvChips .chip').forEach(function(c){
       c.classList.toggle('on', state.preview > 0 && Number(c.getAttribute('data-day')) === state.preview);
@@ -6055,17 +7555,22 @@ body.story-lock{overflow:hidden}
   function quoteIndexToday(){   // 날짜가 하루 넘어가면 다음 문장으로 (한국 자정 기준)
     var p = kstTodayISO().split('-');
     var serial = Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
-    return ((serial % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    var n = (isEn() && QUOTES_EN.length) ? QUOTES_EN.length : QUOTES.length;
+    return ((serial % n) + n) % n;
   }
   function renderQuote(day){
     var q, meta;
+    var set = (isEn() && QUOTES_EN.length) ? QUOTES_EN : QUOTES;
     if (state.preview > 0){        // 미리보기 중에는 그 일차의 문장
-      q = quoteOf(QUOTES[((day - 1) % QUOTES.length + QUOTES.length) % QUOTES.length]);
+      q = quoteOf(set[((day - 1) % set.length + set.length) % set.length]);
       meta = '미리보기 · D+' + day;
+      if (isEn()) meta = 'Preview · Day ' + day;
       quoteDayKey = 'preview:' + day;
     } else {                       // 기본 화면은 오늘 날짜 → 매일 자정에 새 문장
-      q = quoteOf(QUOTES[quoteIndexToday()]);
+      if (isEn() && QUOTES_EN.length){ q = quoteOf(QUOTES_EN[quoteIndexToday()]); }
+      else q = quoteOf(QUOTES[quoteIndexToday()]);
       meta = '오늘 · D+' + day;
+      if (isEn()) meta = 'Today · Day ' + day;
       quoteDayKey = 'date:' + kstTodayISO();
     }
     $('#quoteText').textContent = q.text;
@@ -6278,8 +7783,85 @@ body.story-lock{overflow:hidden}
       + '<a class="vlink" href="' + esc(v.url || '#') + '"><span>' + esc(v.linkText || ('타임오너 Day ' + day + ' 영상 보기')) + ' <small>· ' + esc(v.duration || 'YouTube') + '</small></span>' + ARROW + '</a>'
       + '</div></article>';
   }
+  /* ---------- AD · 건강 · 논알콜 파트너 ----------
+     contents.json 의 partners 로 관리. url이 비어 있으면 안내 시트만 연다(가짜 링크 금지). */
+  var PARTNERS_DEF = [
+    { id: 'drink', ico: '🥤', tag: 'NON-ALCOHOL',
+      ko: '논알콜 · 제로 음료', en: 'Non-alcoholic · zero drinks',
+      dko: '술 대신 채우는 한 잔 — 제로 맥주·스파클링 워터 모음', den: 'What fills the glass instead — zero beer and sparkling water', url: '' },
+    { id: 'sleep', ico: '🌿', tag: 'WELLNESS',
+      ko: '숙면 · 회복 웰니스', en: 'Sleep · recovery wellness',
+      dko: '잠들기 전 30분, 몸을 가볍게 하는 루틴', den: 'A lighter wind-down routine for the thirty minutes before bed', url: '' },
+    { id: 'book', ico: '📚', tag: 'BOOKS',
+      ko: '금주 추천 도서', en: 'Sobriety reading',
+      dko: '조용히 읽고 싶은 날의 금주·회복 책', den: 'Books for the days you would rather read quietly', url: '' }
+  ];
+  var partners = PARTNERS_DEF;
+  function partnerField(p, k){
+    var v = p && p[k];
+    if (v == null) return '';
+    if (typeof v === 'object') return String(isEn() ? (v.en || v.ko || '') : (v.ko || v.en || ''));
+    return String(v);
+  }
+  function partnerTitle(p){
+    var t = p && (p.title || p.name);
+    if (t && typeof t === 'object') return String(isEn() ? (t.en || t.ko || '') : (t.ko || t.en || ''));
+    if (t) return String(t);
+    return isEn() ? (p.en || p.ko || '') : (p.ko || p.en || '');
+  }
+  function partnerDesc(p){
+    var d = p && (p.desc || p.description);
+    if (d && typeof d === 'object') return String(isEn() ? (d.en || d.ko || '') : (d.ko || d.en || ''));
+    if (d) return String(d);
+    return isEn() ? (p.den || p.dko || '') : (p.dko || p.den || '');
+  }
+  function renderPartners(){
+    var box = document.getElementById('adsList');
+    if (!box) return;
+    var list = (partners && partners.length) ? partners : [];
+    var html = '';
+    for (var i = 0; i < list.length; i++){
+      var p = list[i];
+      var inner = '<span class="adico" aria-hidden="true">' + esc(p.ico || '✨') + '</span>' +
+        '<span class="adtx"><em>' + esc(p.tag || 'PARTNER') + '</em>' +
+        '<b>' + esc(partnerTitle(p)) + '</b><span>' + esc(partnerDesc(p)) + '</span></span>' +
+        '<span class="adgo" aria-hidden="true">' + (p.url ? '›' : '🔒') + '</span>';
+      if (p.url && /^https?:\/\//i.test(String(p.url))){
+        html += '<a class="adcard" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + inner + '</a>';
+      } else {
+        html += '<button class="adcard" type="button" data-adinfo="1">' + inner + '</button>';
+      }
+    }
+    box.innerHTML = html;
+    var note = document.getElementById('adsNote');
+    if (note) note.hidden = !!(list.length && list.some ? list.some(function(x){ return x.url; }) : false);
+  }
+  function adInfoOpen(on){
+    var w = document.getElementById('adInfo');
+    if (!w) return;
+    w.classList.toggle('on', on !== false);
+    w.setAttribute('aria-hidden', on === false ? 'true' : 'false');
+  }
+  if (document.addEventListener){
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-adinfo]')){ adInfoOpen(true); return; }
+      if (t.closest('#adInfoClose')){ adInfoOpen(false); return; }
+      if (t.id === 'adInfo'){ adInfoOpen(false); }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') adInfoOpen(false);
+    });
+  }
+  renderPartners();
+
   function recoApply(d){
     var i, html;
+    if (d.partners && d.partners.length){
+      partners = d.partners.slice(0, 4);
+      renderPartners();
+    }
     if (d.series && d.series.length){
       var box = $('#cards');
       if (box){
@@ -6358,7 +7940,7 @@ body.story-lock{overflow:hidden}
       }
     }
     var sum = $('#recoSummary'), cnt = $('#recoCount'), empty = $('#recoEmpty'), yt = $('#recoYtMore'), clr = $('#recoSearchClear');
-    if (cnt) cnt.textContent = '검색 결과 ' + total + '건';
+    if (cnt) cnt.textContent = isEn() ? (total + (total === 1 ? ' result' : ' results')) : ('검색 결과 ' + total + '건');
     if (sum) sum.hidden = !q;
     if (empty) empty.hidden = !(q && total === 0);
     if (clr) clr.hidden = !q;
@@ -6366,8 +7948,10 @@ body.story-lock{overflow:hidden}
     if (nav) nav.classList.toggle('recohide', !!q);
     if (yt && q){
       var term = recoQuery();
-      yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term + ' 금주');
-      yt.textContent = '🔎 유튜브에서 "' + term + ' 금주" 더 찾아보기';
+      yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term + (isEn() ? ' sobriety' : ' 금주'));
+      yt.textContent = isEn()
+        ? ('🔎 Search "' + term + ' sobriety" on YouTube')
+        : ('🔎 유튜브에서 "' + term + ' 금주" 더 찾아보기');
     }
   }
   function recoLoad(){
@@ -6688,11 +8272,17 @@ body.story-lock{overflow:hidden}
   function renderSos(){
     $('#sosToday').textContent = L.num(store.get(K.sosDay(L.todayISO()), '0'), 0);
     $('#sosTotal').textContent = L.num(store.get(K.sosTotal, '0'), 0);
-    $('#sosLast').textContent = sos.last ? '마지막 방어 ' + sos.last : '아직 방어 기록이 없어요';
+    $('#sosLast').textContent = sos.last
+      ? tx('마지막 방어 ' + sos.last, 'Last hold ' + sos.last)
+      : '아직 방어 기록이 없어요';
     $('#testToggle').setAttribute('aria-pressed', state.test ? 'true' : 'false');
-    $('#sosBtnLabel').textContent = state.test ? '15초 버티기' : '10분 버티기';
-    var q = state.test ? '15초' : '10분';
-    $('.sosp').innerHTML = q + ' 동안 할 일을 하나씩 바꿔드릴게요.<br>지금 필요한 건 결심이 아니라 다른 할 일이에요.';
+    $('#sosBtnLabel').textContent = state.test
+      ? tx('15초 버티기', '15-second hold')
+      : tx('10분 버티기', '10-minute hold');
+    var q = state.test ? tx('15초', '15 seconds') : tx('10분', 'ten minutes');
+    $('.sosp').innerHTML = tx(
+      q + ' 동안 할 일을 하나씩 바꿔드릴게요.<br>지금 필요한 건 결심이 아니라 다른 할 일이에요.',
+      q + ' — I\'ll swap in one small task at a time.<br>What you need isn\'t willpower. It\'s something else to do.');
   }
   sos.last = null;
 
@@ -7546,9 +9136,9 @@ body.story-lock{overflow:hidden}
   function fmtPushTime(v){
     if (!pushTimeValid(v)) return '';
     var h = Number(v.slice(0, 2)), m = v.slice(3);
-    var ap = h < 12 ? '오전' : '오후';
     var hh = h % 12; if (!hh) hh = 12;
-    return ap + ' ' + hh + ':' + m;
+    if (isEn()) return hh + ':' + m + (h < 12 ? ' am' : ' pm');
+    return (h < 12 ? '오전' : '오후') + ' ' + hh + ':' + m;
   }
   function paintPush(){
     $$('[data-push]').forEach(function(b){
@@ -7940,11 +9530,28 @@ body.story-lock{overflow:hidden}
   var PT_BAL = 'to.points';
   var PT_EARN = 'to.earn.';
   var PT_RED = 'to.redeemed.';
-  var REWARDS = [
-    { id: 'drink',  ico: '🥤', name: '대체 루틴 리워드', desc: '논알콜 음료 · 허브티 체험 쿠폰', cost: 100, pf: 'DR' },
-    { id: 'public', ico: '🏛️', name: '공공 캠페인 연계', desc: '지자체 · 지원단 금주 완주 바우처 응모권', cost: 200, pf: 'VB' },
-    { id: 'donate', ico: '🤝', name: '회복 지원 기부', desc: '알코올 회복 지원 기관 1,000원 매칭 기부', cost: 150, pf: 'DN' }
+  /* 포인트샵 — 돈이 드는 리워드 대신, 앱 안에서 바로 쓰는 것만.
+     · 칭호 배지(100/300/600P 단계) · 카드 테마·스티커 컬렉션 · AI 코치 심층 패스 */
+  var CARD_THEME_KEY = 'to.cardTheme';
+  var CARD_STICKER_KEY = 'to.cardSticker';
+  var CARD_THEMES = [
+    { id: 'morning', ico: '🌤', ko: '아침 햇살', en: 'Morning light', cost: 0, pf: 'TM', note: '기본' },
+    { id: 'gold',    ico: '✨', ko: '샴페인 골드', en: 'Champagne gold', cost: 150, pf: 'GD', note: '골드 테두리' },
+    { id: 'mint',    ico: '🌿', ko: '포레스트 민트', en: 'Forest mint', cost: 250, pf: 'MT', note: '세이지 그린' },
+    { id: 'night',   ico: '🌙', ko: '미드나잇 골드', en: 'Midnight gold', cost: 400, pf: 'NG', note: '네이비 + 포일' }
   ];
+  var CARD_STICKERS = [
+    { id: 'day',    ico: '🗓', ko: '달력 DAY 1', en: 'Calendar DAY 1', cost: 0, pf: 'SK' },
+    { id: 'crown',  ico: '👑', ko: '마스터 왕관', en: 'Master crown', cost: 100, pf: 'CR' },
+    { id: 'flame',  ico: '🔥', ko: '불꽃 결심', en: 'Flame vow', cost: 150, pf: 'FL' },
+    { id: 'trophy', ico: '🏆', ko: '트로피', en: 'Trophy', cost: 200, pf: 'TP' }
+  ];
+  var TITLES = [
+    { p: 100, ko: '작심삼일 돌파', en: 'Past the 3-day hump', ico: '🥉' },
+    { p: 300, ko: '루틴 지킴이', en: 'Routine keeper', ico: '🥈' },
+    { p: 600, ko: '술뚝 마스터', en: 'SULTUK master', ico: '🥇' }
+  ];
+
   var ptToastTimer = null;
   var ptBumpTimer = null;
 
@@ -7999,17 +9606,80 @@ body.story-lock{overflow:hidden}
       return { count: 0, last: '', codes: [] };
     }
   }
-  function ptReward(id){
-    for (var i = 0; i < REWARDS.length; i++) if (REWARDS[i].id === id) return REWARDS[i];
-    return null;
+  function ptName(o){ return o ? (isEn() ? o.en : o.ko) : ''; }
+  function decoOwned(kind, id){
+    if (kind === 'theme' && id === 'morning') return true;
+    if (kind === 'sticker' && id === 'day') return true;
+    return ptReadRed(kind + '.' + id).count > 0;
+  }
+  function titleLevel(){ return Math.min(3, ptReadRed('title').count); }
+  function titleNow(){ var lv = titleLevel(); return lv ? TITLES[lv - 1] : null; }
+  function coachPass(){ return ptReadRed('coach').count > 0; }
+  function cardTheme(){
+    var v = store.get(CARD_THEME_KEY, 'morning'), i;
+    for (i = 0; i < CARD_THEMES.length; i++) if (CARD_THEMES[i].id === v) return v;
+    return 'morning';
+  }
+  function cardSticker(){
+    var v = store.get(CARD_STICKER_KEY, 'day'), i;
+    for (i = 0; i < CARD_STICKERS.length; i++) if (CARD_STICKERS[i].id === v) return v;
+    return 'day';
+  }
+  function themeObj(id){
+    for (var i = 0; i < CARD_THEMES.length; i++) if (CARD_THEMES[i].id === id) return CARD_THEMES[i];
+    return CARD_THEMES[0];
+  }
+  function stickerObj(id){
+    for (var i = 0; i < CARD_STICKERS.length; i++) if (CARD_STICKERS[i].id === id) return CARD_STICKERS[i];
+    return CARD_STICKERS[0];
+  }
+  /* 포인트샵 목록: 칭호(단계) → 카드 테마 → 스티커 → AI 심층 패스 */
+  function shopItems(){
+    var out = [], i, lv = titleLevel();
+    out.push({
+      id: 'title', kind: 'title', ico: '🏅', pf: 'TT',
+      name: tx('칭호 배지 해금', 'Title badge'),
+      desc: lv >= 3
+        ? tx('작심삼일 돌파 · 루틴 지킴이 · 술뚝 마스터 — 모두 해금', 'All three titles unlocked')
+        : tx('다음 칭호 · ', 'Next title · ') + tx(TITLES[lv].ko + ' (' + TITLES[lv].p + 'P)', TITLES[lv].en + ' (' + TITLES[lv].p + 'P)'),
+      cost: lv >= 3 ? 0 : TITLES[lv].p, owned: lv >= 3
+    });
+    for (i = 1; i < CARD_THEMES.length; i++){
+      var t = CARD_THEMES[i];
+      out.push({
+        id: 'theme.' + t.id, kind: 'theme', ref: t.id, ico: t.ico, pf: t.pf,
+        name: tx(t.ko + ' 테마', t.en + ' theme'),
+        desc: tx(t.note + ' · 약속카드·스토리카드에 적용', t.noteEn || t.note),
+        cost: t.cost, owned: decoOwned('theme', t.id)
+      });
+    }
+    for (i = 1; i < CARD_STICKERS.length; i++){
+      var s = CARD_STICKERS[i];
+      out.push({
+        id: 'sticker.' + s.id, kind: 'sticker', ref: s.id, ico: s.ico, pf: s.pf,
+        name: tx(s.ko + ' 스티커', s.en + ' sticker'),
+        desc: tx('카드의 DAY 1 자리에 장식', 'Decorates the DAY 1 spot'),
+        cost: s.cost, owned: decoOwned('sticker', s.id)
+      });
+    }
+    out.push({
+      id: 'coach', kind: 'coach', ico: '🤖', pf: 'CX',
+      name: tx('AI 코치 심층 코칭 패스', 'AI coach deep pass'),
+      desc: tx('3주 심층 플랜을 코치 대화에서 바로', 'A 3-week deep plan, inside the coach chat'),
+      cost: 200, owned: coachPass()
+    });
+    return out;
   }
   function ptDateKor(iso){ return String(iso || '').replace(/-/g, '.'); }
   function ptRedeem(id){
-    var r = ptReward(id);
+    var items = shopItems(), r = null, i;
+    for (i = 0; i < items.length; i++) if (items[i].id === id) r = items[i];
     if (!r) return;
+    if (r.owned){ ptToast(tx('이미 해금했어요', 'Already unlocked'), r.name); return; }
     var bal = ptRaw();
     if (bal < r.cost){
-      ptToast('포인트가 부족해요', '필요 ' + r.cost + 'P · 지금 ' + ptComma(bal) + 'P');
+      ptToast(tx('포인트가 부족해요', 'Not enough points'),
+        tx('필요 ', 'Need ') + r.cost + tx('P · 지금 ', 'P · you have ') + ptComma(bal) + 'P');
       return;
     }
     var rec = ptReadRed(id);
@@ -8017,10 +9687,11 @@ body.story-lock{overflow:hidden}
     rec.last = L.todayISO();
     var seq = rec.count < 10 ? '0' + rec.count : String(rec.count);
     rec.codes.unshift({ code: 'TO-' + r.pf + '-' + seq, date: L.todayISO() });
-    rec.codes = rec.codes.slice(0, 5);
     store.set(PT_RED + id, JSON.stringify(rec));
     ptSet(bal - r.cost);
-    ptToast('교환권 발급 · ' + r.name, r.cost + 'P 사용');
+    if (r.kind === 'theme') setCardTheme(r.ref, true);
+    if (r.kind === 'sticker') setCardSticker(r.ref, true);
+    ptToast(tx('해금 완료 · ', 'Unlocked · ') + r.name, r.cost + tx('P 사용', 'P used'));
     try { if (navigator.vibrate) navigator.vibrate([10, 40, 10]); } catch (e) {}
     renderPoints();
   }
@@ -8031,6 +9702,95 @@ body.story-lock{overflow:hidden}
       if (store.get(PT_EARN + scopes[i] + '.' + L.todayISO(), '') === '1') done++;
     }
     return done;
+  }
+  /* ---------- 카드 꾸미기 (테마 · 스티커) ---------- */
+  function setCardTheme(id, quiet){
+    if (!decoOwned('theme', id)) return false;
+    store.set(CARD_THEME_KEY, id);
+    applyCardDeco();
+    if (!quiet){
+      var t = themeObj(id);
+      ptToast(tx('테마 적용 · ', 'Theme · ') + ptName(t), isEn() ? '' : '카드를 다시 만들면 이미지에도 반영돼요');
+    }
+    return true;
+  }
+  function setCardSticker(id, quiet){
+    if (!decoOwned('sticker', id)) return false;
+    store.set(CARD_STICKER_KEY, id);
+    applyCardDeco();
+    if (!quiet){
+      var s = stickerObj(id);
+      ptToast(tx('스티커 적용 · ', 'Sticker · ') + ptName(s), '');
+    }
+    return true;
+  }
+  var DECO_ICON = { day: '🗓', crown: '👑', flame: '🔥', trophy: '🏆' };
+  function applyCardDeco(){
+    var th = cardTheme(), st = cardSticker();
+    try {
+      document.body.setAttribute('data-cardtheme', th);
+      document.body.setAttribute('data-cardsticker', st);
+    } catch (e) {}
+    var stamp = document.getElementById('pactStamp');
+    if (stamp){
+      stamp.className = 'pcard-stamp st-' + st;
+      var deco = document.getElementById('pactStampDeco');
+      if (deco) deco.textContent = DECO_ICON[st] || '🗓';
+    }
+    /* 스토리 카드 배지 */
+    var sb = document.getElementById('storyBadge');
+    if (sb){
+      sb.hidden = st === 'day';
+      sb.textContent = DECO_ICON[st] || '';
+    }
+    paintDecoChips();
+  }
+  function decoChipHtml(kind, o){
+    var on = (kind === 'theme' ? cardTheme() : cardSticker()) === o.id;
+    var owned = decoOwned(kind, o.id);
+    var cost = o.cost ? (o.cost + 'P') : '';
+    return '<button type="button" class="dchip' + (on ? ' on' : '') + (owned ? '' : ' lock') + '"' +
+      ' data-deco="' + kind + '" data-id="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<i aria-hidden="true">' + o.ico + '</i>' + esc(ptName(o)) +
+      (owned ? '' : '<em>' + (isEn() ? '🔒 ' : '🔒 ') + cost + '</em>') +
+      '</button>';
+  }
+  function paintDecoChips(){
+    var sets = [
+      ['pactThemeChips', 'theme', CARD_THEMES],
+      ['storyThemeChips', 'theme', CARD_THEMES],
+      ['pactStickerChips', 'sticker', CARD_STICKERS],
+      ['storyStickerChips', 'sticker', CARD_STICKERS]
+    ];
+    for (var i = 0; i < sets.length; i++){
+      var box = document.getElementById(sets[i][0]);
+      if (!box) continue;
+      var html = '';
+      for (var j = 0; j < sets[i][2].length; j++) html += decoChipHtml(sets[i][1], sets[i][2][j]);
+      box.innerHTML = html;
+    }
+  }
+  function decoNotice(kind, id){
+    var o = (kind === 'theme' ? themeObj(id) : stickerObj(id));
+    var msg = tx('🔒 ' + o.ko + ' · ' + o.cost + 'P로 해금할 수 있어요',
+                 '🔒 ' + o.en + ' · unlock for ' + o.cost + 'P');
+    decoMsg(msg);
+    ptToast(tx('아직 잠긴 꾸미기예요', 'Still locked'), tx(o.cost + 'P · 포인트샵에서 해금', o.cost + 'P · unlock in the points shop'));
+  }
+  function decoMsg(text){
+    var a = document.getElementById('pactDecoMsg'), b = document.getElementById('storyDecoMsg');
+    var html = text ? (esc(text) + ' <button type="button" class="dlink" data-ptopen="1">' + tx('포인트샵 열기', 'Open points shop') + '</button>') : '';
+    if (a) a.innerHTML = html;
+    if (b) b.innerHTML = html;
+  }
+  function paintTitleBadge(){
+    var t = titleNow();
+    var a = document.getElementById('todayTitle'), b = document.getElementById('cmTitle');
+    var txt = t ? (t.ico + ' ' + ptName(t)) : '';
+    if (a){ a.hidden = !t; if (t) a.textContent = txt; }
+    if (b){ b.hidden = !t; if (t) b.textContent = txt; }
+    var deep = document.getElementById('cxDeepChip');
+    if (deep) deep.hidden = !coachPass();
   }
   function renderPoints(){
     var bal = ptRaw();
@@ -8046,40 +9806,67 @@ body.story-lock{overflow:hidden}
       var left = 3 - ptTodayEarned();
       meta.textContent = left > 0 ? '오늘 남은 적립 ' + left + '가지' : '오늘 적립 완료 · 내일 또 쌓여요';
     }
+    var items = shopItems();
     var list = $('#ptList');
     if (list){
-      var html = '';
-      for (var i = 0; i < REWARDS.length; i++){
-        var r = REWARDS[i], rec = ptReadRed(r.id), can = bal >= r.cost;
-        html += '<div class="ptitem">' +
+      var html = '', tLv = titleLevel();
+      for (var i = 0; i < items.length; i++){
+        var r = items[i], rec = ptReadRed(r.id), can = bal >= r.cost && !r.owned;
+        var label = r.owned
+          ? tx('해금됨', 'Unlocked')
+          : (r.cost + tx('P 해금', 'P unlock'));
+        html += '<div class="ptitem' + (r.owned ? ' owned' : '') + '">' +
           '<span class="ic" aria-hidden="true">' + r.ico + '</span>' +
           '<span class="tx"><b>' + esc(r.name) + '</b><span>' + esc(r.desc) + '</span></span>' +
-          '<span class="rt"><button class="ptbtn" data-rid="' + r.id + '"' + (can ? '' : ' disabled') + '>' +
-          r.cost + 'P 교환</button>' +
-          (rec.count ? '<span class="ptcount">' + rec.count + '회 교환</span>' : '') +
+          '<span class="rt">' +
+          (r.owned
+            ? '<span class="ptown">✓ ' + label + '</span>'
+            : '<button class="ptbtn" data-rid="' + r.id + '"' + (can ? '' : ' disabled') + '>' + label + '</button>') +
+          (r.kind === 'title' && tLv ? '<span class="ptcount">' + tLv + '/3</span>' : '') +
           '</span></div>';
       }
       list.innerHTML = html;
     }
     var vl = $('#ptVouchers');
     if (vl){
-      var rows = '';
-      for (var j = 0; j < REWARDS.length; j++){
-        var rr = REWARDS[j], rc = ptReadRed(rr.id);
-        for (var k = 0; k < rc.codes.length; k++){
-          var c = rc.codes[k];
-          rows += '<div class="ptv"><span class="code">' + esc(c.code) + '</span>' +
-            '<span>' + esc(rr.name) + '</span>' +
-            '<span class="dt">' + ptDateKor(c.date) + '</span></div>';
-        }
+      var rows = '', total = 0;
+      for (var j = 0; j < items.length; j++){
+        var rr = items[j], rc = ptReadRed(rr.id);
+        if (!rr.owned) continue;
+        total += 1;
+        rows += '<div class="ptv"><span class="code">' + (rr.ico || '✓') + '</span>' +
+          '<span>' + esc(rr.name) + '</span>' +
+          '<span class="dt">' + (rc.last ? ptDateKor(rc.last) : tx('기본 제공', 'included')) + '</span></div>';
       }
       var vc = $('#ptVCount');
-      var total = 0;
-      for (var m = 0; m < REWARDS.length; m++) total += ptReadRed(REWARDS[m].id).count;
-      if (vc) vc.textContent = total ? '· ' + total + '장' : '';
-      vl.innerHTML = rows || '<p class="ptempty">아직 교환한 리워드가 없어요. 100P부터 바꿀 수 있어요.</p>';
+      if (vc) vc.textContent = total ? '· ' + total : '';
+      vl.innerHTML = rows || '<p class="ptempty">' + tx('아직 해금한 꾸미기가 없어요. 100P부터 해금할 수 있어요.', 'Nothing unlocked yet — unlock from 100P.') + '</p>';
     }
+    applyCardDeco();
+    paintTitleBadge();
   }
+  /* 꾸미기 칩 · 잠금 안내 · 포인트샵 열기 (위임) */
+  if (document.addEventListener){
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var d = t.closest('[data-deco]');
+      if (d){
+        var kind = d.getAttribute('data-deco'), id = d.getAttribute('data-id');
+        if (!decoOwned(kind, id)){ decoNotice(kind, id); return; }
+        if (kind === 'theme') setCardTheme(id); else setCardSticker(id);
+        return;
+      }
+      if (t.closest('[data-ptopen]')){ decoMsg(''); ptOpen(); }
+    });
+  }
+  /* 테스트/디버그용 최소 훅 */
+  window.TOShop = {
+    items: shopItems, redeem: ptRedeem, themes: CARD_THEMES, stickers: CARD_STICKERS, titles: TITLES,
+    theme: cardTheme, sticker: cardSticker, setTheme: setCardTheme, setSticker: setCardSticker,
+    owned: decoOwned, level: titleLevel, pass: coachPass, palette: cardPalette, balance: ptRaw
+  };
+
   function ptOpen(){
     renderPoints();
     $('#ptWrap').classList.add('on');
@@ -8233,7 +10020,7 @@ body.story-lock{overflow:hidden}
     var dayEl = $('#cmMyDay');
     if (dayEl) dayEl.textContent = 'D+' + cmMyDay();
     var ava = $('#cmMyAva');
-    if (ava){ var nk = cmNickNow(); ava.textContent = nk.charAt(0); }
+    if (ava){ var nk = cmNickNow(); ava.textContent = t2(nk).charAt(0); }
 
     var show = items.filter(function(it){ return cmCat === 'all' || it.cat === cmCat; });
     if (!show.length){
@@ -8248,7 +10035,7 @@ body.story-lock{overflow:hidden}
       var open = !!cmOpen[it.id];
       html += '<article class="cmcard' + (it.mine ? ' mine' : '') + '" data-id="' + esc(it.id) + '">' +
         '<div class="cmhead">' +
-          '<span class="cmava ' + cmAva(it.who) + '" aria-hidden="true">' + esc(it.who.charAt(0)) + '</span>' +
+          '<span class="cmava ' + cmAva(it.who) + '" aria-hidden="true">' + esc(t2(it.who).charAt(0)) + '</span>' +
           '<span class="cmname">' + esc(it.who) + (it.mine ? ' <em style="font-style:normal;color:var(--amber-deep);font-size:9.5px;font-weight:600">· 내 글</em>' : '') + '</span>' +
           '<span class="cmmeta"><span class="cmdaybadge">D+' + it.day + '</span><span class="cmtime">' + esc(it.ago) + '</span></span>' +
         '</div>' +
@@ -8355,7 +10142,7 @@ body.story-lock{overflow:hidden}
     $('#cmText').addEventListener('input', cmRefreshComposer);
     $('#cmNick').addEventListener('input', function(){
       var ava = $('#cmMyAva');
-      if (ava) ava.textContent = (String(this.value || '').replace(/^\s+/, '').charAt(0) || '오');
+      if (ava) ava.textContent = (String(this.value || '').replace(/^\s+/, '').charAt(0) || tx('오', 'O'));
     });
     $('#cmNick').addEventListener('change', function(){
       this.value = cmNickNow();
@@ -8625,6 +10412,13 @@ body.story-lock{overflow:hidden}
 
   function cxDayLine(){
     var d = cx.day;
+    if (isEn()){
+      if (d <= 1) return 'Today is Day 1. Day one is less about resolve than about changing your surroundings.';
+      if (d < 7) return 'Day ' + d + ' — you are inside the shakiest week. Spend it learning how to hold on.';
+      if (d < 30) return 'Day ' + d + ' is when the body starts adapting. Sleep and mood still swinging is normal.';
+      if (d < 100) return 'Day ' + d + ' — habits are taking hold. Now is when you tell people around you about the you that does not drink.';
+      return 'Day ' + d + ' already. Getting here means the method works. Now the job is keeping it.';
+    }
     if (d <= 1) return '오늘 D+1, 첫날이에요. 첫날은 결심보다 환경을 바꾸는 날입니다.';
     if (d < 7) return 'D+' + d + ' — 가장 흔들리는 첫 주를 지나는 중이에요. 이번 주는 "버티는 기술"을 몸에 붙이는 데 쓰면 됩니다.';
     if (d < 30) return 'D+' + d + '이면 몸이 적응을 시작하는 시기예요. 잠과 기분이 아직 들쭉날쭉한 건 정상입니다.';
@@ -8632,6 +10426,13 @@ body.story-lock{overflow:hidden}
     return 'D+' + d + '까지 왔어요. 여기까지 온 것 자체가 방법이 맞았다는 뜻입니다. 이제는 지키는 쪽에 집중하면 됩니다.';
   }
   function cxLevelLine(){
+    if (isEn()){
+      if (cx.score === null) return 'You have not taken the self check, so the risk level is unknown. This plan is built from the situations you picked.';
+      var ge = (cx.gender === 'f') ? '\nOn the women\'s cut-off, risk starts at 6 — the same score is an earlier signal.' : '';
+      if (cx.level === 'suspect') return 'An AUDIT score of ' + cx.score + ' sits in the probable alcohol use disorder range. Not sticking to a limit is not weak will — it is a sign the brain\'s reward loop has changed. At this level, a plan built with a professional works far better than cutting down alone.' + ge;
+      if (cx.level === 'risk') return 'An AUDIT score of ' + cx.score + ' is in the hazardous range. Your amount and frequency are past the recommended limits, and liver values, sleep and mood shift first. It is still a stage you can turn around.' + ge;
+      return 'An AUDIT score of ' + cx.score + ' is still within the normal range. It covers the past year, so handle the situations you picked before they harden into habit.' + ge;
+    }
     if (cx.score === null) return '아직 자가진단을 하지 않아 위험 단계는 모르는 상태예요. 지금은 고르신 상황만으로 플랜을 만들었습니다.';
     var g = (cx.gender === 'f') ? '\n여성 기준은 6점부터 위험 구간이라, 같은 점수라도 남성 기준보다 더 이른 신호입니다.' : '';
     if (cx.level === 'suspect'){
@@ -8654,6 +10455,21 @@ body.story-lock{overflow:hidden}
   }
 
   function cxPlan1(worryKeys){
+    if (isEn()){
+      var wkE = worryKeys[0] || '', e1;
+      if (wkE === 'weekend') e1 = 'Weekend evenings are dangerous because the hours are empty. Book one Saturday-morning plan on Friday afternoon and you create hours you would not keep after drinking. Set the reminder from 18:00 on Friday and Saturday.';
+      else if (wkE === 'refuse') e1 = 'A reminder alone cannot save you at a table where saying no is hard. Decide "until when" in advance. When that hour comes the app speaks first and hands you a reason to leave.';
+      else if (wkE === 'habit') e1 = 'A habitual drink moves your hand before your mind. Move the bottles off the top shelf and stand sparkling water there instead. Interrupt the action once and the loop weakens.';
+      else if (wkE === 'withdraw') e1 = 'Nights with insomnia or withdrawal make the danger window longer. Set the reminder from 20:00 and put water and a toothbrush by the bed.';
+      else e1 = 'Cravings usually arrive at a set hour. A reminder before it builds the feeling of guarding yourself. Start with 20:00–22:00 from now.';
+      return '<div class="cxplan"><span class="cpn">PLAN 01</span>' +
+        '<b>Block the danger window in advance</b>' +
+        '<p>' + esc(e1) + '</p>' +
+        '<div class="cpacts">' +
+          '<button type="button" class="cxbtn" data-act="push">🔔 Open evening reminders</button>' +
+          '<button type="button" class="cxbtn ghost" data-act="hold">⏱ 10-minute hold</button>' +
+        '</div></div>';
+    }
     var wk = worryKeys[0] || '';
     var body;
     if (wk === 'weekend') body = '주말 저녁은 "시간이 비어서" 위험해요. 금요일 오후에 토요일 오전 약속을 하나 잡아두면, 술 마시면 못 지키는 시간이 생깁니다. 금·토는 알림을 18시부터 켜두세요.';
@@ -8670,6 +10486,31 @@ body.story-lock{overflow:hidden}
       '</div></div>';
   }
   function cxPlan2(sitKeys){
+    if (isEn()){
+      var ke = sitKeys[0] || 'solo', tE, bE, btnE;
+      if (ke === 'gather'){
+        tE = 'Decide your line before you go';
+        bE = 'Pick one sentence — "I\'m driving tonight, so just the first glass" — and say it out loud once. You can hold a glass without drinking from it. Fill your water glass before you sit down and fewer hands reach for your cup.';
+        btnE = '<button type="button" class="cxbtn" data-act="books">📚 Books on saying no</button>';
+      } else if (ke === 'stress'){
+        tE = 'A replacement routine for low moods';
+        bE = 'Angry: cold water on your face and a fast five-minute walk. Low: ten minutes of daylight and one line to a person. Anxious: breathe in for four, out for six, ten times. Pick one tonight, in advance.';
+        btnE = '<button type="button" class="cxbtn" data-act="docs">🎬 Related documentary</button>';
+      } else if (ke === 'sleep'){
+        tE = 'Build a thirty-minute wind-down';
+        bE = 'Put water and a toothbrush by the bed instead of a drink. Spend the half hour before bed dimming lights and shutting screens; if sleep has not come in twenty minutes, leave the bed, sit for ten, then lie down again.';
+        btnE = '<button type="button" class="cxbtn" data-act="exp">🩺 Insomnia and withdrawal talk</button>';
+      } else {
+        tE = 'Change the after-work ritual';
+        bE = 'The first thirty minutes home decide the night. Shoes off, straight into the shower → a glass of sparkling water → a ten-minute walk. Repeat it at the same hour and your body learns this is not drinking time.';
+        btnE = '<button type="button" class="cxbtn" data-act="exp">🩺 Expert talk on drinking alone</button>';
+      }
+      return '<div class="cxplan"><span class="cpn">PLAN 02</span>' +
+        '<b>' + esc(tE) + '</b><p>' + esc(bE) + '</p>' +
+        '<div class="cpacts">' + btnE +
+          '<button type="button" class="cxbtn ghost" data-act="chat">🤖 Ask the coach</button>' +
+        '</div></div>';
+    }
     var k = sitKeys[0] || 'solo';
     var title, body, btn;
     if (k === 'gather'){
@@ -8696,6 +10537,33 @@ body.story-lock{overflow:hidden}
       '</div></div>';
   }
   function cxPlan3(){
+    if (isEn()){
+      if (cx.score === null){
+        return '<div class="cxplan"><span class="cpn">PLAN 03</span>' +
+          '<b>One unknown — one minute to find it</b>' +
+          '<p>What you picked already helps, but the ten AUDIT questions bring your risk level into the plan. The result is a screening check, not a diagnosis.</p>' +
+          '<div class="cpacts"><button type="button" class="cxbtn" data-act="test">📝 Take the self check</button></div></div>';
+      }
+      if (cx.level === 'suspect'){
+        return '<div class="cxplan"><span class="cpn">PLAN 03</span>' +
+          '<b>Not alone — connect with a person</b>' +
+          '<p>At this level the strongest step is not cutting down alone but a plan made with a counselor. Counseling is free, and it is not only for people who have already decided to stop — it is where you find out how risky things are.</p>' +
+          '<div class="cpacts"><button type="button" class="cxbtn mint" data-act="care">🏥 Find care near you</button></div>' +
+          '<a class="cxcall" href="tel:18006624357">☎ SAMHSA 1-800-662-4357</a></div>';
+      }
+      if (cx.level === 'risk'){
+        return '<div class="cxplan"><span class="cpn">PLAN 03</span>' +
+          '<b>Fix two alcohol-free days this week</b>' +
+          '<p>Name the days and you stop deciding anew each night. For example: Tuesday and Thursday. No evening plans those days — and before bed, one stamp on the Today tab. The stamps become next week\'s evidence.</p>' +
+          '<div class="cpacts"><button type="button" class="cxbtn" data-act="today">⏳ Stamp it on the Today tab</button>' +
+          '<button type="button" class="cxbtn ghost" data-act="road">🛣 Open the roadmap</button></div></div>';
+      }
+      return '<div class="cxplan"><span class="cpn">PLAN 03</span>' +
+        '<b>Recheck — that is how a good score keeps</b>' +
+        '<p>A normal range only means something if it holds. Retest every six months, and retest sooner if your drinking creeps up. The score is not a penalty — it is your body\'s dashboard.</p>' +
+        '<div class="cpacts"><button type="button" class="cxbtn" data-act="test">📝 Retake the self check</button>' +
+        '<button type="button" class="cxbtn ghost" data-act="books">📚 Recommended books</button></div></div>';
+    }
     if (cx.score === null){
       return '<div class="cxplan"><span class="cpn">PLAN 03</span>' +
         '<b>아직 모르는 위험도, 1분이면 확인</b>' +
@@ -8826,6 +10694,12 @@ body.story-lock{overflow:hidden}
     store.set(CX_CHAT, JSON.stringify(cxMsgs.slice(-60)));
   }
   function cxGreeting(){
+    if (isEn()){
+      var ce = 'Day ' + cx.day;
+      if (cx.score !== null) ce += ' · AUDIT ' + cx.score + ' (' + t2(cx.levelName) + ')';
+      var se = cx.sit.length ? cx.sit.map(function(k){ return t2(cxLabel(k)); }).join(' · ') : 'your recent drinking';
+      return 'Hi — this is the SULTUK AI coach, answering with ' + ce + ' · ' + se + ' in mind.\n\nTap a question below, or just type.';
+    }
     var head = '안녕하세요, 술뚝 AI 코치예요.';
     var ctx = '지금 ' + 'D+' + cx.day;
     if (cx.score !== null) ctx += ' · AUDIT-K ' + cx.score + '점(' + cx.levelName + ')';
@@ -8904,8 +10778,82 @@ body.story-lock{overflow:hidden}
     for (var i = 0; i < arr.length; i++) if (s.indexOf(arr[i]) >= 0) return true;
     return false;
   }
+  /* ---- 영어 사용자용 답변 엔진 ---- */
+  function cxAnswerEn(raw){
+    var s = String(raw || '').toLowerCase();
+    if (cxHas(s, ['deep', '3-week', '3 week', 'in-depth', 'deep coaching', '심층', '3주'])){
+      return {
+        t: 'Deep pass · here is your 3-week plan. Ten minutes a day is enough.\n\n'
+          + 'Week 1 — Change the surroundings\n· No alcohol in the house; evening reminder on for 20:00–22:00\n· Sparkling water and herbal tea where your hand reaches first\n· One stamp before bed every night\n\n'
+          + 'Week 2 — Handle people and signals\n· Practise one line out loud (“I am driving, so just the first glass”)\n· Fix the first thirty minutes after work: shower → sparkling water → ten-minute walk\n· Ask family or a friend for one specific thing\n\n'
+          + 'Week 3 — Check with data\n· Log sleep, weight and condition every three days\n· Name two alcohol-free days before the week starts\n· Write a one-line 30-day plan into the Today tab\n\n'
+          + 'On a hard day, start the 10-minute SOS hold first. By week three that hour is much quieter.',
+        acts: [{ a: 'hold', t: '⏱ 10-minute hold' }, { a: 'push', t: '🔔 Set evening reminders' }, { a: 'today', t: '⏳ Stamp today' }]
+      };
+    }
+    var day = 'Day ' + cx.day;
+    var sitE = cx.sit.length ? cx.sit.map(function(k){ return t2(cxLabel(k)); }).join(' · ') : 'your recent drinking';
+    var lvE = (cx.score === null) ? 'no self check yet' : (t2(cx.levelName) + ' · ' + cx.score + ' pts');
+    if (cxHas(s, ['emergency', 'seizure', 'hallucin', 'passed out', 'chest pain', 'can\'t breathe', 'shaking badly'])){
+      return { t: 'What you are describing could be a withdrawal seizure or a severe autonomic reaction. This is not something to sit through — it needs medical care.\n\n· Seizure, hallucinations, fever over 38 °C, chest pain or trouble breathing: call emergency services now (911 US/Canada, 999 UK, 000 Australia, 112 EU)\n· Short of that, hand tremor, cold sweats or severe insomnia still mean see a doctor today\n· US/Canada: SAMHSA 1-800-662-4357 (24/7, free)\n\nStopping abruptly is sometimes the dangerous option. That is exactly why clinicians plan a taper.',
+        acts: [{ a: 'care', t: '🏥 Find care now' }] };
+    }
+    if (cxHas(s, ['crave', 'craving', 'want a drink', 'need a drink', 'tempted', 'urge', 'one drink', 'just one']) && !cxHas(s, ['sleep', 'insomnia'])){
+      return { t: 'That thought arriving is not weak will — it is a habit loop sending a signal. It usually passes in about ten minutes.\n\nTry this in order.\n1) Slowly drink a glass of cold water\n2) Shoes on, ten minutes outside (away from the shop)\n3) Come back and brush your teeth\n\nIf it is still there, start a 10-minute SOS hold. Watching the clock come down is half the work.',
+        acts: [{ a: 'hold', t: '⏱ Start a 10-minute hold' }] };
+    }
+    if (cxHas(s, ['decline', 'refuse', 'company dinner', 'drinks with', 'party', 'toast', 'boss', 'coworker', 'team dinner', 'night out'])){
+      return { t: 'At a table, one sentence decided in advance beats willpower. Pick one and say it out loud once.\n\n1) "I\'m on medication, so no alcohol for me." — needs no explanation, the easiest card\n2) "I\'m driving tonight, so just the first glass." — hold the glass, skip the sip\n3) "I have an early start tomorrow, so this is me." — for leaving early\n\nFill your water glass before you sit; an empty glass invites a refill. From ' + day + ' the second glass is usually the hard one — stand up for a moment when it comes round.',
+        acts: [{ a: 'books', t: '📚 Books on saying no' }] };
+    }
+    if (cxHas(s, ['sleep', 'insomnia', 'can\'t sleep', 'tossing', 'awake'])){
+      return { t: 'The nightcap that gets you to sleep is the thing that wakes you at 3 a.m. It breaks the deep sleep it promised.\n\n· Thirty minutes before bed: dim lights, screens off\n· A warm shower — body temperature falls and sleepiness follows\n· Awake after twenty minutes in bed: get up, sit for ten, lie down again\n\nEarly sobriety insomnia is a common withdrawal symptom. Past two weeks, or if days fall apart, see a clinician rather than reaching for sleeping pills.',
+        acts: [{ a: 'exp', t: '🩺 Insomnia and withdrawal' }, { a: 'care', t: '🏥 Find care' }] };
+    }
+    if (cxHas(s, ['again', 'slipped', 'drank', 'failed', 'relapse', 'messed up', 'gave up', 'one time'])){
+      return { t: 'One drink does not send you back to zero. Your record is not reset — you just learned what to watch next time.\n\nThree things for now.\n1) Let the self-blame last until tonight — tomorrow morning write only facts (when, how much, why)\n2) Find what came just before it (a person, a place, a feeling)\n3) Start again with a glass of water today; the streak restarts from today\n\nThe ' + day + ' you already put in does not disappear. Your body remembers it.',
+        acts: [{ a: 'today', t: '⏳ Stamp today' }] };
+    }
+    if (cxHas(s, ['instead', 'what else', 'replace', 'substitute', 'what should i do', 'habit', 'after work', 'alone', 'bored', 'hands'])){
+      return { t: 'A drinking thought is usually hunger, thirst and tension arriving together. Answer the signal in order.\n\n· Walk in, wash your hands, pour a glass of sparkling water\n· Ten minutes outside, away from the shop\n· Dinner planned to taste good without alcohol\n· Keep your hands busy: brush teeth, gum, non-alcoholic beer\n\nOn ' + day + ' your body still remembers that hour. Around three weeks in, it gets much quieter.',
+        acts: [{ a: 'push', t: '🔔 Set evening reminders' }, { a: 'hold', t: '⏱ 10-minute hold' }] };
+    }
+    if (cxHas(s, ['weekend', 'friday', 'saturday', 'sunday'])){
+      return { t: 'Weekend evenings are risky because the hours are empty. Fill the timetable before the thought arrives.\n\n· One Saturday-morning plan, booked Friday afternoon (something you could not do drunk)\n· No alcohol in the house on Saturday night — the ten minutes it takes to go and buy it is where the decision turns\n· Sunday night: prepare for the week\n\nSet Friday and Saturday reminders from 18:00; that alone helps a lot.',
+        acts: [{ a: 'push', t: '🔔 Friday/Saturday reminders' }] };
+    }
+    if (cxHas(s, ['family', 'wife', 'husband', 'partner', 'parent', 'mom', 'dad', 'kids', 'children'])){
+      return { t: 'With family, a specific request works better than a resolution. "Please don\'t offer me a drink at dinner" lands where "I\'m quitting" does not.\n\n· Ask for one thing today (clear the bottles, eat dinner together)\n· Say in advance that you are not the one to buy alcohol\n· Talk sober, in daylight, briefly\n\nThey may be exhausted too. Family counseling exists, and you can go together.',
+        acts: [{ a: 'care', t: '🏥 Where family counseling is' }] };
+    }
+    if (cxHas(s, ['stress', 'depress', 'hard', 'lonely', 'angry', 'anxious', 'mood'])){
+      return { t: 'Alcohol lifts your mood for about thirty minutes, then drops it lower — which is why the next day feels heavier.\n\nPick one, matched to right now.\n· Angry → cold water on your face, five fast minutes of walking\n· Low → ten minutes of daylight, one line to a person\n· Anxious → breathe in four, out six, ten times\n\nLow mood lasting more than two weeks is itself a reason to talk to someone.',
+        acts: [{ a: 'docs', t: '🎬 Related documentary' }, { a: 'care', t: '🏥 Find care' }] };
+    }
+    if (cxHas(s, ['doctor', 'treatment', 'medicine', 'diagnos', 'clinic', 'counsel', 'therapy', 'help me'])){
+      return { t: 'A clinician settles the question properly, and there is no reason to postpone it.\n\n· US/Canada: SAMHSA 1-800-662-4357 (24/7, free)\n· UK: Drinkline 0300 123 1110\n· Australia: 1800 250 015 (24/7)\n· Meetings: aa.org (meeting finder), smartrecovery.org\n\nCounseling is not only for people who have already decided to stop. It is where you find out how risky things are.',
+        acts: [{ a: 'care', t: '🏥 Find care now' }] };
+    }
+    if (cxHas(s, ['thank', 'thanks', 'helpful', 'appreciate'])){
+      return { t: 'Glad it helped. Remember one thing today: a day without a drink on ' + day + ' is not just a day — it is next week\'s evidence.\n\nCome back when the next wave comes. We can pick it up right here.' };
+    }
+    return { t: day + ' · ' + lvE + '. With "' + sitE + '" in mind, if you decide one thing today, make it this.\n\nAttach a ten-minute something to the hour when the thought arrives. "At 8 pm I shower and pour sparkling water" holds far better than "I won\'t drink today."\n\nYou can also ask concretely — "give me a line to decline tonight\'s dinner."',
+      acts: [{ a: 'hold', t: '⏱ 10-minute hold' }, { a: 'push', t: '🔔 Set evening reminders' }] };
+  }
+
   function cxAnswer(raw){
+    if (isEn()) return cxAnswerEn(raw);
     var s = String(raw || '');
+    if (cxHas(s, ['심층', '3주 플랜', '3주 루틴'])){
+      return {
+        t: '심층 코칭 패스 · 3주 플랜을 만들어 드릴게요. 하루 10분이면 충분합니다.\n\n'
+          + '1주차 · 환경 바꾸기\n· 집에 술을 두지 않기, 위험 시간대(20~22시) 알림 켜기\n· 손이 갈 자리에 탄산수·허브티 두기\n· 매일 잠들기 전 도장 1번\n\n'
+          + '2주차 · 사람과 신호 다루기\n· 거절 멘트 1개를 소리 내어 연습 (예: “오늘은 운전이라 첫 잔만”)\n· 퇴근 후 30분 순서 정하기: 샤워 → 탄산수 → 10분 걷기\n· 가족·친구에게 구체적으로 한 가지 부탁하기\n\n'
+          + '3주차 · 데이터로 확인하기\n· 수면·몸무게·컨디션을 3일에 한 번 기록\n· 이번 주 마시지 않은 날 2일을 미리 정해 두기\n· 30일 계획을 한 줄로 적어 Today 탭에 남기기\n\n'
+          + '막히는 날은 SOS 10분 버티기를 먼저 켜세요. 3주가 지나면 그 시간이 훨씬 조용해집니다.',
+        acts: [{ a: 'hold', t: '⏱ 10분 버티기' }, { a: 'push', t: '🔔 저녁 알림 설정' }, { a: 'today', t: '⏳ 오늘 탭에서 도장 찍기' }]
+      };
+    }
     var day = 'D+' + cx.day;
     var sitArr = cx.sit.map(cxLabel);
     var sitT = sitArr.length ? sitArr.join(' · ') : '요즘의 음주 습관';
@@ -8990,7 +10938,11 @@ body.story-lock{overflow:hidden}
       var chip = t.closest('[data-cxk]');
       if (chip){ cxToggle(chip.getAttribute('data-cxk'), chip.getAttribute('data-cxv')); return; }
       var q = t.closest('[data-cxq]');
-      if (q){ cxSend(q.getAttribute('data-cxq')); return; }
+      if (q){
+        if (q.id === 'cxDeepChip' && cx.step !== 3) cxGo(3);
+        cxSend(q.getAttribute('data-cxq'));
+        return;
+      }
       var b = t.closest('[data-act]');
       if (!b) return;
       var a = b.getAttribute('data-act');
@@ -9448,8 +11400,13 @@ body.story-lock{overflow:hidden}
     var parts = L.pactForfeitParts(c);
     var clause = pactEl('pactCardClause');
     if (clause){
-      clause.innerHTML = '한 잔이라도 마시면 <b>' + esc(L.pactWitness(c)) + '</b> 님께 <b>'
-        + esc(parts.obj) + '</b> ' + parts.verb;
+      if (isEn()){
+        clause.innerHTML = 'One drink, and I owe <b>' + esc(t2(L.pactWitness(c))) + '</b> a <b>'
+          + esc(t2(parts.obj)) + '</b>.';
+      } else {
+        clause.innerHTML = '한 잔이라도 마시면 <b>' + esc(L.pactWitness(c)) + '</b> 님께 <b>'
+          + esc(parts.obj) + '</b> ' + parts.verb;
+      }
     }
     var bemo = pactEl('pactCardEmo');
     if (bemo) bemo.textContent = pactForfeitEmoji(c);
@@ -9464,6 +11421,17 @@ body.story-lock{overflow:hidden}
     $$('#pactForfeitChips [data-pf]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pf') === f); });
     $$('#pactVowChips [data-pv]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pv') === v); });
     $$('#pactDaysChips [data-pd]').forEach(function(b){ b.classList.toggle('on', L.pactDays(b.getAttribute('data-pd')) === pactDaysSel); });
+  }
+  var PACT_VOW_EN = "I choose tomorrow's me over tonight's drink.";
+  function pactLocalizeDefaults(){
+    var v = pactVal('pactVow'), f = pactVal('pactForfeit');
+    if (isEn()){
+      if (v === L.PACT_VOW){ var vi = pactEl('pactVow'); if (vi) vi.value = PACT_VOW_EN; }
+      if (f === '치킨'){ var fi = pactEl('pactForfeit'); if (fi) fi.value = 'fried chicken'; }
+    } else {
+      if (v === PACT_VOW_EN){ var vk = pactEl('pactVow'); if (vk) vk.value = L.PACT_VOW; }
+      if (f === 'fried chicken'){ var fk = pactEl('pactForfeit'); if (fk) fk.value = '치킨'; }
+    }
   }
   function pactRender(){
     pactPaintCard(pactFormCard());
@@ -9484,8 +11452,8 @@ body.story-lock{overflow:hidden}
       var c = list[i], d = L.pactDday(c, today), armed = pactArmId === c.id;
       html += '<div class="pactmine-row">'
         + '<button class="pactmine-item" type="button" data-pact="' + esc(c.id) + '">'
-        + '<span class="mi-l"><b class="mi-w">' + esc(L.pactWitness(c)) + '</b>'
-        + '<span class="mi-s">' + c.days + '일 · ' + esc(L.dotDate(c.start)) + '–' + esc(L.dotDate(c.end)) + ' · ' + esc(c.id) + '</span></span>'
+        + '<span class="mi-l"><b class="mi-w">' + esc(t2(L.pactWitness(c))) + '</b>'
+        + '<span class="mi-s">' + (isEn() ? (c.days + ' days') : (c.days + '일')) + ' · ' + esc(L.dotDate(c.start)) + '–' + esc(L.dotDate(c.end)) + ' · ' + esc(c.id) + '</span></span>'
         + '<span class="mi-d">' + esc(d.label) + '</span></button>'
         + '<button class="pactmine-del' + (armed ? ' arm' : '') + '" type="button" data-pactdel="' + esc(c.id) + '"'
         + ' aria-label="' + (armed ? '한 번 더 누르면 삭제' : '약속카드 삭제') + '">' + (armed ? '삭제' : '✕') + '</button>'
@@ -9500,7 +11468,9 @@ body.story-lock{overflow:hidden}
     if (sub){
       if (list.length){
         var c = list[0], d = L.pactDday(c, today);
-        sub.textContent = '내 약속카드 ' + list.length + '장 · ' + L.pactWitness(c) + ' 님과 ' + c.days + '일 약속 (' + d.label + ')';
+        sub.textContent = isEn()
+          ? ('My pacts: ' + list.length + ' · ' + c.days + ' days with ' + t2(L.pactWitness(c)) + ' (' + d.label + ')')
+          : ('내 약속카드 ' + list.length + '장 · ' + L.pactWitness(c) + ' 님과 ' + c.days + '일 약속 (' + d.label + ')');
       } else {
         sub.textContent = '가족·친구에게 먼저 약속하면, 흔들리는 밤이 달라져요';
       }
@@ -9513,7 +11483,7 @@ body.story-lock{overflow:hidden}
     for (var i = 0; i < list.length && i < 3; i++){
       var c2 = list[i], d2 = L.pactDday(c2, today);
       html += '<button class="pactjoin-item" type="button" data-pactjoin="' + esc(c2.id) + '">'
-        + '<b>' + esc(L.pactWitness(c2)) + '</b><em>' + c2.days + '일 약속</em>'
+        + '<b>' + esc(t2(L.pactWitness(c2))) + '</b><em>' + c2.days + (isEn() ? '-day pact' : '일 약속') + '</em>'
         + '<span class="mid">' + esc(d2.label) + '</span></button>';
     }
     jl.innerHTML = html;
@@ -9774,8 +11744,78 @@ body.story-lock{overflow:hidden}
     g.quadraticCurveTo(x - r * .16, y - r * .16, x, y - r);
     g.closePath(); g.fill(); g.restore();
   }
+  /* 테마별 캔버스 팔레트 — 약속카드·스토리 PNG에 함께 적용 */
+  function cardPalette(){
+    var t = cardTheme();
+    if (t === 'gold') return {
+      frame1: '#FFFCF4', frame2: '#FBF0DC', frame3: '#F6E3C6',
+      paper: '#FFF9EC', pg1: '#FFF6E2', pg2: '#FDF0D9', pg3: '#F8E3C2', pg4: '#FFF6E4',
+      ink: '#4A3512', ink2: '#6A5230', mut: '#9A7B45', coral: '#B9822F', coralD: '#96661F',
+      pill: 'rgba(255,255,255,.86)', pill2: 'rgba(255,255,255,.74)', pillLine: 'rgba(201,162,78,.6)',
+      bub1: '#FFFCF3', bub2: '#FBEED6', tag: '#F7E3C2',
+      caption: '#B08A4A', faint: '#CBB790',
+      stick1: '#EFC77E', stick2: '#D9A24C', stickPaper: '#FFFDF6', stickText: '#8A5A12', stickLine: 'rgba(201,162,78,.65)',
+      cell: 'rgba(255,255,255,.88)', quote1: 'rgba(255,253,246,.94)', quote2: 'rgba(251,238,214,.95)', quoteLine: 'rgba(201,162,78,.55)'
+    };
+    if (t === 'mint') return {
+      frame1: '#FBFEFC', frame2: '#F2FBF4', frame3: '#E3F3E8',
+      paper: '#F8FDF9', pg1: '#F2FBF6', pg2: '#EAF8EF', pg3: '#DDF1E5', pg4: '#F3FBF6',
+      ink: '#22453A', ink2: '#3F5B4B', mut: '#6E8C7A', coral: '#1E8F73', coralD: '#16735A',
+      pill: 'rgba(255,255,255,.88)', pill2: 'rgba(255,255,255,.76)', pillLine: 'rgba(120,180,150,.6)',
+      bub1: '#FBFEFC', bub2: '#E7F5EC', tag: '#DDF0E2',
+      caption: '#6E9E86', faint: '#A8C6B6',
+      stick1: '#CDEBD8', stick2: '#7FC49F', stickPaper: '#FDFEFC', stickText: '#1F7A5C', stickLine: 'rgba(120,180,150,.7)',
+      cell: 'rgba(255,255,255,.9)', quote1: 'rgba(251,254,252,.95)', quote2: 'rgba(231,245,236,.95)', quoteLine: 'rgba(120,180,150,.5)'
+    };
+    if (t === 'night') return {
+      frame1: '#141D33', frame2: '#111A2E', frame3: '#0C1322',
+      paper: '#18223A', pg1: '#18223C', pg2: '#141D33', pg3: '#101828', pg4: '#0C1322',
+      ink: '#F6E7C2', ink2: '#E4D8BF', mut: '#B9AE95', coral: '#F2C36B', coralD: '#DDAE55',
+      pill: 'rgba(255,255,255,.10)', pill2: 'rgba(255,255,255,.08)', pillLine: 'rgba(201,162,78,.55)',
+      bub1: '#1C263F', bub2: '#151E33', tag: '#2A3654',
+      caption: '#C9B98F', faint: '#8E8A7A',
+      stick1: '#C9A24E', stick2: '#A98436', stickPaper: '#1B2440', stickText: '#141C2E', stickLine: 'rgba(201,162,78,.7)',
+      cell: 'rgba(255,255,255,.10)', quote1: 'rgba(28,38,63,.96)', quote2: 'rgba(18,26,44,.96)', quoteLine: 'rgba(201,162,78,.45)'
+    };
+    return {
+      frame1: '#FFFEFA', frame2: '#FFF8EE', frame3: '#FFF1E6',
+      paper: '#FFF9F2', pg1: '#E7F5FF', pg2: '#FDF8F0', pg3: '#FFF0E4', pg4: '#EAFBF3',
+      ink: '#3B3348', ink2: '#5F5364', mut: '#8B7E92', coral: '#E4685A', coralD: '#C85D45',
+      pill: 'rgba(255,255,255,.88)', pill2: 'rgba(255,255,255,.8)', pillLine: 'rgba(255,186,146,.75)',
+      bub1: '#FFFBF5', bub2: '#FFEEE1', tag: '#FFE2CF',
+      caption: '#B9897A', faint: '#C6B2A8',
+      stick1: '#FF9472', stick2: '#FF7A59', stickPaper: '#FFFDF9', stickText: '#B4705A', stickLine: 'rgba(208,138,113,.62)',
+      cell: 'rgba(255,255,255,.86)', quote1: 'rgba(255,255,255,.92)', quote2: 'rgba(255,240,226,.94)', quoteLine: 'rgba(255,186,146,.55)'
+    };
+  }
+  /* 포인트로 해금한 스티커 — 미니 달력 자리에 장식 배지 */
+  function pactDecoBadge(g, cx, cy, w, id){
+    var h = Math.round(w * 0.985), PAL = cardPalette();
+    var x = -w / 2, y = -h / 2, rad = Math.round(w * 0.19);
+    var label = id === 'crown' ? 'MASTER' : (id === 'flame' ? 'VOW' : 'TROPHY');
+    g.save();
+    g.translate(cx, cy); g.rotate(-6.5 * Math.PI / 180);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.save(); g.shadowColor = 'rgba(190,110,80,.45)'; g.shadowBlur = 26; g.shadowOffsetY = 12;
+    pactRound(g, x, y, w, h, rad); g.fillStyle = PAL.stick1; g.fill(); g.restore();
+    var grd = g.createLinearGradient(0, y, 0, y + h);
+    grd.addColorStop(0, PAL.stick1); grd.addColorStop(1, PAL.stick2);
+    pactRound(g, x, y, w, h, rad); g.fillStyle = grd; g.fill();
+    pactRound(g, x + 1, y + 1, w - 2, h - 2, Math.max(2, rad - 1));
+    g.strokeStyle = 'rgba(255,255,255,.72)'; g.lineWidth = 2.4; g.stroke();
+    g.font = '400 ' + Math.round(w * .44) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+    g.fillStyle = '#000';
+    g.fillText(DECO_ICON[id] || '🗓', 0, Math.round(h * .12));
+    g.font = '800 ' + Math.round(h * .095) + 'px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    g.fillStyle = PAL.stickText;
+    try { if ('letterSpacing' in g) g.letterSpacing = '1px'; } catch (e) {}
+    g.fillText(label, 0, y + h - Math.round(h * .11));
+    try { if ('letterSpacing' in g) g.letterSpacing = '0px'; } catch (e) {}
+    g.restore();
+  }
   /* 오늘부터 1일 — 미니 달력 스티커 (HTML .pcard-stamp 와 같은 모양) */
   function pactDaySticker(g, cx, cy, w){
+    var PAL = cardPalette();
     var h = Math.round(w * 0.985);
     var barH = Math.round(h * 0.30);
     var rad = Math.round(w * 0.19);
@@ -9785,27 +11825,27 @@ body.story-lock{overflow:hidden}
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     /* 종이 */
     g.save(); g.shadowColor = 'rgba(190,110,80,.48)'; g.shadowBlur = 28; g.shadowOffsetY = 13;
-    pactRound(g, x, y, w, h, rad); g.fillStyle = '#FFFDF9'; g.fill(); g.restore();
+    pactRound(g, x, y, w, h, rad); g.fillStyle = PAL.stickPaper; g.fill(); g.restore();
     /* 달력 고리 2개 — 스티커 위로 살짝 */
     var ringW = Math.round(w * .105), ringH = Math.round(h * .135), i, rx;
     var rings = [x + w * .30, x + w * .70];
     for (i = 0; i < 2; i++){
       rx = rings[i];
       pactRound(g, rx - ringW / 2, y - ringH * .42, ringW, ringH, ringW / 2);
-      g.fillStyle = '#FFFDF9'; g.fill();
+      g.fillStyle = PAL.stickPaper; g.fill();
       g.strokeStyle = 'rgba(208,138,113,.62)'; g.lineWidth = 2.2; g.stroke();
     }
     /* 상단 코랄 바 */
     g.save();
     pactRound(g, x, y, w, h, rad); g.clip();
     var bg = g.createLinearGradient(0, y, 0, y + barH);
-    bg.addColorStop(0, '#FF9472'); bg.addColorStop(1, '#FF7A59');
+    bg.addColorStop(0, PAL.stick1); bg.addColorStop(1, PAL.stick2);
     g.fillStyle = bg; g.fillRect(x, y, w, barH);
     g.fillStyle = 'rgba(214,92,68,.20)'; g.fillRect(x, y + barH - 2, w, 2);
     g.restore();
     /* 테두리 */
     pactRound(g, x + 1, y + 1, w - 2, h - 2, Math.max(2, rad - 1));
-    g.strokeStyle = 'rgba(226,150,120,.62)'; g.lineWidth = 2.4; g.stroke();
+    g.strokeStyle = PAL.stickLine; g.lineWidth = 2.4; g.stroke();
     /* DAY 1 */
     g.font = '800 ' + Math.round(h * .115) + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
     g.fillStyle = '#FFFFFF';
@@ -9813,18 +11853,19 @@ body.story-lock{overflow:hidden}
     g.fillText('DAY 1', 0, y + barH * .70);
     try { if ('letterSpacing' in g) g.letterSpacing = '0px'; } catch (e) {}
     /* 오늘부터 / 1일! */
-    g.font = '400 ' + Math.round(h * .125) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
-    g.fillStyle = '#B4705A';
-    g.fillText('오늘부터', 0, y + barH + Math.round(h * .20));
-    g.font = '400 ' + Math.round(h * .285) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
-    g.fillStyle = '#E4685A';
-    g.fillText('1일!', 0, y + h - Math.round(h * .075));
+    g.font = '400 ' + Math.round(h * (isEn() ? .105 : .125)) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
+    g.fillStyle = PAL.stickText;
+    g.fillText(isEn() ? 'From today' : '오늘부터', 0, y + barH + Math.round(h * .20));
+    g.font = '400 ' + Math.round(h * (isEn() ? .26 : .285)) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
+    g.fillStyle = PAL.coralD;
+    g.fillText(isEn() ? '1 day!' : '1일!', 0, y + h - Math.round(h * .075));
     g.restore();
   }
   function pactPaintCanvas(g, cv, c){
     var W = 1080, PX = 54, PY = 54, PW = W - 108;
     var CX = PX + 68, CR = PX + PW - 68, MID = W / 2;
-    var INK = '#3B3348', INK2 = '#5F5364', MUT = '#8B7E92', CORAL = '#E4685A', CORALD = '#C85D45';
+    var PAL = cardPalette();
+    var INK = PAL.ink, INK2 = PAL.ink2, MUT = PAL.mut, CORAL = PAL.coral, CORALD = PAL.coralD;
     var disp = function(size, color){ g.font = '400 ' + size + 'px "Jua","Black Han Sans","Pretendard",sans-serif'; g.fillStyle = color; };
     var body = function(size, color, weight){ g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif'; g.fillStyle = color; };
     var hand = function(size, color){ g.font = '400 ' + size + 'px "Gaegu","Nanum Pen","Pretendard",cursive'; g.fillStyle = color; };
@@ -9833,10 +11874,12 @@ body.story-lock{overflow:hidden}
     /* 0) 내용을 먼저 재서 카드 높이를 정한다 — 포스터 아래 크림 여백을 슬림하게 유지 */
     var parts = L.pactForfeitParts(c);
     body(46, INK2, 800);
-    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, (CR - CX) - 200);
+    var lines = pactWrapLines(g, isEn()
+      ? (t2(L.pactWitness(c)) + '  ·  ' + t2(parts.obj))
+      : (L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb), (CR - CX) - 200);
     if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
     var bh = 186 + (lines.length - 1) * 58;
-    hand(46, '#6A5D74');
+    hand(46, PAL.mut);
     var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 780);
     if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
     var Y_BIG = PY + 542, HEAD_H = 46, GAP_A = 74, GAP_V = 74, PAD_B = 70, BAR_H = 116;
@@ -9848,19 +11891,19 @@ body.story-lock{overflow:hidden}
 
     /* 1) 크림 프레임 — 포토카드 종이 */
     var fr = g.createLinearGradient(0, 0, 0, H);
-    fr.addColorStop(0, '#FFFEFA'); fr.addColorStop(.55, '#FFF8EE'); fr.addColorStop(1, '#FFF1E6');
+    fr.addColorStop(0, PAL.frame1); fr.addColorStop(.55, PAL.frame2); fr.addColorStop(1, PAL.frame3);
     g.fillStyle = fr; g.fillRect(0, 0, W, H);
 
     /* 2) 파스텔 포스터 */
     g.save();
     g.shadowColor = 'rgba(196,132,102,.30)'; g.shadowBlur = 40; g.shadowOffsetY = 12;
-    pactRound(g, PX, PY, PW, PH, 44); g.fillStyle = '#FFF9F2'; g.fill();
+    pactRound(g, PX, PY, PW, PH, 44); g.fillStyle = PAL.paper; g.fill();
     g.restore();
 
     g.save();
     pactRound(g, PX, PY, PW, PH, 44); g.clip();
     var pgd = g.createLinearGradient(PX, PY, PX, PY + PH);
-    pgd.addColorStop(0, '#E7F5FF'); pgd.addColorStop(.40, '#FDF8F0'); pgd.addColorStop(.66, '#FFF0E4'); pgd.addColorStop(1, '#EAFBF3');
+    pgd.addColorStop(0, PAL.pg1); pgd.addColorStop(.40, PAL.pg2); pgd.addColorStop(.66, PAL.pg3); pgd.addColorStop(1, PAL.pg4);
     g.fillStyle = pgd; g.fillRect(PX, PY, PW, PH);
     var bl1 = g.createRadialGradient(PX + PW - 40, PY + 30, 20, PX + PW - 40, PY + 30, 480);
     bl1.addColorStop(0, 'rgba(255,188,148,.95)'); bl1.addColorStop(.55, 'rgba(255,206,176,.55)'); bl1.addColorStop(1, 'rgba(255,214,188,0)');
@@ -9883,26 +11926,26 @@ body.story-lock{overflow:hidden}
     /* 3) 상단 스티커 알약 */
     var pillY = PY + 44, pillH = 62;
     body(26, '#BE6530', 800);
-    var ebW = g.measureText('술뚝 · 365').width;
+    var ebW = g.measureText(ptBrand()).width;
     var ebX = CX - 26, ebWp = ebW + 106;
     g.save(); g.shadowColor = 'rgba(198,138,102,.20)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
-    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.88)'; g.fill(); g.restore();
-    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,186,146,.75)'; g.lineWidth = 2; g.stroke();
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.fillStyle = PAL.pill; g.fill(); g.restore();
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.strokeStyle = PAL.pillLine; g.lineWidth = 2; g.stroke();
     emo(30); g.fillStyle = '#000'; g.fillText('⚡', ebX + 22, pillY + 43);
-    body(26, '#BE6530', 800); g.fillText('술뚝 · 365', ebX + 62, pillY + 41);
+    body(26, '#BE6530', 800); g.fillText(ptBrand(), ebX + 62, pillY + 41);
 
-    var chTxt = c.days + '일 금주 챌린지';
-    body(26, '#CF6047', 800);
+    var chTxt = c.days + (isEn() ? '-day sobriety challenge' : '일 금주 챌린지');
+    body(26, PAL.coral, 800);
     var chWp = g.measureText(chTxt).width + 104, chX = CR + 26 - chWp;
     g.save(); g.shadowColor = 'rgba(198,138,102,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
-    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); g.restore();
+    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.fillStyle = PAL.pill2; g.fill(); g.restore();
     pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 2; g.stroke();
     emo(28); g.fillStyle = '#000'; g.fillText('🎉', chX + 20, pillY + 42);
-    body(26, '#CF6047', 800); g.fillText(chTxt, chX + 58, pillY + 41);
+    body(26, PAL.coral, 800); g.fillText(chTxt, chX + 58, pillY + 41);
 
     /* 4) 제목 */
     emo(64); g.fillStyle = '#000'; g.fillText('🤝', CX - 4, PY + 228);
-    disp(78, INK); g.fillText('금주 약속카드', CX + 84, PY + 234);
+    disp(isEn() ? 66 : 78, INK); g.fillText(isEn() ? 'Sobriety Pact' : '금주 약속카드', CX + 84, PY + 234);
 
     /* 5) 가운데 — 이름 · 기간 · 금주합니다! */
     var nameTxt = c.challenger || '○○';
@@ -9913,36 +11956,38 @@ body.story-lock{overflow:hidden}
       nSize = Math.max(54, Math.floor(nSize * 690 / nameW));
       disp(nSize, INK); nameW = g.measureText(nameTxt).width;
     }
+    var suf = isEn() ? ' pledges' : ' 님은';
     body(44, MUT, 700);
-    var sufW = g.measureText(' 님은').width;
+    var sufW = g.measureText(suf).width;
     var startX = MID - (nameW + sufW) / 2;
     disp(nSize, INK); g.fillText(nameTxt, startX, PY + 364);
-    body(44, MUT, 700); g.fillText(' 님은', startX + nameW, PY + 364);
+    body(44, MUT, 700); g.fillText(suf, startX + nameW, PY + 364);
 
     g.textAlign = 'center';
     body(36, CORALD, 700);
-    g.fillText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일)', MID, PY + 426);
-    disp(118, CORAL);
-    g.fillText('금주합니다!', MID, PY + 542);
+    g.fillText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + (isEn() ? ' days)' : '일)'), MID, PY + 426);
+    var bigTxt = isEn() ? 'to stay alcohol-free!' : '금주합니다!';
+    disp(isEn() ? 62 : 118, CORAL);
+    g.fillText(bigTxt, MID, PY + 542);
 
     /* 6) 말풍선 스티커 — 실패하면 */
     var bx = CX, bw = CR - CX, by = Y_BIG + HEAD_H + GAP_A;
     g.save(); g.shadowColor = 'rgba(196,120,90,.28)'; g.shadowBlur = 28; g.shadowOffsetY = 10;
     pactRR(g, bx, by, bw, bh, 42, 42, 42, 12);
     var bgg = g.createLinearGradient(bx, by, bx, by + bh);
-    bgg.addColorStop(0, '#FFFBF5'); bgg.addColorStop(1, '#FFEEE1');
+    bgg.addColorStop(0, PAL.bub1); bgg.addColorStop(1, PAL.bub2);
     g.fillStyle = bgg; g.fill(); g.restore();
 
     g.textAlign = 'left';
     body(26, '#BE5A3C', 800);
-    var tagTxt = '실패하면', tagW = g.measureText(tagTxt).width + 100;
+    var tagTxt = isEn() ? 'IF I SLIP' : '실패하면', tagW = g.measureText(tagTxt).width + 100;
     g.save(); g.shadowColor = 'rgba(190,90,60,.25)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
-    pactRound(g, bx + 34, by - 24, tagW, 48, 24); g.fillStyle = '#FFE2CF'; g.fill(); g.restore();
+    pactRound(g, bx + 34, by - 24, tagW, 48, 24); g.fillStyle = PAL.tag; g.fill(); g.restore();
     emo(26); g.fillStyle = '#000'; g.fillText('😵', bx + 50, by + 4);
     body(26, '#BE5A3C', 800); g.fillText(tagTxt, bx + 34 + 58, by + 2);
 
     body(32, '#7A6668', 600);
-    g.fillText('한 잔이라도 마시면', bx + 46, by + 86);
+    g.fillText(isEn() ? 'One drink, and I owe' : '한 잔이라도 마시면', bx + 46, by + 86);
     body(46, INK2, 800);
     for (var i = 0; i < lines.length; i++) g.fillText(lines[i], bx + 46, by + 152 + i * 58);
 
@@ -9961,22 +12006,23 @@ body.story-lock{overflow:hidden}
     g.textAlign = 'left';
 
     /* 7-1) 오늘부터 1일! 미니 달력 스티커 — 이름·기간·금주합니다 옆 오른쪽 여백 */
-    disp(118, CORAL);
-    var stGoW = g.measureText('금주합니다!').width;
+    disp(isEn() ? 62 : 118, CORAL);
+    var stGoW = g.measureText(bigTxt).width;
     body(36, CORALD, 700);
-    var stDtW = g.measureText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일)').width;
+    var stDtW = g.measureText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + (isEn() ? ' days)' : '일)')).width;
     var stTextRight = MID + Math.max(stGoW, stDtW) / 2;
     var stW = Math.max(104, Math.min(138, (CR - 10) - (stTextRight + 15)));
     var stCx = stTextRight + 15 + stW / 2;
-    pactDaySticker(g, stCx, PY + 200, stW);
+    if (cardSticker() === 'day') pactDaySticker(g, stCx, PY + 200, stW);
+    else pactDecoBadge(g, stCx, PY + 214, Math.round(stW * 0.94), cardSticker());
     pactSpark(g, PX + PW - 66, PY + PH - 268, 22, '#FFFFFF', .75);
 
     /* 8) 프레임 여백의 손글씨 캡션 */
     g.textAlign = 'center';
-    hand(44, '#B9897A');
-    g.fillText('술뚝 · timeowners.github.io', W / 2, PY + PH + 50);
+    hand(44, PAL.caption);
+    g.fillText(ptBrand() + ' · timeowners.github.io', W / 2, PY + PH + 50);
     g.textAlign = 'right';
-    body(20, '#C6B2A8', 600);
+    body(20, PAL.faint, 600);
     g.fillText('NO. ' + (c.id || 'TO-••••••-••••'), W - 88, PY + PH + 84);
     g.textAlign = 'left';
   }
@@ -10051,6 +12097,7 @@ body.story-lock{overflow:hidden}
     ptToast('약속카드를 지웠어요', '언제든 다시 만들 수 있어요');
   }
   function pactOpen(id){
+    pactLocalizeDefaults();
     if (id) pactLoad(id);
     else if (!pactEditId && !pactVal('pactName').trim()){
       var list = L.pactList(store);          // 이미 만든 카드가 있으면 그 카드부터 보여 준다
@@ -10190,6 +12237,12 @@ body.story-lock{overflow:hidden}
     var d = s.weightDelta;
     var cls = (d === null || d === undefined) ? 'flat' : (d < 0 ? 'down' : (d > 0 ? 'up' : 'flat'));
     var wv = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d + '<em>kg</em>';
+    if (isEn()){
+      return '<div class="ssstat"><span>Sober</span><b>' + s.day + '<em>d</em></b></div>'
+        + '<div class="ssstat"><span>Notes</span><b>' + s.noteCount + '<em></em></b></div>'
+        + '<div class="ssstat"><span>Media</span><b>' + s.mediaCount + '<em></em></b></div>'
+        + '<div class="ssstat"><span>Weight</span><b class="' + cls + '">' + wv + '</b></div>';
+    }
     return '<div class="ssstat"><span>금주</span><b>' + s.day + '<em>일</em></b></div>'
       + '<div class="ssstat"><span>일기</span><b>' + s.noteCount + '<em>편</em></b></div>'
       + '<div class="ssstat"><span>사진·영상</span><b>' + s.mediaCount + '<em>개</em></b></div>'
@@ -10206,10 +12259,10 @@ body.story-lock{overflow:hidden}
   function storyHealthChips(h){
     if (!h) return '';
     var out = '';
-    if (h.weight !== null && h.weight !== undefined) out += '<span class="w">몸무게 ' + numTxt(h.weight) + 'kg</span>';
-    if (h.sleep !== null && h.sleep !== undefined) out += '<span>수면 ' + numTxt(h.sleep) + '시간</span>';
-    if (h.sys !== null && h.dia !== null && h.sys !== undefined && h.dia !== undefined) out += '<span>혈압 ' + numTxt(h.sys) + '/' + numTxt(h.dia) + '</span>';
-    if (h.cond) out += '<span>컨디션 ' + h.cond + '/5</span>';
+    if (h.weight !== null && h.weight !== undefined) out += '<span class="w">' + (isEn() ? 'Weight ' : '몸무게 ') + numTxt(h.weight) + 'kg</span>';
+    if (h.sleep !== null && h.sleep !== undefined) out += '<span>' + (isEn() ? 'Sleep ' : '수면 ') + numTxt(h.sleep) + (isEn() ? ' h' : '시간') + '</span>';
+    if (h.sys !== null && h.dia !== null && h.sys !== undefined && h.dia !== undefined) out += '<span>' + (isEn() ? 'BP ' : '혈압 ') + numTxt(h.sys) + '/' + numTxt(h.dia) + '</span>';
+    if (h.cond) out += '<span>' + (isEn() ? 'Condition ' : '컨디션 ') + h.cond + '/5</span>';
     if (h.memo) out += '<span class="memo">' + esc(h.memo) + '</span>';
     return out;
   }
@@ -10228,11 +12281,13 @@ body.story-lock{overflow:hidden}
     var html = '';
     if (slide.type === 'cover'){
       html += '<div class="ss-cover">'
-        + '<span class="ssk">⚡ 술뚝 · 365</span>'
+        + '<span class="ssk">⚡ 술뚝</span>'
         + '<span class="sssun" aria-hidden="true">🌅</span>'
         + '<h3>내 금주 스토리</h3>'
         + '<span class="ssd">' + storyDot(s.start) + ' – ' + storyDot(s.today) + ' · D+' + s.day + '</span>'
-        + '<span class="ssp">' + (s.sample ? '예시 기록으로 만든 스토리' : ('금주 ' + s.day + '일 · 일기 ' + s.noteCount + '편')) + '</span>'
+        + '<span class="ssp">' + (isEn()
+            ? (s.sample ? 'A story built from sample entries' : ('Day ' + s.day + ' · ' + s.noteCount + ' notes'))
+            : (s.sample ? '예시 기록으로 만든 스토리' : ('금주 ' + s.day + '일 · 일기 ' + s.noteCount + '편'))) + '</span>'
         + '<p class="ssq">“오늘의 한 잔보다 내일의 나를 택한다.”</p>'
         + '</div>';
       return html;
@@ -10242,17 +12297,23 @@ body.story-lock{overflow:hidden}
       var wv = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d;
       var wcls = (d === null || d === undefined) ? 'flat' : (d < 0 ? 'down' : (d > 0 ? 'up' : 'flat'));
       html += '<div class="ss-sum">'
-        + '<h3>금주 ' + s.day + '일, 이만큼 쌓였어요</h3>'
+        + '<h3>' + (isEn() ? ('Day ' + s.day + ' — here is what has built up') : ('금주 ' + s.day + '일, 이만큼 쌓였어요')) + '</h3>'
         + '<span class="sssub">' + storyDot(s.start) + ' – ' + storyDot(s.today) + '</span>'
         + '<div class="ssgrid">'
-        + storyCell('금주 일수', String(s.day), '일', '')
-        + storyCell('출석', String(s.checkinCount || 0), '일', '')
-        + storyCell('연속', String(s.streak || 0), '일', '')
-        + storyCell('일기', String(s.noteCount), '편', '')
-        + storyCell('사진·영상', String(s.mediaCount), '개', '')
-        + '<div class="sscell"><span>몸무게 변화</span><b class="' + wcls + '">' + wv + '<em>kg</em></b></div>'
+        + (isEn()
+            ? (storyCell('Days sober', String(s.day), 'd', '')
+              + storyCell('Check-ins', String(s.checkinCount || 0), 'd', '')
+              + storyCell('Streak', String(s.streak || 0), 'd', '')
+              + storyCell('Notes', String(s.noteCount), '', '')
+              + storyCell('Media', String(s.mediaCount), '', ''))
+            : (storyCell('금주 일수', String(s.day), '일', '')
+              + storyCell('출석', String(s.checkinCount || 0), '일', '')
+              + storyCell('연속', String(s.streak || 0), '일', '')
+              + storyCell('일기', String(s.noteCount), '편', '')
+              + storyCell('사진·영상', String(s.mediaCount), '개', '')))
+        + '<div class="sscell"><span>' + (isEn() ? 'Weight change' : '몸무게 변화') + '</span><b class="' + wcls + '">' + wv + '<em>kg</em></b></div>'
         + '</div>'
-        + '<div class="ssweek"><span>최근 7일</span><span class="ssdots">' + storyWeekDots(s) + '</span><span class="ssmark">기록한 날</span></div>'
+        + '<div class="ssweek"><span>' + (isEn() ? 'Last 7 days' : '최근 7일') + '</span><span class="ssdots">' + storyWeekDots(s) + '</span><span class="ssmark">' + (isEn() ? 'logged' : '기록한 날') + '</span></div>'
         + '</div>';
       return html;
     }
@@ -10260,7 +12321,7 @@ body.story-lock{overflow:hidden}
       var e = slide.e, n = e.note || {}, h = e.health || {};
       var mood = L.storyMood(n.mood);
       html += '<div class="ssday"><b>' + (e.day >= 1 ? 'Day ' + e.day : '시작 전') + '</b>'
-        + '<span class="ssdate">' + storyDot(e.iso) + (e.iso === s.today ? ' · 오늘' : '') + '</span>'
+        + '<span class="ssdate">' + storyDot(e.iso) + (e.iso === s.today ? (isEn() ? ' · today' : ' · 오늘') : '') + '</span>'
         + (mood ? '<span class="ssmood"><i aria-hidden="true">' + mood.e + '</i>' + esc(mood.label) + '</span>' : '')
         + '</div>';
       if (n.photo) html += '<button class="ssphoto" type="button" data-story-photo="' + esc(e.iso) + '" aria-label="' + storyDot(e.iso) + ' 기록 사진 크게 보기"><img src="' + n.photo + '" alt="' + storyDot(e.iso) + ' 기록 사진"></button>';
@@ -10269,17 +12330,19 @@ body.story-lock{overflow:hidden}
       if (n.text) html += '<p class="sstext">' + esc(n.text) + '</p>';
       var chips = storyHealthChips(h);
       if (chips) html += '<div class="sshealth">' + chips + '</div>';
-      if (!n.text && !n.photo && !n.videoUrl && !chips) html += '<p class="sstext">이날 남긴 기록이에요.</p>';
-      if (e.sample) html += '<p class="ssextra">예시 기록이에요. 내 기록을 남기면 이 자리에 내 이야기가 담겨요.</p>';
+      if (!n.text && !n.photo && !n.videoUrl && !chips) html += '<p class="sstext">' + (isEn() ? 'What you left on this day.' : '이날 남긴 기록이에요.') + '</p>';
+      if (e.sample) html += '<p class="ssextra">' + (isEn() ? 'This is a sample entry — your own words will sit here once you write them.' : '예시 기록이에요. 내 기록을 남기면 이 자리에 내 이야기가 담겨요.') + '</p>';
       return html;
     }
     /* closing */
     var q = (s.lastText && s.lastText.text) ? L.storyTrim(s.lastText.text, 46) : '오늘도 한 잔 없이, 내일의 나를 택했어요.';
     html += '<div class="ss-close">'
       + '<span class="sssun2" aria-hidden="true">🌅</span>'
-      + '<h3>오늘도 한 잔 없이<br>내일의 나를 택했어요</h3>'
+      + (isEn()
+          ? '<h3>One more day without a drink,<br>choosing tomorrow\'s me</h3>'
+          : '<h3>오늘도 한 잔 없이<br>내일의 나를 택했어요</h3>')
       + '<p class="ssq">“' + esc(q) + '”</p>'
-      + '<div class="ssacts"><button class="ss-sharebtn" type="button" data-story-share="1">📣 내 금주 스토리 자랑하기</button></div>'
+      + '<div class="ssacts"><button class="ss-sharebtn" type="button" data-story-share="1">' + (isEn() ? '📣 Share my sobriety story' : '📣 내 금주 스토리 자랑하기') + '</button></div>'
       + '</div>';
     return html;
   }
@@ -10498,9 +12561,10 @@ body.story-lock{overflow:hidden}
     g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 8; g.stroke();
   }
   function storyPaintCanvas(g, cv, s, photos){
+    var PAL = cardPalette();
     var W = 1080, PX = 54, PY = 54, PW = W - 108;
     var CX = PX + 68, CR = PX + PW - 68, MID = W / 2;
-    var INK = '#3B3348', INK2 = '#5F5364', MUT = '#8B7E92', CORAL = '#E4685A', CORALD = '#C85D45';
+    var INK = PAL.ink, INK2 = PAL.ink2, MUT = PAL.mut, CORAL = PAL.coral, CORALD = PAL.coralD;
     var disp = function(size, color){ g.font = '400 ' + size + 'px "Jua","Black Han Sans","Pretendard",sans-serif'; g.fillStyle = color; };
     var body = function(size, color, weight){ g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif'; g.fillStyle = color; };
     var hand = function(size, color){ g.font = '400 ' + size + 'px "Gaegu","Nanum Pen","Pretendard",cursive'; g.fillStyle = color; };
@@ -10523,18 +12587,18 @@ body.story-lock{overflow:hidden}
 
     /* 1) 크림 프레임 */
     var fr = g.createLinearGradient(0, 0, 0, H);
-    fr.addColorStop(0, '#FFFEFA'); fr.addColorStop(.55, '#FFF8EE'); fr.addColorStop(1, '#FFF1E6');
+    fr.addColorStop(0, PAL.frame1); fr.addColorStop(.55, PAL.frame2); fr.addColorStop(1, PAL.frame3);
     g.fillStyle = fr; g.fillRect(0, 0, W, H);
 
     /* 2) 파스텔 포스터 */
     g.save();
     g.shadowColor = 'rgba(196,132,102,.30)'; g.shadowBlur = 40; g.shadowOffsetY = 12;
-    pactRound(g, PX, PY, PW, PH, 44); g.fillStyle = '#FFF9F2'; g.fill();
+    pactRound(g, PX, PY, PW, PH, 44); g.fillStyle = PAL.paper; g.fill();
     g.restore();
     g.save();
     pactRound(g, PX, PY, PW, PH, 44); g.clip();
     var pgd = g.createLinearGradient(PX, PY, PX, PY + PH);
-    pgd.addColorStop(0, '#E7F5FF'); pgd.addColorStop(.40, '#FDF8F0'); pgd.addColorStop(.66, '#FFF0E4'); pgd.addColorStop(1, '#EAFBF3');
+    pgd.addColorStop(0, PAL.pg1); pgd.addColorStop(.40, PAL.pg2); pgd.addColorStop(.66, PAL.pg3); pgd.addColorStop(1, PAL.pg4);
     g.fillStyle = pgd; g.fillRect(PX, PY, PW, PH);
     var bl1 = g.createRadialGradient(PX + PW - 40, PY + 30, 20, PX + PW - 40, PY + 30, 480);
     bl1.addColorStop(0, 'rgba(255,188,148,.95)'); bl1.addColorStop(.55, 'rgba(255,206,176,.55)'); bl1.addColorStop(1, 'rgba(255,214,188,0)');
@@ -10554,26 +12618,27 @@ body.story-lock{overflow:hidden}
     /* 3) 상단 알약 */
     var pillY = PY + 44, pillH = 62;
     body(26, '#BE6530', 800);
-    var ebTxt = '술뚝 · 365';
+    var ebTxt = ptBrand();
     var ebWp = g.measureText(ebTxt).width + 108, ebX = CX - 26;
     g.save(); g.shadowColor = 'rgba(198,138,102,.20)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
-    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.88)'; g.fill(); g.restore();
-    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,186,146,.75)'; g.lineWidth = 2; g.stroke();
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.fillStyle = PAL.pill; g.fill(); g.restore();
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.strokeStyle = PAL.pillLine; g.lineWidth = 2; g.stroke();
     emo(30); g.fillStyle = '#000'; g.fillText('⚡', ebX + 22, pillY + 43);
     body(26, '#BE6530', 800); g.fillText(ebTxt, ebX + 62, pillY + 41);
 
-    var chTxt = s.sample ? '예시 스토리' : '내 금주 스토리';
-    body(26, '#CF6047', 800);
+    var chTxt = s.sample ? (isEn() ? 'Sample story' : '예시 스토리') : (isEn() ? 'My sobriety story' : '내 금주 스토리');
+    body(26, PAL.coral, 800);
     var chWp = g.measureText(chTxt).width + 104, chX = CR + 26 - chWp;
     g.save(); g.shadowColor = 'rgba(198,138,102,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
-    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); g.restore();
+    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.fillStyle = PAL.pill2; g.fill(); g.restore();
     pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 2; g.stroke();
     emo(28); g.fillStyle = '#000'; g.fillText('🎬', chX + 20, pillY + 42);
-    body(26, '#CF6047', 800); g.fillText(chTxt, chX + 58, pillY + 41);
+    body(26, PAL.coral, 800); g.fillText(chTxt, chX + 58, pillY + 41);
+    if (cardSticker() !== 'day'){ emo(44); g.fillStyle = '#000'; g.fillText(DECO_ICON[cardSticker()], CR - 30, pillY + pillH + 62); }
 
     /* 4) 제목 · 기간 */
     emo(58); g.fillStyle = '#000'; g.fillText('🌅', CX - 2, PY + 206);
-    disp(74, INK); g.fillText('내 금주 스토리', CX + 76, PY + 212);
+    disp(isEn() ? 62 : 74, INK); g.fillText(isEn() ? 'My sobriety story' : '내 금주 스토리', CX + 76, PY + 212);
     body(32, CORALD, 700);
     g.fillText('D+' + s.day + ' · ' + L.dotDate(s.start) + ' – ' + L.dotDate(s.today), CX, PY + 260);
 
@@ -10582,25 +12647,31 @@ body.story-lock{overflow:hidden}
     var boxW = ((CR - CX) - gap * 3) / 4;
     var d = s.weightDelta;
     var wTxt = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d + 'kg';
-    var cells = [
-      { k: '금주', v: s.day + '일' },
-      { k: '일기', v: s.noteCount + '편' },
-      { k: '사진·영상', v: s.mediaCount + '개' },
-      { k: '몸무게', v: wTxt }
+    var cells = isEn() ? [
+      { k: 'Sober', v: s.day + 'd', w: 0 },
+      { k: 'Notes', v: '' + s.noteCount, w: 0 },
+      { k: 'Media', v: '' + s.mediaCount, w: 0 },
+      { k: 'Weight', v: wTxt, w: 1 }
+    ] : [
+      { k: '금주', v: s.day + '일', w: 0 },
+      { k: '일기', v: s.noteCount + '편', w: 0 },
+      { k: '사진·영상', v: s.mediaCount + '개', w: 0 },
+      { k: '몸무게', v: wTxt, w: 1 }
     ];
     for (var ci = 0; ci < cells.length; ci++){
       var bx = CX + ci * (boxW + gap);
       g.save();
       pactRound(g, bx, boxY, boxW, boxH, 26);
-      g.fillStyle = 'rgba(255,255,255,.86)'; g.fill();
+      g.fillStyle = PAL.cell; g.fill();
       g.restore();
       pactRound(g, bx, boxY, boxW, boxH, 26);
       g.strokeStyle = 'rgba(255,255,255,.98)'; g.lineWidth = 2.4; g.stroke();
       body(22, MUT, 700);
       g.fillText(cells[ci].k, bx + 18, boxY + 38);
       var vs = 40;
-      disp(vs, cells[ci].k === '몸무게' ? (d !== null && d !== undefined && d < 0 ? '#1F8F73' : CORAL) : INK);
-      while (vs > 24 && g.measureText(cells[ci].v).width > boxW - 36){ vs -= 2; disp(vs, cells[ci].k === '몸무게' ? (d !== null && d !== undefined && d < 0 ? '#1F8F73' : CORAL) : INK); }
+      var cellColor = cells[ci].w ? (d !== null && d !== undefined && d < 0 ? '#1F8F73' : CORAL) : INK;
+      disp(vs, cellColor);
+      while (vs > 24 && g.measureText(cells[ci].v).width > boxW - 36){ vs -= 2; disp(vs, cellColor); }
       g.fillText(cells[ci].v, bx + 18, boxY + 90);
     }
 
@@ -10618,17 +12689,17 @@ body.story-lock{overflow:hidden}
       g.save();
       pactRound(g, CX, heroTop, heroW, heroH, 32);
       var qbg = g.createLinearGradient(CX, heroTop, CX + heroW, heroTop + heroH);
-      qbg.addColorStop(0, 'rgba(255,255,255,.92)'); qbg.addColorStop(1, 'rgba(255,240,226,.94)');
+      qbg.addColorStop(0, PAL.quote1); qbg.addColorStop(1, PAL.quote2);
       g.fillStyle = qbg; g.fill();
       g.restore();
       pactRound(g, CX, heroTop, heroW, heroH, 32);
-      g.strokeStyle = 'rgba(255,186,146,.55)'; g.lineWidth = 2.4; g.stroke();
+      g.strokeStyle = PAL.quoteLine; g.lineWidth = 2.4; g.stroke();
       emo(46); g.textAlign = 'center'; g.fillStyle = '#000';
       g.fillText('🌤️', MID, heroTop + 76);
       hand(40, '#6A5D74');
       g.textAlign = 'center';
-      g.fillText('오늘의 한 잔보다', MID, heroTop + 148);
-      g.fillText('내일의 나를 택했어요', MID, heroTop + 198);
+      g.fillText(isEn() ? 'I chose tomorrow\'s me' : '오늘의 한 잔보다', MID, heroTop + 148);
+      g.fillText(isEn() ? 'over tonight\'s drink' : '내일의 나를 택했어요', MID, heroTop + 198);
       g.textAlign = 'left';
     }
 
@@ -10642,11 +12713,11 @@ body.story-lock{overflow:hidden}
 
     /* 8) 프레임 여백 캡션 */
     g.textAlign = 'center';
-    hand(44, '#B9897A');
-    g.fillText('술뚝 · timeowners.github.io', W / 2, PY + PH + 50);
+    hand(44, PAL.caption);
+    g.fillText(ptBrand() + ' · timeowners.github.io', W / 2, PY + PH + 50);
     g.textAlign = 'right';
-    body(20, '#C6B2A8', 600);
-    g.fillText('내 금주 스토리 · D+' + s.day, W - 88, PY + PH + 84);
+    body(20, PAL.faint, 600);
+    g.fillText((isEn() ? 'My sobriety story · Day ' : '내 금주 스토리 · D+') + s.day, W - 88, PY + PH + 84);
     g.textAlign = 'left';
   }
   function storyBuildPng(cb){
@@ -10916,6 +12987,7 @@ body.story-lock{overflow:hidden}
     });
   }
   boot();
+  initLang();
 })();
 </script>
 <script>
