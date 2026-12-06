@@ -3652,7 +3652,7 @@ body.pact-lock{overflow:hidden}
         <div class="badgeroad" id="badgeroad">
           <div class="brow" data-day="3">
             <div class="bnode"><span>3</span></div>
-            <div class="btxt"><b>3일차 · 첫 배지</b><span>금단현상 함께 이겨내기</span></div>
+            <div class="btxt"><b>3일차 · 첫 배지</b><span>작심삼일 돌파, 첫 고비 넘기기</span></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="7">
@@ -3662,7 +3662,7 @@ body.pact-lock{overflow:hidden}
           </div>
           <div class="brow" data-day="14">
             <div class="bnode"><span>14</span></div>
-            <div class="btxt"><b>14일차 · 2주</b><span>술과 사회를 다시 보기</span></div>
+            <div class="btxt"><b>14일차 · 2주</b><span>금단현상 극복하기</span></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="30">
@@ -7468,7 +7468,7 @@ body.pact-lock{overflow:hidden}
 
   function nyActsHTML(){
     if (nyReserved()){
-      return '<button class="nybtn line" type="button" data-ny="invite">📣 단주 메이트 초대 문구 복사</button>'
+      return '<button class="nybtn line" type="button" data-ny="invite">📣 금주 메이트 초대 문구 복사</button>'
         + '<button class="nybtn ghost" type="button" data-ny="cancel">' + (nyArm ? '한 번 더 누르면 예약이 취소돼요' : '예약 취소') + '</button>'
         + '<p class="nyhint">초대 문구에는 <b>양쪽 7일 플러스 체험</b> 안내와 초대 코드, 앱 링크가 들어 있어요. (시제품: 문구만 복사됩니다)</p>';
     }
@@ -7730,7 +7730,7 @@ body.pact-lock{overflow:hidden}
       var a = b.getAttribute('data-ny');
       if (a === 'reserve'){ nyReserve(); return; }
       if (a === 'cancel'){ if (nyArm) nyCancel(); else nyArmCancel(); return; }
-      if (a === 'invite'){ nyCopy(nyInviteText(), '단주 메이트 초대 문구'); return; }
+      if (a === 'invite'){ nyCopy(nyInviteText(), '금주 메이트 초대 문구'); return; }
     });
   }
   if ($('#nyPrevBtn')) $('#nyPrevBtn').addEventListener('click', nyTogglePrev);
