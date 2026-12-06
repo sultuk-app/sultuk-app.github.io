@@ -2967,9 +2967,9 @@ body.story-lock{overflow:hidden}
   .storyban-ic{width:42px;height:42px;font-size:20px}
   .storyban-tx b{font-size:14px}
   .shsbtn b{font-size:11.5px}
-  /* 약속카드: 좁은 화면에서는 스티커를 살짝 작게 올리고 이름줄을 아래로 내려 겹침을 막는다 */
+  /* 약속카드: 좁은 화면에서는 스티커를 살짝 작게 올리고, 이름이 길 때만 이름줄을 내려 겹침을 막는다 */
   .pcard-stamp{top:44px;right:4px;width:44px}
-  .pcard-decl{margin-top:28px}
+  .pcard.long .pcard-decl{margin-top:28px}
 }
 </style>
 </head>
@@ -9066,6 +9066,8 @@ body.story-lock{overflow:hidden}
     return '';
   }
   function pactPaintCard(c){
+    var card = pactEl('pactCard');
+    if (card) card.classList.toggle('long', String(c.challenger || '').replace(/\s+/g, ' ').trim().length >= 7);
     var cert = pactEl('pactCardCert');
     if (cert) cert.textContent = 'NO. ' + pactCertLabel(c);
     var iss = pactEl('pactCardIssued');
