@@ -1972,7 +1972,6 @@ body{
 .cnav.on{border-color:rgba(240,162,46,.55);background:var(--amber-soft)}
 .cnav.on b{color:var(--amber-deep)}
 #recoQuit,#recoSeries,#recoDoc,#recoExp,#recoBooks{scroll-margin-top:78px}
-.recohead.series{margin-top:28px}
 .recohead p em.vday{font-family:var(--font-num);font-style:normal;color:var(--amber-deep);font-size:12px}
 .serieslead{margin:7px 4px 0;font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .serieslead .sday{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--amber-deep);margin-bottom:2px}
@@ -1981,6 +1980,20 @@ body{
 .rcard.q::before{background:var(--amber)}
 .rcard.q .rbadge{color:var(--amber-deep);background:var(--amber-soft)}
 .rcard.q .rlink{border-color:rgba(240,162,46,.4);background:#FFF9EC;color:var(--amber-deep)}
+
+/* ---------- 유튜버 후기 안의 타임오너 시리즈 카드 ---------- */
+.rcard.srs{background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF2 100%);border-color:rgba(240,162,46,.3)}
+.rcard.srs::before{background:linear-gradient(180deg,rgba(240,162,46,.92),rgba(224,106,68,.6))}
+.rbadge.srs{color:#FFF8E9;background:var(--amber-deep);letter-spacing:.05em}
+.srs .rwhy strong{color:var(--amber-deep);font-weight:700}
+.srs .serieslead{margin:9px 0 0}
+.srs .serieslead .sday{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;color:var(--amber-deep);margin-bottom:2px}
+.srs .serieslead .sday em{font-style:normal;font-family:var(--font-num);font-size:13px;letter-spacing:0;vertical-align:-1px}
+.srs .serieslead #vSub{display:block}
+.srs .strip{padding:7px 0 9px}
+.srs .vcard{border-radius:15px;border-color:rgba(30,41,59,.1);box-shadow:none}
+.srs .vbody{padding:13px 13px 14px}
+.srs .listnote{margin-top:8px;padding:0}
 .rlist{margin-top:11px;display:flex;flex-direction:column;gap:9px}
 .rcard{
   position:relative;border:1px solid rgba(30,41,59,.11);border-radius:16px;background:#fff;
@@ -2696,74 +2709,29 @@ body.ny-lock{overflow:hidden}
       </div>
 
       <div class="corner-nav" role="tablist" aria-label="중독탈출기 목차">
-        <button class="cnav on" type="button" data-jump="recoQuit" role="tab" aria-selected="true"><b>금주 후기</b><span>6편</span></button>
-        <button class="cnav" type="button" data-jump="recoSeries" role="tab" aria-selected="false"><b>일일금주영상</b><span>9편</span></button>
+        <button class="cnav on" type="button" data-jump="recoQuit" role="tab" aria-selected="true"><b>금주 후기</b><span>7편</span></button>
         <button class="cnav" type="button" data-jump="recoDoc" role="tab" aria-selected="false"><b>다큐</b><span>5편</span></button>
         <button class="cnav" type="button" data-jump="recoExp" role="tab" aria-selected="false"><b>전문가</b><span>5편</span></button>
         <button class="cnav" type="button" data-jump="recoBooks" role="tab" aria-selected="false"><b>금주 도서</b><span>6권</span></button>
       </div>
 
-      <!-- ---------- 1. 다른 유튜버들의 금주 후기 ---------- -->
+      <!-- ---------- 1. 유튜버들의 금주 후기 (6편 + 타임오너 시리즈) ---------- -->
       <div class="recohead" id="recoQuit">
-        <h2><span class="ic" aria-hidden="true">🎤</span>다른 유튜버들의 금주 후기</h2>
-        <p>한 달을 끊어본 도전부터 4년을 이어온 기록까지. 채널도 방식도 다르지만 결론은 비슷해요 — 끊으니 몸과 하루가 달라졌다고.</p>
+        <h2><span class="ic" aria-hidden="true">🎤</span>유튜버들의 금주 후기</h2>
+        <p>한 달을 끊어본 도전부터 4년을 이어온 기록까지, 그리고 365일을 하루씩 채운 타임오너의 시리즈까지. 채널도 방식도 다르지만 결론은 비슷해요 — 끊으니 몸과 하루가 달라졌다고.</p>
       </div>
       <p class="reconote">제목과 채널명을 YouTube에서 직접 확인한 실제 영상만 담았어요. 카드를 누르면 YouTube로 열립니다.</p>
 
       <div class="rlist">
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">30일</span><span class="rchan">술익는집</span><span class="rtime">18:00 · 10개월 전</span></div>
-          <p class="rtitle">한 달 동안 술을 끊어 봤습니다 <em>(with 정지선 셰프, 캡틴따거, 주락이월드)</em></p>
-          <p class="rwhy">술을 직접 빚어온 채널이 한 달 동안 술을 끊고 내 몸에 무슨 일이 생기는지 확인해 본 도전기입니다. ‘술 끊으면 정말 좋아질까?’를 자기 몸으로 실험한 기록이라, 시작 전에 보면 부담 없이 마음이 먹어요.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=cO_R4Ar41Mo">▶ 유튜브에서 보기</a>
-        </article>
+        <article class="rcard srs" id="recoSeries">
+          <div class="rtop"><span class="rbadge srs">시리즈</span><span class="rchan">타임오너</span><span class="rtime">9편 · 1~365일차</span></div>
+          <p class="rtitle">(시리즈) 타임오너 · 365일 일일금주영상</p>
+          <p class="rwhy">1일차부터 365일차까지, 하루 한 편씩 남긴 금주 기록입니다. 아래 일차 칩을 누르면 그날의 영상을 바로 볼 수 있어요 — 1·3·7·14·30·60·100·200·365일차.</p>
+          <p class="serieslead"><b class="sday">오늘 <em id="vDay">5</em>일차</b><span id="vSub">1일차 기록이에요. 칩을 눌러 다른 일차로 넘겨보세요.</span></p>
 
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">100일</span><span class="rchan">오마르의 삶</span><span class="rtime">6:36 · 7년 전</span></div>
-          <p class="rtitle">100일 금주, 변화와 느낀점</p>
-          <p class="rwhy">금주 100일을 채운 뒤 달라진 점과 느낀 점을 정리한 영상입니다. 100일을 앞두고 ‘그래서 뭐가 달라지는데’가 궁금할 때 먼저 보기 좋아요.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=HpIoewVWGdo">▶ 유튜브에서 보기</a>
-        </article>
+          <div class="strip" id="strip" role="tablist" aria-label="일차 선택"></div>
 
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">9개월</span><span class="rchan">무빙워터</span><span class="rtime">9:40 · 9개월 전</span></div>
-          <p class="rtitle">금주 9개월, 생각 보다 많은 것이 달라졌다.</p>
-          <p class="rwhy">‘심심한데 금주나 한 번 해보실라우?’ 하고 가볍게 시작해 9개월을 이어간 후기입니다. 술이 좋기도 하고 나쁘기도 하다는 솔직한 마음에서 출발해, 오래 끊어본 사람이 느낀 변화를 담담하게 풀어놓아요.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=DO4-47MByw4">▶ 유튜브에서 보기</a>
-        </article>
-
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">1년</span><span class="rchan">이너게임_멘탈코치</span><span class="rtime">14:20 · 1개월 전</span></div>
-          <p class="rtitle">1년간 금주하고 일어난 10가지 변화 <em>│ 술 끊고 다시 태어남</em></p>
-          <p class="rwhy">금주 1년을 채운 코치가 ‘뭐가 어떻게 좋아졌는지’를 10가지로 정리했습니다. 몸과 잠, 돈, 관계까지 항목별로 짚어주니 1년을 앞둔 사람에게 지도가 되어 줍니다.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=KwTbBGFxvD8">▶ 유튜브에서 보기</a>
-        </article>
-
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">2년</span><span class="rchan">안심약사</span><span class="rtime">5:07 · 3개월 전</span></div>
-          <p class="rtitle">금주 2년, 술 끊는 팁과 술 끊고 얻은 것들 3가지</p>
-          <p class="rwhy">약사가 직접 2년을 금주하며 알게 된 ‘술 끊는 방법’과 실제로 얻은 것 3가지를 짧게 정리했습니다. 팁과 그 이유를 같이 듣고 싶은 날에 좋아요.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=B7F9SLZpSGo">▶ 유튜브에서 보기</a>
-        </article>
-
-        <article class="rcard q">
-          <div class="rtop"><span class="rbadge">4년</span><span class="rchan">키슬의 마인트리션 Mindtrition</span><span class="rtime">10:00 · 4년 전</span></div>
-          <p class="rtitle">술 끊으면 뭐가 좋은 걸까? 금주 4년, 술과 맞바꾼 기적 다섯 가지</p>
-          <p class="rwhy">4년을 금주한 뒤 ‘술과 맞바꾼 기적 다섯 가지’를 다시 정리한 영상입니다. 몇 달이 아니라 몇 년을 이어간 사람의 결론이라, 오래 갈 힘이 필요할 때 보기 좋아요.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=_Y8QpCdUzuw">▶ 유튜브에서 보기</a>
-        </article>
-      </div>
-
-      <!-- ---------- 2. 타임오너 365 · 일일금주영상 ---------- -->
-      <div class="recohead series" id="recoSeries">
-        <h2><span class="ic" aria-hidden="true">📺</span>타임오너 365 · 일일금주영상</h2>
-        <p>1일차부터 365일차까지, 하루 한 편씩 남긴 금주 기록 시리즈예요.</p>
-      </div>
-      <p class="serieslead"><b class="sday">오늘 <em id="vDay">5</em>일차</b><span id="vSub">가장 가까운 3일차의 기록을 먼저 보세요.</span></p>
-
-      <div class="strip" id="strip" role="tablist" aria-label="일차 선택"></div>
-
-      <div id="cards">
+          <div id="cards">
 
         <article class="vcard" data-day="1" data-level="5" data-short="첫날">
           <span class="vflag">실제 영상 · 1일차</span>
@@ -2917,9 +2885,53 @@ body.ny-lock{overflow:hidden}
             <a class="vlink" href="https://www.youtube.com/watch?v=aJ0dfx8eFN8"><span>타임오너 Day 365 영상 보기 <small>· 5:18 · YouTube</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
-      </div>
+          </div>
 
-      <p class="listnote">이 시리즈 9편은 타임오너(@timeowner) 채널의 실제 ‘일일금주영상’과 바로 연결돼 있어요 — 1·3·7·14·30·60·365일차는 일반 영상, 100·200일차는 Shorts입니다. 카드의 제목과 요약은 그 영상의 제목과 설명에서 가져왔고, 영상이 올라온 날짜도 함께 적었어요. 썸네일이나 ‘영상 보기’를 누르면 YouTube에서 열립니다.</p>
+          <p class="listnote">이 시리즈 9편은 타임오너(@timeowner) 채널의 실제 ‘일일금주영상’과 바로 연결돼 있어요 — 1·3·7·14·30·60·365일차는 일반 영상, 100·200일차는 Shorts입니다. 카드의 제목과 요약은 그 영상의 제목과 설명에서 가져왔고, 영상이 올라온 날짜도 함께 적었어요. 썸네일이나 ‘영상 보기’를 누르면 YouTube에서 열립니다.</p>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">30일</span><span class="rchan">술익는집</span><span class="rtime">18:00 · 10개월 전</span></div>
+          <p class="rtitle">한 달 동안 술을 끊어 봤습니다 <em>(with 정지선 셰프, 캡틴따거, 주락이월드)</em></p>
+          <p class="rwhy">술을 직접 빚어온 채널이 한 달 동안 술을 끊고 내 몸에 무슨 일이 생기는지 확인해 본 도전기입니다. ‘술 끊으면 정말 좋아질까?’를 자기 몸으로 실험한 기록이라, 시작 전에 보면 부담 없이 마음이 먹어요.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=cO_R4Ar41Mo">▶ 유튜브에서 보기</a>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">100일</span><span class="rchan">오마르의 삶</span><span class="rtime">6:36 · 7년 전</span></div>
+          <p class="rtitle">100일 금주, 변화와 느낀점</p>
+          <p class="rwhy">금주 100일을 채운 뒤 달라진 점과 느낀 점을 정리한 영상입니다. 100일을 앞두고 ‘그래서 뭐가 달라지는데’가 궁금할 때 먼저 보기 좋아요.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=HpIoewVWGdo">▶ 유튜브에서 보기</a>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">9개월</span><span class="rchan">무빙워터</span><span class="rtime">9:40 · 9개월 전</span></div>
+          <p class="rtitle">금주 9개월, 생각 보다 많은 것이 달라졌다.</p>
+          <p class="rwhy">‘심심한데 금주나 한 번 해보실라우?’ 하고 가볍게 시작해 9개월을 이어간 후기입니다. 술이 좋기도 하고 나쁘기도 하다는 솔직한 마음에서 출발해, 오래 끊어본 사람이 느낀 변화를 담담하게 풀어놓아요.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=DO4-47MByw4">▶ 유튜브에서 보기</a>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">1년</span><span class="rchan">이너게임_멘탈코치</span><span class="rtime">14:20 · 1개월 전</span></div>
+          <p class="rtitle">1년간 금주하고 일어난 10가지 변화 <em>│ 술 끊고 다시 태어남</em></p>
+          <p class="rwhy">금주 1년을 채운 코치가 ‘뭐가 어떻게 좋아졌는지’를 10가지로 정리했습니다. 몸과 잠, 돈, 관계까지 항목별로 짚어주니 1년을 앞둔 사람에게 지도가 되어 줍니다.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=KwTbBGFxvD8">▶ 유튜브에서 보기</a>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">2년</span><span class="rchan">안심약사</span><span class="rtime">5:07 · 3개월 전</span></div>
+          <p class="rtitle">금주 2년, 술 끊는 팁과 술 끊고 얻은 것들 3가지</p>
+          <p class="rwhy">약사가 직접 2년을 금주하며 알게 된 ‘술 끊는 방법’과 실제로 얻은 것 3가지를 짧게 정리했습니다. 팁과 그 이유를 같이 듣고 싶은 날에 좋아요.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=B7F9SLZpSGo">▶ 유튜브에서 보기</a>
+        </article>
+
+        <article class="rcard q">
+          <div class="rtop"><span class="rbadge">4년</span><span class="rchan">키슬의 마인트리션 Mindtrition</span><span class="rtime">10:00 · 4년 전</span></div>
+          <p class="rtitle">술 끊으면 뭐가 좋은 걸까? 금주 4년, 술과 맞바꾼 기적 다섯 가지</p>
+          <p class="rwhy">4년을 금주한 뒤 ‘술과 맞바꾼 기적 다섯 가지’를 다시 정리한 영상입니다. 몇 달이 아니라 몇 년을 이어간 사람의 결론이라, 오래 갈 힘이 필요할 때 보기 좋아요.</p>
+          <a class="rlink" href="https://www.youtube.com/watch?v=_Y8QpCdUzuw">▶ 유튜브에서 보기</a>
+        </article>
+      </div>
 
       <!-- ---------- 추천: 금주·치료 다큐 ---------- -->
       <div class="recohead" id="recoDoc">
@@ -4314,7 +4326,7 @@ body.ny-lock{overflow:hidden}
   if (!(state.cost >= 0)) state.cost = 25000;
   if (!(state.hours >= 1)) state.hours = 3;
 
-  var viewDay = 0;
+  var viewDay = 1;
 
   function realDay(){ return Math.max(1, L.dayNumber(state.start, L.todayISO())); }
   function shownDay(){ return state.preview > 0 ? state.preview : realDay(); }
@@ -4544,7 +4556,8 @@ body.ny-lock{overflow:hidden}
   function renderVideos(){
     var day = shownDay();
     $('#vDay').textContent = day;
-    selectCard(viewDay || null, true);
+    /* 시리즈 카드의 기본 대표 영상은 1일차 — 칩을 누르기 전까지 1일차를 보여준다 */
+    selectCard(viewDay || 1, false);
   }
 
   /* ---------- SOS ---------- */
@@ -5796,19 +5809,19 @@ body.ny-lock{overflow:hidden}
     var d = Number(b.getAttribute('data-day'));
     state.preview = state.preview === d ? 0 : d;
     store.set(K.preview, state.preview);
-    viewDay = 0;
+    viewDay = 1;
     renderHero(); renderVideos(); renderRoad();
   });
   $('#pvOff').addEventListener('click', function(){
     state.preview = 0;
     store.set(K.preview, '0');
-    viewDay = 0;
+    viewDay = 1;
     renderHero(); renderVideos(); renderRoad();
   });
   $('#pvTop').addEventListener('click', function(){
     state.preview = 0;
     store.set(K.preview, '0');
-    viewDay = 0;
+    viewDay = 1;
     renderHero(); renderVideos(); renderRoad();
   });
 
@@ -7285,7 +7298,6 @@ body.ny-lock{overflow:hidden}
   boot();
 })();
 </script>
-
 <script>
 /* PWA: 서비스워커 등록 (오프라인 캐시/설치 조건 충족) */
 if ('serviceWorker' in navigator) {
