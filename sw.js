@@ -1,10 +1,10 @@
-/* 타임오너 · 365 금주 — Service Worker
+/* 술뚝 · 365 금주 — Service Worker
  * PWA 설치 조건(등록 + fetch 핸들러)을 충족하고, 한 번 열어 두면
  * 오프라인에서도 앱이 뜨도록 최소한만 캐시합니다.
  */
 'use strict';
 
-var CACHE = 'timeowner-365-v1';
+var CACHE = 'sulttuk-365-v1';
 var ASSETS = [
   './',
   './index.html',
