@@ -2,6 +2,8 @@
   "version": 1,
   "updated": "2026-12-06",
   "note": "타임오너 중독탈출기 목록. 이 파일만 바꾸면 앱의 영상·다큐·전문가·도서 목록이 갱신됩니다. (앱에 내장된 기본 목록은 이 파일을 못 불러올 때 쓰입니다)",
+  "recommendFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform",
+  "recommendNote": "🙋 나도 추천하기 제보 구글 폼 주소입니다. 비워 두면 앱은 “제보 양식 준비 중” 안내로 바뀝니다.",
   "reviews": [
     {
       "badge": "30일",

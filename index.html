@@ -2105,6 +2105,74 @@ button.rlink{
   border-color:rgba(240,162,46,.4);background:#FFF9EC;color:var(--amber-deep);
 }
 
+/* ---------- 📌 내 추천 보관함 · 🙋 나도 추천하기 ---------- */
+.mypickbox{margin-top:10px}
+.mpbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mpcount{font-family:var(--font-mono);font-size:10px;color:var(--mint-2);letter-spacing:.04em}
+.mpopen{flex:none;padding:7px 11px;border-radius:999px;border:1px solid rgba(44,184,148,.42);
+  background:rgba(44,184,148,.09);color:var(--mint-2);font-size:11px;font-weight:700;font-family:var(--font-body)}
+.mpopen:active{transform:scale(.97)}
+.mpform{margin-top:9px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F9FDFB 100%);box-shadow:0 18px 30px -28px rgba(24,68,110,.5)}
+.mpform[hidden]{display:none}
+.mpkinds{display:flex;gap:6px}
+.mpkind{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:#fff;
+  font-size:11px;color:var(--ink-2);font-family:var(--font-body);line-height:1.25}
+.mpkind.on{background:linear-gradient(180deg,#E7FBF4,#CFF5E8);border-color:rgba(44,184,148,.6);color:var(--mint-2);font-weight:700}
+.mpfield{display:block;margin-top:10px}
+.mpfield > span{display:block;font-size:10px;font-weight:700;color:var(--ink-2)}
+.mpfield em{font-style:normal;font-family:var(--font-mono);font-size:8.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-left:4px}
+.mpfield input{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;
+  border:1px solid var(--line-2);background:#fff;font-family:inherit;font-size:12px;color:var(--ink)}
+.mpfield input::placeholder{color:#9AA7B6}
+.mpfield input:focus{outline:none;border-color:rgba(44,184,148,.6);box-shadow:0 0 0 3px rgba(44,184,148,.12)}
+.mpformacts{display:flex;gap:7px;margin-top:12px}
+.mpbtn{flex:1;padding:10px;border-radius:11px;font-size:11.5px;font-weight:700;font-family:var(--font-body);
+  text-align:center;line-height:1.3;border:0}
+.mpbtn.solid{background:linear-gradient(180deg,#3ACBA3,#159B78);color:#fff;box-shadow:0 10px 20px -16px rgba(21,155,120,.9)}
+.mpbtn.ghost{background:var(--panel-2);border:1px solid var(--line-2);color:var(--ink-2);font-weight:600}
+.mpmsg{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--mint-2);word-break:keep-all}
+.mpmsg[hidden]{display:none}
+.mpmsg.warn{color:#A8520A}
+.mypicklist{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.mypick{position:relative;border:1px solid rgba(30,41,59,.11);border-radius:16px;padding:11px 12px 10px 16px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F6FCF9 100%);
+  box-shadow:0 14px 28px -26px rgba(24,68,110,.4)}
+.mypick::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,rgba(44,184,148,.85),rgba(91,184,236,.6))}
+.mptag{display:inline-flex;padding:2px 8px;border-radius:999px;font-family:var(--font-mono);font-size:8.5px;
+  letter-spacing:.06em;color:#0A7A61;background:var(--mint-soft);border:1px solid rgba(44,184,148,.3)}
+.mypick[data-kind="book"] .mptag{color:#0B6FA4;background:var(--sky-soft);border-color:rgba(91,184,236,.32)}
+.mptitle{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.mptitle a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(44,184,148,.45)}
+.mpwhy{margin-top:5px;font-size:11px;line-height:1.62;color:var(--muted);word-break:keep-all}
+.mpacts{display:flex;align-items:center;gap:7px;margin-top:8px}
+.mplink{margin-top:0;margin-left:0;padding:6px 10px;font-size:10px;
+  border-color:rgba(44,184,148,.4);background:#F2FCF8;color:var(--mint-2)}
+.mpdel{margin-left:auto;padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);
+  background:none;color:var(--faint);font-size:10px;font-family:var(--font-body)}
+.mpdel.arm{color:#B04A2C;border-color:rgba(224,106,68,.55);background:rgba(224,106,68,.08);font-weight:700}
+.mpempty{margin:9px 2px 0;padding:14px 12px;border-radius:12px;text-align:center;border:1px dashed var(--line);
+  font-size:10.5px;line-height:1.6;color:var(--faint);word-break:keep-all}
+.mpempty[hidden]{display:none}
+.sharebox{margin-top:10px;padding:13px;border-radius:16px;border:1px solid rgba(240,162,46,.32);
+  background:linear-gradient(180deg,#FFFCF2 0%,#FFF5E2 100%)}
+.sharebtn{display:block;padding:12px;border-radius:13px;text-align:center;font-size:12px;font-weight:700;
+  color:#4A2A04;background:linear-gradient(180deg,#FFD98A,#F0A22E);
+  box-shadow:0 12px 22px -18px rgba(240,162,46,.95);letter-spacing:.01em}
+.sharebtn:active{transform:scale(.995)}
+.sharealt{display:block;width:100%;margin-top:7px;padding:10px;border-radius:12px;font-size:11px;
+  font-weight:600;color:var(--amber-deep);background:rgba(255,255,255,.78);border:1px solid rgba(240,162,46,.4);
+  font-family:var(--font-body)}
+.sharenote{margin-top:8px;font-size:10px;line-height:1.55;color:#8A6A2E;word-break:keep-all}
+.shareprep{margin-top:10px;padding:12px;border-radius:14px;border:1px dashed rgba(240,162,46,.5);background:#FFFDF6}
+.shareprep[hidden]{display:none}
+.shareprep b{font-size:11.5px;color:#7A4A10}
+.shareprep p{margin-top:5px;font-size:10.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.shareprep textarea{display:block;width:100%;margin-top:8px;padding:9px 10px;border-radius:11px;border:1px solid var(--line-2);
+  background:#fff;font-family:var(--font-body);font-size:11px;line-height:1.55;color:var(--ink-2);resize:none}
+.shareprepacts{display:flex;gap:7px;margin-top:8px}
+
 /* ============ AI 금주 컨설팅 ============ */
 :root{--cx:#5A63D8;--cx-d:#3B43A8;--cx-l:#8C93EE;--cx-soft:rgba(90,99,216,.10)}
 .cxwrap{position:fixed;inset:0;z-index:96;display:none;background:rgba(14,26,44,.42)}
@@ -2573,15 +2641,24 @@ body.pact-lock{overflow:hidden}
 .pcard-vow{margin:0;font-family:"Gaegu","Nanum Pen",var(--font-body);font-size:14.5px;line-height:1.45;color:#6A5D74;word-break:keep-all;text-wrap:balance}
 .pcard-vow::before{content:"\201C"}
 .pcard-vow::after{content:"\201D"}
-.pcard-stamp{position:absolute;z-index:3;right:11px;top:42px;width:52px;height:52px;border-radius:50%;display:grid;place-content:center;
-  text-align:center;transform:rotate(-8deg);color:#fff;line-height:1.02;
-  background:radial-gradient(circle at 34% 28%,#FFD3A2 0%,#F58B70 55%,#E4685A 100%);
-  box-shadow:0 7px 14px -8px rgba(226,104,86,.9), inset 0 -1px 4px -2px rgba(150,50,40,.45);
-  font-family:"Jua","Black Han Sans",var(--font-head)}
-.pcard-stamp::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.2px dashed rgba(255,255,255,.8)}
-.pcard-stamp b{position:relative;display:block;font-size:6.6px;font-weight:400;letter-spacing:.02em}
-.pcard-stamp span{position:relative;display:block;font-size:12.4px}
-.pcard-stamp span::after{content:"!"}
+/* 오늘부터 1일 — 미니 달력 스티커: 이름·기간·금주합니다 옆 오른쪽 여백에 살짝 기울여 */
+.pcard-stamp{position:absolute;z-index:3;right:4px;top:101px;width:50px;
+  transform:rotate(-6.5deg);transform-origin:50% 50%;
+  background:#FFFDF9;border:1px solid rgba(226,150,120,.55);border-radius:10px;
+  box-shadow:0 10px 18px -11px rgba(190,110,80,.75), 0 2px 5px -3px rgba(130,90,70,.2)}
+.pcs-bar{display:block;margin:-1px -1px 0;padding:5px 0 4px;border-radius:10px 10px 0 0;
+  background:linear-gradient(180deg,#FF9472 0%,#FF7A59 100%);
+  color:#fff;font-weight:800;font-size:5.8px;line-height:1;letter-spacing:.16em;text-align:center;
+  font-family:var(--font-body);box-shadow:inset 0 -1px 0 rgba(214,92,68,.28)}
+.pcs-day{display:block;padding:5px 1px 5px;text-align:center;line-height:1}
+.pcs-day b{display:block;font-family:"Jua","Black Han Sans",var(--font-head);font-size:6.4px;font-weight:400;
+  color:#B4705A;letter-spacing:.01em}
+.pcs-day em{display:block;margin-top:2px;font-style:normal;font-family:"Jua","Black Han Sans",var(--font-head);
+  font-size:14px;font-weight:400;color:#E4685A;letter-spacing:-.01em}
+.pcs-ring{position:absolute;top:-5px;width:6px;height:9px;border-radius:3px;
+  background:#FFFDF9;border:1px solid rgba(210,140,115,.6)}
+.pcs-ring.rc-l{left:11px}
+.pcs-ring.rc-r{right:11px}
 .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 5px 7px}
 .pc-cap{display:flex;align-items:baseline;gap:1px;font-family:"Gaegu","Nanum Pen",var(--font-body);
   font-size:12.5px;color:#B9897A;letter-spacing:.005em;min-width:0}
@@ -3344,6 +3421,71 @@ body.pact-lock{overflow:hidden}
       </div>
 
       <p class="reconote" id="recoBookNote">서점 링크는 예스24 · 교보문고 · A.A. 한국 안내 페이지로 이어집니다. 판매처와 가격은 달라질 수 있어요.</p>
+
+      <!-- ---------- 📌 내 추천 보관함 ---------- -->
+      <div class="recohead" id="recoMine">
+        <h2><span class="ic" aria-hidden="true">📌</span>내 추천 보관함</h2>
+        <p>내가 좋았던 영상이나 책을 직접 모아 두는 곳이에요. 여기 저장한 카드는 위 검색에도 함께 걸립니다.</p>
+      </div>
+
+      <div class="mypickbox" id="myPickBox">
+        <div class="mpbar">
+          <span class="mpcount" id="myPickCount">0개</span>
+          <button class="mpopen" id="myPickOpen" type="button" aria-expanded="false" aria-controls="myPickForm">＋ 추천 추가하기</button>
+        </div>
+
+        <form class="mpform" id="myPickForm" hidden>
+          <div class="mpkinds" id="myPickKinds" role="radiogroup" aria-label="구분">
+            <button class="mpkind on" type="button" role="radio" aria-checked="true" data-mpkind="video">🎬 영상</button>
+            <button class="mpkind" type="button" role="radio" aria-checked="false" data-mpkind="book">📚 책</button>
+          </div>
+          <label class="mpfield">
+            <span>제목 <em>필수</em></span>
+            <input id="myPickTitle" type="text" maxlength="60" autocomplete="off" placeholder="영상·책 제목 (예: 술은 잘못이 없다)">
+          </label>
+          <label class="mpfield">
+            <span>링크 <em>선택</em></span>
+            <input id="myPickUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://... (유튜브·서점 링크)">
+          </label>
+          <label class="mpfield">
+            <span>한 줄 추천 이유 <em>선택</em></span>
+            <input id="myPickWhy" type="text" maxlength="100" autocomplete="off" placeholder="나에게 좋았던 이유 (예: 3일차 밤에 보면 힘이 나요)">
+          </label>
+          <div class="mpformacts">
+            <button class="mpbtn solid" id="myPickSave" type="submit">보관함에 저장</button>
+            <button class="mpbtn ghost" id="myPickCancel" type="button">닫기</button>
+          </div>
+          <p class="mpmsg" id="myPickMsg"></p>
+        </form>
+
+        <div class="mypicklist" id="myPickList"></div>
+        <p class="mpempty" id="myPickEmpty">아직 저장한 추천이 없어요. 좋았던 영상이나 책을 하나 남겨 보세요.</p>
+      </div>
+
+      <p class="reconote" id="recoMineNote">저장한 추천은 이 기기(localStorage)에만 남습니다. 다른 기기와는 자동으로 동기화되지 않아요.</p>
+
+      <!-- ---------- 🙋 나도 추천하기 ---------- -->
+      <div class="recohead" id="recoShare">
+        <h2><span class="ic" aria-hidden="true">🙋</span>나도 추천하기</h2>
+        <p>다른 사람에게도 알려 주고 싶은 영상·책이 있다면 제보해 주세요. 보내주신 추천은 목록을 고칠 때 함께 살펴볼게요.</p>
+      </div>
+
+      <div class="sharebox" id="recoShareBox">
+        <a class="sharebtn" id="recoFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform" target="_blank" rel="noopener">🙋 제보 양식 열기 (구글 폼)</a>
+        <button class="sharealt" id="recoFormSave" type="button">내 보관함에 먼저 저장하기</button>
+        <p class="sharenote" id="recoShareNote">제보 양식은 새 창에서 열립니다. 내 보관함에 먼저 저장해 두고 나중에 보내도 돼요.</p>
+      </div>
+
+      <div class="shareprep" id="recoFormPrep" hidden>
+        <b>제보 양식 준비 중</b>
+        <p>아래 내용을 복사해 운영자에게 전달하거나, 내 추천 보관함에 먼저 저장할 수 있어요.</p>
+        <textarea id="recoPrepText" rows="6" readonly aria-label="제보할 추천 내용"></textarea>
+        <div class="shareprepacts">
+          <button class="mpbtn solid" id="recoPrepCopy" type="button">내용 복사</button>
+          <button class="mpbtn ghost" id="recoPrepSave" type="button">내 보관함에 저장</button>
+        </div>
+        <p class="mpmsg" id="recoPrepMsg"></p>
+      </div>
     </section>
 
     <!-- ======================= 함께 · 응원광장 ======================= -->
@@ -3960,7 +4102,7 @@ body.pact-lock{overflow:hidden}
             <span class="pc-eb">☀️ TIME OWNER · 365</span>
             <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
           </div>
-          <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
+          <div class="pcard-stamp" aria-label="오늘부터 1일 미니 달력 스티커"><i class="pcs-ring rc-l" aria-hidden="true"></i><i class="pcs-ring rc-r" aria-hidden="true"></i><span class="pcs-bar">DAY 1</span><span class="pcs-day"><b>오늘부터</b><em>1일!</em></span></div>
           <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
           <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
           <div class="pcard-bub">
@@ -4736,6 +4878,82 @@ body.pact-lock{overflow:hidden}
     return { day: d, label: 'D+' + d, state: 'during' };
   }
 
+  /* ---- 📌 내 추천 보관함: 내가 좋았던 영상·책을 직접 기록 (한 키에 배열) ---- */
+  var MY_PICK_KEY = 'timeowner_my_picks_v1';
+  var RECO_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform';
+  function pickTrim(v, max){
+    var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    return s.slice(0, max);
+  }
+  function myPickKind(v){ return String(v) === 'book' ? 'book' : 'video'; }
+  function myPickKindLabel(k){ return myPickKind(k) === 'book' ? '📚 책' : '🎬 영상'; }
+  function myPickId(rand){
+    var r = Number(rand);
+    if (!(r >= 0)) r = (Date.now() % 1679616) / 1679616 + Math.random();
+    r = r % 1;
+    var n = Math.floor(r * 1679616);
+    var c = n.toString(36).toUpperCase();
+    while (c.length < 4) c = '0' + c;
+    return 'MP-' + c;
+  }
+  function myPickIdOk(id){ return /^MP-[0-9A-Z]{4}$/.test(String(id == null ? '' : id)); }
+  function myPickNorm(rec){
+    var r = rec || {};
+    var u = r.url ? normalizeVideoUrl(r.url) : '';
+    return {
+      id: myPickIdOk(r.id) ? String(r.id) : '',
+      kind: myPickKind(r.kind),
+      title: pickTrim(r.title, 60),
+      url: u || '',
+      why: pickTrim(r.why, 100),
+      ts: Math.max(0, Math.round(Number(r.ts) || 0))
+    };
+  }
+  function myPickList(store){
+    var raw = store.get(MY_PICK_KEY, ''), arr = [], out = [], i;
+    if (!raw) return out;
+    try { arr = JSON.parse(raw); } catch (e) { return out; }
+    if (!arr || Object.prototype.toString.call(arr) !== '[object Array]') return out;
+    for (i = 0; i < arr.length; i++){
+      var p = myPickNorm(arr[i]);
+      if (p.id && p.title) out.push(p);
+    }
+    out.sort(function(a, b){ return (b.ts - a.ts) || (a.id < b.id ? 1 : -1); });
+    return out;
+  }
+  function myPickSave(store, rec){
+    var p = myPickNorm(rec);
+    if (!p.title) return null;
+    var list = myPickList(store), i, found = -1;
+    for (i = 0; i < list.length; i++){ if (p.id && list[i].id === p.id) found = i; }
+    if (!p.id){
+      var tries = 0;
+      do { p.id = myPickId(Math.random()); tries++; } while (myPickIdOk(p.id) && myPickExists(list, p.id) && tries < 8);
+    }
+    if (!p.ts) p.ts = Date.now();
+    if (found >= 0) list[found] = p; else list.unshift(p);
+    store.set(MY_PICK_KEY, JSON.stringify(list));
+    return p;
+  }
+  function myPickExists(list, id){
+    for (var i = 0; i < list.length; i++){ if (list[i].id === id) return true; }
+    return false;
+  }
+  function myPickRemove(store, id){
+    var list = myPickList(store), out = [], i, n = 0;
+    for (i = 0; i < list.length; i++){ if (list[i].id === String(id)) { n++; continue; } out.push(list[i]); }
+    if (n) store.set(MY_PICK_KEY, JSON.stringify(out));
+    return n;
+  }
+  function myPickText(rec){
+    var p = myPickNorm(rec);
+    var lines = ['[타임오너 추천]', '구분: ' + myPickKindLabel(p.kind), '제목: ' + p.title];
+    if (p.url) lines.push('링크: ' + p.url);
+    if (p.why) lines.push('이유: ' + p.why);
+    lines.push('(보낸 사람: ' + pickTrim((rec && rec.from) || '타임오너 사용자', 40) + ')');
+    return lines.join('\n');
+  }
+
   root.TOLogic = {
     pad2: pad2,
     todayISO: todayISO,
@@ -4805,7 +5023,17 @@ body.pact-lock{overflow:hidden}
     pactClause: pactClause,
     pactDecl: pactDecl,
     pactShareText: pactShareText,
-    pactDday: pactDday
+    pactDday: pactDday,
+    MY_PICK_KEY: MY_PICK_KEY,
+    RECO_FORM_URL: RECO_FORM_URL,
+    myPickKind: myPickKind,
+    myPickKindLabel: myPickKindLabel,
+    myPickIdOk: myPickIdOk,
+    myPickNorm: myPickNorm,
+    myPickList: myPickList,
+    myPickSave: myPickSave,
+    myPickRemove: myPickRemove,
+    myPickText: myPickText
   };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 /* ==LOGIC-END== */
@@ -5116,7 +5344,8 @@ body.pact-lock{overflow:hidden}
     { head: 'recoQuit', note: 'recoQuitNote', list: 'recoQuitList' },
     { head: 'recoDoc', note: 'recoDocNote', list: 'recoDocList' },
     { head: 'recoExp', note: 'recoExpNote', list: 'recoExpList' },
-    { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList' }
+    { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList' },
+    { head: 'recoMine', note: 'recoMineNote', list: 'myPickBox', sel: '.mypick', countBtn: 'myPickOpen', countEl: 'myPickCount' }
   ];
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -5216,7 +5445,7 @@ body.pact-lock{overflow:hidden}
     for (i = 0; i < RECO_SECTIONS.length; i++){
       var s = RECO_SECTIONS[i];
       var list = document.getElementById(s.list);
-      var items = list ? $$('.rcard, .bkcard', list) : [];
+      var items = list ? $$(s.sel || '.rcard, .bkcard', list) : [];
       var hit = 0;
       for (j = 0; j < items.length; j++){
         var card = items[j];
@@ -5231,6 +5460,10 @@ body.pact-lock{overflow:hidden}
       if (head) head.classList.toggle('recohide', !show);
       if (note) note.classList.toggle('recohide', !show);
       if (list) list.classList.toggle('recohide', !show);
+      if (s.countBtn){
+        var cb = document.getElementById(s.countBtn);
+        if (cb) cb.classList.toggle('recohide', !show);
+      }
     }
     var sum = $('#recoSummary'), cnt = $('#recoCount'), empty = $('#recoEmpty'), yt = $('#recoYtMore'), clr = $('#recoSearchClear');
     if (cnt) cnt.textContent = '검색 결과 ' + total + '건';
@@ -5252,6 +5485,10 @@ body.pact-lock{overflow:hidden}
         return (r && r.ok) ? r.json() : null;
       }).then(function(d){
         if (!d || typeof d !== 'object') return;
+        if (typeof d.recommendFormUrl === 'string' && /^https?:\/\//.test(d.recommendFormUrl)){
+          recoFormUrl = d.recommendFormUrl;
+          recoApplyForm();
+        }
         if (!d.reviews && !d.series && !d.docs && !d.experts && !d.books) return;
         recoApply(d);
         recoFilter();
@@ -5266,6 +5503,219 @@ body.pact-lock{overflow:hidden}
     });
   }
   recoLoad();
+
+  /* ---------- 📌 내 추천 보관함 ---------- */
+  var myPickKindSel = 'video';
+  var myPickArmId = '', myPickArmTimer = null;
+  function myPickMsg(text, warn){
+    var el = $('#myPickMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('warn', !!warn);
+    el.hidden = !text;
+  }
+  function myPickSetKind(k){
+    myPickKindSel = L.myPickKind(k);
+    $$('#myPickKinds [data-mpkind]').forEach(function(b){
+      var on = b.getAttribute('data-mpkind') === myPickKindSel;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function myPickItemHTML(p){
+    var kind = L.myPickKind(p.kind);
+    var title = esc(p.title);
+    var armed = myPickArmId === p.id;
+    var t = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + title + '</a>' : title;
+    return '<article class="mypick" data-kind="' + kind + '" data-mpid="' + esc(p.id) + '">'
+      + '<span class="mptag">' + (kind === 'book' ? '📚 책' : '🎬 영상') + '</span>'
+      + '<p class="mptitle">' + t + '</p>'
+      + (p.why ? '<p class="mpwhy">' + esc(p.why) + '</p>' : '')
+      + '<div class="mpacts">'
+      + (p.url ? '<a class="rlink mplink" href="' + esc(p.url) + '" target="_blank" rel="noopener">링크 열기</a>' : '')
+      + '<button class="mpdel' + (armed ? ' arm' : '') + '" type="button" data-mpdel="' + esc(p.id) + '"'
+      + ' aria-label="' + (armed ? '한 번 더 누르면 삭제' : '추천 삭제') + '">' + (armed ? '삭제' : '✕ 삭제') + '</button>'
+      + '</div></article>';
+  }
+  function myPickRender(){
+    var list = L.myPickList(store), box = $('#myPickList'), cnt = $('#myPickCount'), empty = $('#myPickEmpty');
+    if (cnt) cnt.textContent = list.length + '개';
+    if (box){
+      var html = '', i;
+      for (i = 0; i < list.length; i++) html += myPickItemHTML(list[i]);
+      box.innerHTML = html;
+    }
+    if (empty) empty.hidden = list.length > 0;
+    recoFilter();
+  }
+  function myPickOpenForm(prefill){
+    var f = $('#myPickForm'), b = $('#myPickOpen');
+    if (!f) return;
+    f.hidden = false;
+    if (b) b.setAttribute('aria-expanded', 'true');
+    myPickSetKind((prefill && prefill.kind) || 'video');
+    if (prefill){
+      if ($('#myPickTitle')) $('#myPickTitle').value = prefill.title || '';
+      if ($('#myPickUrl')) $('#myPickUrl').value = prefill.url || '';
+      if ($('#myPickWhy')) $('#myPickWhy').value = prefill.why || '';
+    }
+    myPickMsg('', false);
+    try { if ($('#myPickTitle')) $('#myPickTitle').focus(); } catch (e) {}
+    try { if (f.scrollIntoView) f.scrollIntoView({ block: 'center' }); } catch (e) {}
+  }
+  function myPickCloseForm(){
+    var f = $('#myPickForm'), b = $('#myPickOpen');
+    if (!f) return;
+    f.hidden = true;
+    if (b) b.setAttribute('aria-expanded', 'false');
+    myPickMsg('', false);
+  }
+  function myPickSubmit(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var titleEl = $('#myPickTitle'), urlEl = $('#myPickUrl'), whyEl = $('#myPickWhy');
+    var title = (titleEl && titleEl.value || '').trim();
+    var url = (urlEl && urlEl.value || '').trim();
+    var why = (whyEl && whyEl.value || '').trim();
+    if (!title){ myPickMsg('제목을 적어 주세요.', true); return; }
+    if (url && !L.normalizeVideoUrl(url)){
+      myPickMsg('링크는 http:// · https:// 주소로 적어 주세요. (빈칸으로 두어도 돼요)', true); return;
+    }
+    var p = L.myPickSave(store, { kind: myPickKindSel, title: title, url: url, why: why });
+    if (!p){ myPickMsg('저장하지 못했어요. 제목을 확인해 주세요.', true); return; }
+    try { if (titleEl) titleEl.value = ''; if (urlEl) urlEl.value = ''; if (whyEl) whyEl.value = ''; } catch (er) {}
+    myPickCloseForm();
+    myPickRender();
+    ptToast('보관함에 저장했어요', p.title);
+  }
+  function myPickDelete(id){
+    if (myPickArmId !== id){
+      myPickArmId = id;
+      myPickRender();
+      if (myPickArmTimer) clearTimeout(myPickArmTimer);
+      myPickArmTimer = setTimeout(function(){ myPickArmId = ''; myPickRender(); }, 3200);
+      return;
+    }
+    myPickArmId = '';
+    if (myPickArmTimer) clearTimeout(myPickArmTimer);
+    var n = L.myPickRemove(store, id);
+    myPickRender();
+    if (n) ptToast('추천을 지웠어요', '다시 추가할 수 있어요');
+  }
+  if ($('#myPickOpen')){
+    $('#myPickOpen').addEventListener('click', function(){
+      var f = $('#myPickForm');
+      if (f && f.hidden) myPickOpenForm({ kind: 'video' });
+      else myPickCloseForm();
+    });
+  }
+  if ($('#myPickKinds')){
+    $$('#myPickKinds [data-mpkind]').forEach(function(b){
+      b.addEventListener('click', function(){ myPickSetKind(b.getAttribute('data-mpkind')); });
+    });
+  }
+  if ($('#myPickForm')) $('#myPickForm').addEventListener('submit', myPickSubmit);
+  if ($('#myPickCancel')) $('#myPickCancel').addEventListener('click', myPickCloseForm);
+  if ($('#myPickList')){
+    $('#myPickList').addEventListener('click', function(e){
+      var t = e.target;
+      var btn = t && t.closest ? t.closest('[data-mpdel]') : null;
+      if (btn) myPickDelete(btn.getAttribute('data-mpdel'));
+    });
+  }
+
+  /* ---------- 🙋 나도 추천하기 (제보 폼 연결) ---------- */
+  var recoFormUrl = L.RECO_FORM_URL || '';
+  function recoApplyForm(){
+    var a = $('#recoFormLink'), note = $('#recoShareNote'), alt = $('#recoFormSave'), prep = $('#recoFormPrep');
+    if (!a) return;
+    if (recoFormUrl){
+      a.setAttribute('href', recoFormUrl);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.classList.remove('is-prep');
+      a.textContent = '🙋 제보 양식 열기 (구글 폼)';
+      a.removeAttribute('role');
+      if (note) note.textContent = '제보 양식은 새 창에서 열립니다. 내 보관함에 먼저 저장해 두고 나중에 보내도 돼요.';
+      if (alt) alt.hidden = false;
+      if (prep) prep.hidden = true;
+    } else {
+      a.setAttribute('href', '#');
+      a.removeAttribute('target');
+      a.setAttribute('rel', 'noopener');
+      a.classList.add('is-prep');
+      a.textContent = '🙋 제보 양식 준비 중 · 먼저 내 보관함에 저장';
+      if (note) note.textContent = '제보 양식은 아직 준비 중이에요. 아래에서 복사해 전달하거나 내 보관함에 먼저 저장할 수 있어요.';
+      if (alt) alt.hidden = true;
+    }
+  }
+  function recoPrepText(){
+    var t = $('#recoPrepText');
+    return t ? t.value : '';
+  }
+  function recoPrepOpen(prefill){
+    var p = $('#recoFormPrep'), t = $('#recoPrepText'), msg = $('#recoPrepMsg');
+    if (!p) return;
+    p.hidden = false;
+    if (t){
+      t.value = L.myPickText({
+        kind: (prefill && prefill.kind) || myPickKindSel,
+        title: (prefill && prefill.title) || ($('#myPickTitle') && $('#myPickTitle').value) || '',
+        url: (prefill && prefill.url) || ($('#myPickUrl') && $('#myPickUrl').value) || '',
+        why: (prefill && prefill.why) || ($('#myPickWhy') && $('#myPickWhy').value) || ''
+      });
+    }
+    if (msg){ msg.textContent = ''; msg.hidden = true; msg.classList.remove('warn'); }
+    try { if (p.scrollIntoView) p.scrollIntoView({ block: 'center' }); } catch (e) {}
+  }
+  if ($('#recoFormLink')){
+    $('#recoFormLink').addEventListener('click', function(e){
+      if (recoFormUrl) return;            /* 폼이 있으면 새 창으로 그대로 연다 */
+      if (e && e.preventDefault) e.preventDefault();
+      recoPrepOpen(null);
+    });
+  }
+  if ($('#recoFormSave')){
+    $('#recoFormSave').addEventListener('click', function(){
+      myPickOpenForm({ kind: myPickKindSel });
+    });
+  }
+  if ($('#recoPrepCopy')){
+    $('#recoPrepCopy').addEventListener('click', function(){
+      var txt = recoPrepText(), done = false;
+      var tmp = document.createElement('textarea');
+      tmp.value = txt; tmp.setAttribute('readonly', '');
+      tmp.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(tmp);
+      try { tmp.select(); tmp.setSelectionRange(0, tmp.value.length); done = document.execCommand('copy'); } catch (e) { done = false; }
+      document.body.removeChild(tmp);
+      var msg = $('#recoPrepMsg');
+      if (msg){
+        msg.hidden = false; msg.classList.toggle('warn', !done);
+        msg.textContent = done ? '복사했어요. 운영자에게 붙여넣어 보내 주세요.' : '복사가 막혔어요. 위 글을 길게 눌러 복사해 주세요.';
+      }
+    });
+  }
+  if ($('#recoPrepSave')){
+    $('#recoPrepSave').addEventListener('click', function(){
+      var t = recoPrepText();
+      var title = ((($('#myPickTitle') && $('#myPickTitle').value) || '').trim());
+      if (!title){
+        var msg = $('#recoPrepMsg');
+        if (msg){ msg.hidden = false; msg.classList.add('warn'); msg.textContent = '제목이 없어요. 내 보관함에 저장에서 제목을 먼저 적어 주세요.'; }
+        myPickOpenForm({ kind: myPickKindSel });
+        return;
+      }
+      var p = L.myPickSave(store, {
+        kind: myPickKindSel, title: title,
+        url: ($('#myPickUrl') && $('#myPickUrl').value) || '',
+        why: ($('#myPickWhy') && $('#myPickWhy').value) || ''
+      });
+      if (p){ myPickRender(); ptToast('보관함에 저장했어요', p.title); }
+      void t;
+    });
+  }
+  myPickRender();
+  recoApplyForm();
 
   /* ---------- SOS ---------- */
   var sos = { endAt: 0, dur: 600, timer: null, tipIdx: -1, away: false };
@@ -8329,6 +8779,53 @@ body.pact-lock{overflow:hidden}
     g.quadraticCurveTo(x - r * .16, y - r * .16, x, y - r);
     g.closePath(); g.fill(); g.restore();
   }
+  /* 오늘부터 1일 — 미니 달력 스티커 (HTML .pcard-stamp 와 같은 모양) */
+  function pactDaySticker(g, cx, cy, w){
+    var h = Math.round(w * 0.985);
+    var barH = Math.round(h * 0.30);
+    var rad = Math.round(w * 0.19);
+    var x = -w / 2, y = -h / 2;
+    g.save();
+    g.translate(cx, cy); g.rotate(-6.5 * Math.PI / 180);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    /* 종이 */
+    g.save(); g.shadowColor = 'rgba(190,110,80,.48)'; g.shadowBlur = 28; g.shadowOffsetY = 13;
+    pactRound(g, x, y, w, h, rad); g.fillStyle = '#FFFDF9'; g.fill(); g.restore();
+    /* 달력 고리 2개 — 스티커 위로 살짝 */
+    var ringW = Math.round(w * .105), ringH = Math.round(h * .135), i, rx;
+    var rings = [x + w * .30, x + w * .70];
+    for (i = 0; i < 2; i++){
+      rx = rings[i];
+      pactRound(g, rx - ringW / 2, y - ringH * .42, ringW, ringH, ringW / 2);
+      g.fillStyle = '#FFFDF9'; g.fill();
+      g.strokeStyle = 'rgba(208,138,113,.62)'; g.lineWidth = 2.2; g.stroke();
+    }
+    /* 상단 코랄 바 */
+    g.save();
+    pactRound(g, x, y, w, h, rad); g.clip();
+    var bg = g.createLinearGradient(0, y, 0, y + barH);
+    bg.addColorStop(0, '#FF9472'); bg.addColorStop(1, '#FF7A59');
+    g.fillStyle = bg; g.fillRect(x, y, w, barH);
+    g.fillStyle = 'rgba(214,92,68,.20)'; g.fillRect(x, y + barH - 2, w, 2);
+    g.restore();
+    /* 테두리 */
+    pactRound(g, x + 1, y + 1, w - 2, h - 2, Math.max(2, rad - 1));
+    g.strokeStyle = 'rgba(226,150,120,.62)'; g.lineWidth = 2.4; g.stroke();
+    /* DAY 1 */
+    g.font = '800 ' + Math.round(h * .115) + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    g.fillStyle = '#FFFFFF';
+    try { if ('letterSpacing' in g) g.letterSpacing = Math.round(w * .030) + 'px'; } catch (e) {}
+    g.fillText('DAY 1', 0, y + barH * .70);
+    try { if ('letterSpacing' in g) g.letterSpacing = '0px'; } catch (e) {}
+    /* 오늘부터 / 1일! */
+    g.font = '400 ' + Math.round(h * .125) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
+    g.fillStyle = '#B4705A';
+    g.fillText('오늘부터', 0, y + barH + Math.round(h * .20));
+    g.font = '400 ' + Math.round(h * .285) + 'px "Jua","Black Han Sans","Pretendard",sans-serif';
+    g.fillStyle = '#E4685A';
+    g.fillText('1일!', 0, y + h - Math.round(h * .075));
+    g.restore();
+  }
   function pactPaintCanvas(g, cv, c){
     var W = 1080, PX = 54, PY = 54, PW = W - 108;
     var CX = PX + 68, CR = PX + PW - 68, MID = W / 2;
@@ -8468,21 +8965,15 @@ body.pact-lock{overflow:hidden}
     for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], MID, vy + i * 48);
     g.textAlign = 'left';
 
-    /* 7-1) 오늘부터 1일! 스탬프 — 상단 오른쪽, 🎉 챌린지 배지 바로 아래 */
-    g.save();
-    g.translate(870, PY + 196); g.rotate(-8 * Math.PI / 180);
-    g.shadowColor = 'rgba(226,104,86,.42)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
-    g.beginPath(); g.arc(0, 0, 72, 0, Math.PI * 2);
-    var sg = g.createRadialGradient(-25, -30, 6, 0, 0, 88);
-    sg.addColorStop(0, '#FFD3A2'); sg.addColorStop(.55, '#F58B70'); sg.addColorStop(1, '#E4685A');
-    g.fillStyle = sg; g.fill();
-    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
-    g.beginPath(); g.arc(0, 0, 60, 0, Math.PI * 2);
-    g.setLineDash([9, 7]); g.strokeStyle = 'rgba(255,255,255,.82)'; g.lineWidth = 2.5; g.stroke(); g.setLineDash([]);
-    g.textAlign = 'center';
-    disp(24, '#FFFAF6'); g.fillText('오늘부터', 0, -9);
-    disp(48, '#FFFFFF'); g.fillText('1일!', 0, 43);
-    g.restore();
+    /* 7-1) 오늘부터 1일! 미니 달력 스티커 — 이름·기간·금주합니다 옆 오른쪽 여백 */
+    disp(118, CORAL);
+    var stGoW = g.measureText('금주합니다!').width;
+    body(36, CORALD, 700);
+    var stDtW = g.measureText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일)').width;
+    var stTextRight = MID + Math.max(stGoW, stDtW) / 2;
+    var stW = Math.max(104, Math.min(138, (CR - 10) - (stTextRight + 15)));
+    var stCx = stTextRight + 15 + stW / 2;
+    pactDaySticker(g, stCx, PY + 480, stW);
     pactSpark(g, PX + PW - 66, PY + PH - 268, 22, '#FFFFFF', .75);
 
     /* 8) 프레임 여백의 손글씨 캡션 */
