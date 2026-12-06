@@ -9390,6 +9390,7 @@ body.story-lock{overflow:hidden}
     if (!url){ pactCopyText(text, '약속 문구'); return; }     // 이미지를 못 만드는 화면
     var name = pactFileName(c);
     var syncFile = pactDataUrlFile(url, name);
+    var copied = pactCopySilent(text);        // 문구는 조용히 클립보드에 (원하면 붙여넣기)
 
     var canFiles = false;
     try {
@@ -9401,13 +9402,13 @@ body.story-lock{overflow:hidden}
       var shown = pactShowPng(url, name);
       var saved = pactDownloadPng(url, name);
       pactSetMsg(shown
-        ? '이 화면에서는 카톡으로 카드 이미지를 바로 못 보내요. 카드 이미지를 저장했으니 카톡 대화창에서 사진을 골라 보내 주세요.'
+        ? '이 화면에서는 카톡으로 카드 이미지를 바로 못 보내요. 카드 이미지를 저장했으니 카톡 대화창에서 사진을 골라 보내 주세요.' + (copied ? ' 약속 문구도 복사해 두었어요.' : '')
         : '이 화면에서는 카드 이미지를 보낼 수 없어요. 문구 복사로 보내 주세요.', !shown);
       if (saved || shown) ptToast('약속카드 이미지 준비', '카톡에서 사진을 골라 보내 주세요');
       else pactCopyText(text, '약속 문구');
     };
     var done = function(){
-      pactSetMsg('약속카드 이미지를 공유창에 올렸어요. 카카오톡을 골라 보내면 카드가 사진으로 전해져요.', false);
+      pactSetMsg('약속카드 이미지를 공유창에 올렸어요. 카카오톡을 골라 보내면 카드가 사진으로 전해져요.' + (copied ? ' 약속 문구도 복사해 두었어요.' : ''), false);
       ptToast('카톡 이미지 공유', '공유창에서 카카오톡을 골라 주세요');
     };
     var send = function(file){
@@ -9427,7 +9428,6 @@ body.story-lock{overflow:hidden}
     };
 
     if (!canFiles){ fallback(); return; }
-    pactCopySilent(text);
     if (typeof cv.toBlob === 'function'){
       try {
         cv.toBlob(function(blob){
