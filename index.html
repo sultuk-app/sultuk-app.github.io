@@ -8524,7 +8524,7 @@ body.pact-lock{overflow:hidden}
   }
   function pactNameSize(name){
     var n = String(name || '○○').replace(/\s+/g, ' ').trim().length;
-    if (n >= 8) return ' small';   // 12자까지: 우상단 스탬프와 겹치지 않게 작게
+    if (n >= 8) return ' small';   // 12자까지: 이름이 길어도 기간·금주합니다 줄과 겹치지 않게 작게
     if (n >= 5) return ' mid';
     return '';
   }
