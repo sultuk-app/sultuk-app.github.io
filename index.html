@@ -8175,11 +8175,11 @@ body.pact-lock{overflow:hidden}
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
 
     /* 7) 각오 한마디 + 스탬프 */
-    var vy = by + bh + 54;
-    hand(42, '#6A5D74');
+    var vy = by + bh + 64;
+    hand(46, '#6A5D74');
     var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 600);
     if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
-    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], CX, vy + i * 46);
+    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], CX, vy + i * 48);
 
     g.save();
     g.translate(868, PY + 946); g.rotate(-8 * Math.PI / 180);
