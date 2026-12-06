@@ -2477,40 +2477,73 @@ body.pact-lock{overflow:hidden}
 .pnote{margin-top:6px;font-family:var(--font-mono);font-size:10px;color:var(--faint);letter-spacing:.02em}
 
 .pactprev{margin-top:15px}
-.pcard{position:relative;overflow:hidden;border-radius:18px;padding:15px 15px 13px;
-  border:1px solid rgba(240,162,46,.45);
+/* 금주 약속카드 — 수집하고 싶은 포토카드: 크림 프레임 + 파스텔 포스터 + 스티커 */
+.pcard{position:relative;border-radius:26px;padding:9px 9px 0;
+  background:linear-gradient(172deg,#FFFEFA 0%,#FFF8EE 54%,#FFF1E6 100%);
+  border:1px solid rgba(255,203,168,.62);
+  box-shadow:0 24px 46px -30px rgba(206,132,102,.8), 0 2px 8px -4px rgba(130,90,70,.16)}
+.pcard-issue{display:none}
+.pc-poster{position:relative;overflow:hidden;border-radius:19px;padding:13px 13px 12px;
   background:
-    radial-gradient(90% 70% at 92% 4%, rgba(248,190,80,.32), transparent 62%),
-    radial-gradient(80% 60% at 0% 100%, rgba(44,184,148,.16), transparent 60%),
-    linear-gradient(180deg,#FFFCF3 0%,#FFFFFF 55%,#FFF8E8 100%);
-  box-shadow:0 18px 36px -30px rgba(168,82,10,.6)}
-.pcard::before{content:"";position:absolute;inset:7px;border-radius:12px;border:1px dashed rgba(240,162,46,.42);pointer-events:none}
-.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
-.pcard-eb{font-family:var(--font-mono);font-size:8px;letter-spacing:.2em;color:var(--amber-2);font-weight:600}
-.pcard-cert{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.04em;color:var(--faint)}
-.pcard-title{margin-top:8px;font-family:var(--font-head);font-size:19px;font-weight:400;color:var(--ink);line-height:1.2;position:relative;z-index:1}
-.pcard-title em{display:block;margin-top:2px;font-style:normal;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.24em;color:var(--mint-2);font-weight:500}
-.pcard-issue{margin-top:3px;font-family:var(--font-mono);font-size:9px;color:var(--faint);letter-spacing:.02em;position:relative;z-index:1}
-.pcard-hr{height:1px;margin:10px 0 9px;background:linear-gradient(90deg,rgba(240,162,46,.5),rgba(240,162,46,0));position:relative;z-index:1}
-.pcard-decl{font-size:12px;line-height:1.65;color:var(--ink-2);word-break:keep-all;position:relative;z-index:1}
-.pcard-decl .pname{color:var(--ink);font-weight:700;border-bottom:1.5px solid rgba(240,162,46,.5)}
-.pcard-decl b{display:block;margin-top:2px;font-family:var(--font-head);font-size:20px;font-weight:400;color:var(--amber-deep);letter-spacing:.01em;line-height:1.2}
-.pcard-clause{margin-top:9px;padding:9px 10px;border-radius:11px;border:1px dashed rgba(44,184,148,.45);
-  background:rgba(44,184,148,.07);font-size:11px;line-height:1.55;color:var(--ink-2);word-break:keep-all;position:relative;z-index:1}
-.pcard-clause b{color:var(--mint-2)}
-.pcard-body{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative;z-index:1}
-.pcard-vow{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+    radial-gradient(86% 50% at 104% -6%, rgba(255,192,154,.95) 0%, rgba(255,214,186,0) 64%),
+    radial-gradient(80% 44% at -8% 106%, rgba(150,232,204,.9) 0%, rgba(196,246,226,0) 68%),
+    radial-gradient(56% 24% at 48% 112%, rgba(255,232,160,.62) 0%, rgba(255,240,196,0) 72%),
+    linear-gradient(166deg,#E8F5FF 0%,#FDF8F0 40%,#FFF0E5 66%,#EBFBF4 100%)}
+.pc-poster::after{content:"";position:absolute;inset:0;border-radius:19px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:none;z-index:2}
+.pc-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.pc-blob.c1{width:106px;height:106px;right:-32px;top:-36px;background:radial-gradient(circle at 38% 38%,#FFDCC6,#FFEEDF 72%,rgba(255,238,223,0))}
+.pc-blob.c2{width:124px;height:124px;left:-48px;top:44%;background:radial-gradient(circle at 56% 44%,#CBF0E0,#EDFBF5 72%,rgba(237,251,245,0));opacity:.95}
+.pc-blob.c3{width:76px;height:76px;right:2px;bottom:-32px;background:radial-gradient(circle at 46% 46%,#FFE7A4,#FFF7DC 72%,rgba(255,247,220,0))}
+.pc-spk{position:absolute;z-index:0;pointer-events:none;background:#FFFFFF;opacity:.85;
+  clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%)}
+.pc-spk.s1{width:16px;height:16px;right:16px;top:52px}
+.pc-spk.s2{width:9px;height:9px;right:30px;top:66px;opacity:.65}
+.pc-spk.s3{width:11px;height:11px;left:14px;bottom:66px;opacity:.55}
+.pc-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pc-eb{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(255,186,146,.6);
+  font-family:var(--font-body);font-size:7.5px;font-weight:800;letter-spacing:.07em;color:#BE6530;white-space:nowrap}
+.pc-chal{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+  font-family:var(--font-body);font-size:7.5px;font-weight:800;color:#CF6047;white-space:nowrap}
+.pc-title{position:relative;z-index:1;margin-top:9px;display:flex;align-items:center;gap:4px;
+  font-family:"Jua","Black Han Sans",var(--font-head);font-size:22px;font-weight:400;color:#3B3348;line-height:1.15;letter-spacing:-.01em}
+.pc-title i{font-style:normal;font-size:17px;line-height:1}
+.pcard-decl{position:relative;z-index:1;margin:10px 0 0;text-align:center;font-size:11px;line-height:1.5;color:#5F5364;word-break:keep-all}
+.pcard-decl .pname{font-family:"Jua","Black Han Sans",var(--font-head);font-size:27px;font-weight:400;color:#3B3348;letter-spacing:-.01em}
+.pcard-decl .pnm{font-size:11px;font-weight:700;color:#8B7E92}
+.pcard-decl .pdts{display:block;margin-top:1px;font-family:var(--font-body);font-size:10px;font-weight:700;color:#C85D45;letter-spacing:.01em}
+.pcard-decl .pdts em{font-style:normal;color:#B4553F}
+.pcard-decl b{display:block;margin-top:2px;font-family:"Jua","Black Han Sans",var(--font-head);font-size:25px;font-weight:400;color:#E4685A;line-height:1.1;letter-spacing:.005em}
+.pcard-bub{position:relative;z-index:1;margin-top:13px}
+.pcard-bubtag{position:absolute;left:11px;top:-8px;z-index:2;padding:2px 8px;border-radius:999px;
+  background:#FFE2CF;color:#BE5A3C;font-size:8px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 3px 8px -6px rgba(190,90,60,.9)}
+.pcard-clause{position:relative;margin:0;padding:13px 44px 11px 11px;border-radius:15px 15px 15px 5px;
+  background:linear-gradient(180deg,#FFFBF5 0%,#FFEEE1 100%);
+  box-shadow:0 12px 22px -18px rgba(190,120,90,.9);
+  font-size:10.5px;line-height:1.55;font-weight:600;color:#635255;word-break:keep-all}
+.pcard-clause b{color:#E0644A;font-weight:800}
+.pcard-bubemo{position:absolute;right:13px;bottom:7px;z-index:2;font-size:23px;line-height:1;
+  transform:rotate(-8deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(160,100,80,.28))}
+.pcard-body{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:12px}
+.pcard-vow{flex:1 1 auto;min-width:0;font-family:"Gaegu","Nanum Pen",var(--font-body);font-size:14.5px;line-height:1.4;color:#6A5D74;word-break:keep-all}
 .pcard-vow::before{content:"\201C"}
 .pcard-vow::after{content:"\201D"}
-.pcard-stamp{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-content:center;gap:0;
-  text-align:center;transform:rotate(-9deg);border:2px solid rgba(224,106,68,.62);
-  box-shadow:inset 0 0 0 3px rgba(224,106,68,.14);color:#B04A2C;font-family:var(--font-head);line-height:1.05}
-.pcard-stamp b{font-size:9px;font-weight:400;letter-spacing:.02em;display:block}
-.pcard-stamp span{font-size:14.5px;display:block}
-.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;
-  padding-top:9px;border-top:1px solid rgba(240,162,46,.22);font-family:var(--font-mono);
-  font-size:8px;letter-spacing:.06em;color:var(--faint);position:relative;z-index:1}
-.pcard-foot em{font-style:normal;color:var(--amber-2)}
+.pcard-stamp{position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;
+  text-align:center;transform:rotate(-8deg);color:#fff;line-height:1.02;
+  background:radial-gradient(circle at 34% 28%,#FFD3A2 0%,#F58B70 55%,#E4685A 100%);
+  box-shadow:0 10px 20px -10px rgba(226,104,86,.9), inset 0 -2px 6px -3px rgba(150,50,40,.45);
+  font-family:"Jua","Black Han Sans",var(--font-head)}
+.pcard-stamp::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.78)}
+.pcard-stamp b{position:relative;display:block;font-size:8.5px;font-weight:400;letter-spacing:.03em}
+.pcard-stamp span{position:relative;display:block;font-size:16px}
+.pcard-stamp span::after{content:"!"}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 5px 9px}
+.pc-cap{display:flex;align-items:baseline;gap:1px;font-family:"Gaegu","Nanum Pen",var(--font-body);
+  font-size:12.5px;color:#B9897A;letter-spacing:.005em;min-width:0}
+.pc-cap em{font-style:normal;color:#C4785A}
+.pcard-cert{font-family:var(--font-mono);font-size:6px;letter-spacing:.04em;color:#C6B2A8;white-space:nowrap;flex:none}
 
 .pactacts{margin-top:13px;display:flex;flex-direction:column;gap:7px}
 .pactbtn{display:block;width:100%;padding:12px;border-radius:14px;font-size:12.5px;font-weight:700;
@@ -3813,7 +3846,7 @@ body.pact-lock{overflow:hidden}
 <div class="pactwrap" id="pactWrap" aria-hidden="true">
   <div class="pactsheet" role="dialog" aria-modal="true" aria-labelledby="pactTitle">
     <div class="pacthead">
-      <span class="eb">WITNESS PLEDGE · 금주 약속카드</span>
+      <span class="eb">💌 가족·친구에게 보내는 약속</span>
       <button id="pactClose" type="button" aria-label="닫기">✕</button>
     </div>
     <h2 id="pactTitle">🤝 금주 약속카드</h2>
@@ -3852,20 +3885,34 @@ body.pact-lock{overflow:hidden}
 
     <div class="pactprev">
       <div class="pcard" id="pactCard">
-        <div class="pcard-top">
-          <span class="pcard-eb">TIME OWNER · 365</span>
+        <div class="pc-poster">
+          <span class="pc-blob c1" aria-hidden="true"></span>
+          <span class="pc-blob c2" aria-hidden="true"></span>
+          <span class="pc-blob c3" aria-hidden="true"></span>
+          <span class="pc-spk s1" aria-hidden="true"></span>
+          <span class="pc-spk s2" aria-hidden="true"></span>
+          <span class="pc-spk s3" aria-hidden="true"></span>
+          <div class="pc-top">
+            <span class="pc-eb">☀️ TIME OWNER · 365</span>
+            <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
+          </div>
+          <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
+          <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
+          <div class="pcard-bub">
+            <span class="pcard-bubtag">😵 실패하면</span>
+            <p class="pcard-clause" id="pactCardClause">한 잔이라도 마시면 <b>와이프</b> 님께 <b>치킨</b> 쏩니다</p>
+            <span class="pcard-bubemo" id="pactCardEmo" aria-hidden="true">🍗</span>
+          </div>
+          <div class="pcard-body">
+            <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
+            <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
+          </div>
+        </div>
+        <div class="pc-foot">
+          <span class="pc-cap"><em>타임오너</em> · timeowners.github.io</span>
           <span class="pcard-cert" id="pactCardCert">NO. TO-000000-0000</span>
         </div>
-        <div class="pcard-title">금주 약속카드<em>WITNESS PLEDGE</em></div>
-        <div class="pcard-issue" id="pactCardIssued">2026.12.06 발급</div>
-        <div class="pcard-hr" aria-hidden="true"></div>
-        <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> 님은<br>2026.12.06 – 2026.12.12 (7일) 동안<b>금주합니다!</b></p>
-        <p class="pcard-clause" id="pactCardClause">한 잔이라도 마시면 <b>와이프</b> 님께 <b>치킨</b> 쏩니다</p>
-        <div class="pcard-body">
-          <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
-          <div class="pcard-stamp" aria-label="오늘부터 1일 도장"><b>오늘부터</b><span>1일</span></div>
-        </div>
-        <div class="pcard-foot"><span>타임오너 · 365 금주</span><span>https://timeowners.github.io/</span></div>
+        <span class="pcard-issue" id="pactCardIssued">2026.12.06 발급</span>
       </div>
     </div>
 
@@ -7744,15 +7791,26 @@ body.pact-lock{overflow:hidden}
     if (c.id) return c.id;
     return 'TO-' + String(c.issued).slice(2).replace(/-/g, '') + '-••••';
   }
+  function pactForfeitEmoji(c){
+    var t = String(c.forfeit || '') + ' ' + String(c.witness || '');
+    if (/치킨|닭|고기|피자|삼겹/.test(t)) return '🍗';
+    if (/커피|카페|라때/.test(t)) return '☕️';
+    if (/집안일|청소|설거지|빨래|요리/.test(t)) return '🧹';
+    if (/원|돈|만원|용돈/.test(t)) return '💸';
+    if (/노래|춤|영상|사진/.test(t)) return '🎤';
+    return '😅';
+  }
   function pactPaintCard(c){
     var cert = pactEl('pactCardCert');
     if (cert) cert.textContent = 'NO. ' + pactCertLabel(c);
     var iss = pactEl('pactCardIssued');
     if (iss) iss.textContent = L.dotDate(c.issued) + ' 발급';
+    var chal = pactEl('pactCardChal');
+    if (chal) chal.textContent = '🎉 ' + c.days + '일 금주 챌린지';
     var decl = pactEl('pactCardDecl');
     if (decl){
-      decl.innerHTML = '<span class="pname">' + esc(c.challenger || '○○') + '</span> 님은<br>'
-        + L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일) 동안'
+      decl.innerHTML = '<span class="pname">' + esc(c.challenger || '○○') + '</span> <span class="pnm">님은</span>'
+        + '<span class="pdts">' + L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' <em>(' + c.days + '일)</em></span>'
         + '<b>금주합니다!</b>';
     }
     var parts = L.pactForfeitParts(c);
@@ -7761,6 +7819,8 @@ body.pact-lock{overflow:hidden}
       clause.innerHTML = '한 잔이라도 마시면 <b>' + esc(L.pactWitness(c)) + '</b> 님께 <b>'
         + esc(parts.obj) + '</b> ' + parts.verb;
     }
+    var bemo = pactEl('pactCardEmo');
+    if (bemo) bemo.textContent = pactForfeitEmoji(c);
     var vow = pactEl('pactCardVow');
     if (vow) vow.textContent = c.vow;
     var note = pactEl('pactPeriodNote');
@@ -7948,100 +8008,202 @@ body.pact-lock{overflow:hidden}
     g.closePath();
   }
   function pactWrapLines(g, text, maxW){
-    var chars = String(text == null ? '' : text).split(''), out = [], line = '';
-    for (var i = 0; i < chars.length; i++){
-      var t = line + chars[i];
-      if (line && g.measureText(t).width > maxW){ out.push(line); line = chars[i]; }
-      else line = t;
+    var s = String(text == null ? '' : text);
+    var words = s.split(/(\s+)/), out = [], line = '', i, j, t;
+    for (i = 0; i < words.length; i++){
+      var w = words[i];
+      if (w === '') continue;
+      if (!line && /^\s+$/.test(w)) continue;
+      t = line + w;
+      if (line && g.measureText(t).width > maxW){
+        if (/^\s+$/.test(w)){ out.push(line.replace(/\s+$/, '')); line = ''; continue; }
+        out.push(line.replace(/\s+$/, '')); line = w.replace(/^\s+/, '');
+      } else {
+        line = t;
+      }
+      while (line.length > 1 && g.measureText(line).width > maxW){
+        j = line.length - 1;
+        while (j > 1 && g.measureText(line.slice(0, j)).width > maxW) j--;
+        out.push(line.slice(0, j)); line = line.slice(j);
+      }
     }
     if (line) out.push(line);
     return out;
   }
+  function pactRR(g, x, y, w, h, r1, r2, r3, r4){
+    r1 = Math.min(r1, w / 2, h / 2); r2 = Math.min(r2, w / 2, h / 2);
+    r3 = Math.min(r3, w / 2, h / 2); r4 = Math.min(r4, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r1, y);
+    g.lineTo(x + w - r2, y); g.quadraticCurveTo(x + w, y, x + w, y + r2);
+    g.lineTo(x + w, y + h - r3); g.quadraticCurveTo(x + w, y + h, x + w - r3, y + h);
+    g.lineTo(x + r4, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r4);
+    g.lineTo(x, y + r1); g.quadraticCurveTo(x, y, x + r1, y);
+    g.closePath();
+  }
+  function pactSpark(g, x, y, r, color, a){
+    g.save(); g.globalAlpha = a; g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(x, y - r);
+    g.quadraticCurveTo(x + r * .16, y - r * .16, x + r, y);
+    g.quadraticCurveTo(x + r * .16, y + r * .16, x, y + r);
+    g.quadraticCurveTo(x - r * .16, y + r * .16, x - r, y);
+    g.quadraticCurveTo(x - r * .16, y - r * .16, x, y - r);
+    g.closePath(); g.fill(); g.restore();
+  }
   function pactPaintCanvas(g, cv, c){
     var W = 1080, H = 1350;
     cv.width = W; cv.height = H;
-    var L0 = 96, R0 = W - 96;
-    var mono = function(size, color, weight){
-      g.font = (weight || 600) + ' ' + size + 'px "JetBrains Mono","Barlow Condensed",monospace';
-      g.fillStyle = color;
-    };
-    var head = function(size, color){
-      g.font = '400 ' + size + 'px "Black Han Sans","Pretendard",sans-serif';
-      g.fillStyle = color;
-    };
-    var body = function(size, color, weight){
-      g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo",sans-serif';
-      g.fillStyle = color;
-    };
+    var PX = 54, PY = 54, PW = W - 108, PH = 1080;
+    var CX = PX + 68, CR = PX + PW - 68, MID = W / 2;
+    var INK = '#3B3348', INK2 = '#5F5364', MUT = '#8B7E92', CORAL = '#E4685A', CORALD = '#C85D45';
+    var disp = function(size, color){ g.font = '400 ' + size + 'px "Jua","Black Han Sans","Pretendard",sans-serif'; g.fillStyle = color; };
+    var body = function(size, color, weight){ g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif'; g.fillStyle = color; };
+    var hand = function(size, color){ g.font = '400 ' + size + 'px "Gaegu","Nanum Pen","Pretendard",cursive'; g.fillStyle = color; };
+    var emo = function(size){ g.font = '400 ' + size + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; };
 
-    var bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#FFFCF2'); bg.addColorStop(.52, '#FFFFFF'); bg.addColorStop(1, '#FFF6E2');
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    /* 1) 크림 프레임 — 포토카드 종이 */
+    var fr = g.createLinearGradient(0, 0, 0, H);
+    fr.addColorStop(0, '#FFFEFA'); fr.addColorStop(.55, '#FFF8EE'); fr.addColorStop(1, '#FFF1E6');
+    g.fillStyle = fr; g.fillRect(0, 0, W, H);
 
-    var sun = g.createRadialGradient(W * .86, H * .09, 10, W * .86, H * .09, 430);
-    sun.addColorStop(0, 'rgba(248,190,80,.55)'); sun.addColorStop(.55, 'rgba(248,190,80,.16)'); sun.addColorStop(1, 'rgba(248,190,80,0)');
-    g.fillStyle = sun; g.fillRect(0, 0, W, H);
+    /* 2) 파스텔 포스터 */
+    g.save();
+    g.shadowColor = 'rgba(196,132,102,.30)'; g.shadowBlur = 40; g.shadowOffsetY = 12;
+    pactRound(g, PX, PY, PW, PH, 44); g.fillStyle = '#FFF9F2'; g.fill();
+    g.restore();
 
-    var mint = g.createRadialGradient(W * .04, H * .97, 10, W * .04, H * .97, 520);
-    mint.addColorStop(0, 'rgba(44,184,148,.18)'); mint.addColorStop(1, 'rgba(44,184,148,0)');
-    g.fillStyle = mint; g.fillRect(0, 0, W, H);
-
-    g.strokeStyle = 'rgba(240,162,46,.55)'; g.lineWidth = 3;
-    pactRound(g, 38, 38, W - 76, H - 76, 26); g.stroke();
-    g.save(); g.setLineDash([12, 9]); g.strokeStyle = 'rgba(240,162,46,.42)'; g.lineWidth = 2;
-    pactRound(g, 60, 60, W - 120, H - 120, 18); g.stroke(); g.restore();
+    g.save();
+    pactRound(g, PX, PY, PW, PH, 44); g.clip();
+    var pgd = g.createLinearGradient(PX, PY, PX, PY + PH);
+    pgd.addColorStop(0, '#E7F5FF'); pgd.addColorStop(.40, '#FDF8F0'); pgd.addColorStop(.66, '#FFF0E4'); pgd.addColorStop(1, '#EAFBF3');
+    g.fillStyle = pgd; g.fillRect(PX, PY, PW, PH);
+    var bl1 = g.createRadialGradient(PX + PW - 40, PY + 30, 20, PX + PW - 40, PY + 30, 480);
+    bl1.addColorStop(0, 'rgba(255,188,148,.95)'); bl1.addColorStop(.55, 'rgba(255,206,176,.55)'); bl1.addColorStop(1, 'rgba(255,214,188,0)');
+    g.fillStyle = bl1; g.fillRect(PX, PY, PW, PH);
+    var bl2 = g.createRadialGradient(PX + 20, PY + PH - 20, 20, PX + 20, PY + PH - 20, 560);
+    bl2.addColorStop(0, 'rgba(148,232,203,.92)'); bl2.addColorStop(.55, 'rgba(180,241,217,.5)'); bl2.addColorStop(1, 'rgba(196,246,226,0)');
+    g.fillStyle = bl2; g.fillRect(PX, PY, PW, PH);
+    var bl3 = g.createRadialGradient(PX + PW * .68, PY + PH + 10, 10, PX + PW * .68, PY + PH + 10, 380);
+    bl3.addColorStop(0, 'rgba(255,229,155,.7)'); bl3.addColorStop(1, 'rgba(255,240,196,0)');
+    g.fillStyle = bl3; g.fillRect(PX, PY, PW, PH);
+    pactSpark(g, PX + PW - 168, PY + 132, 26, '#FFFFFF', .9);
+    pactSpark(g, PX + PW - 130, PY + 132, 12, '#FFFFFF', .7);
+    pactSpark(g, PX + 96, PY + 316, 15, '#FFFFFF', .55);
+    pactSpark(g, PX + PW - 96, PY + PH - 250, 18, '#FFFFFF', .55);
+    g.restore();
+    g.save(); pactRound(g, PX, PY, PW, PH, 44); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; g.stroke(); g.restore();
 
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-    mono(26, '#A8520A', 700); g.fillText('TIME OWNER · 365', L0, 150);
-    g.textAlign = 'right';
-    mono(24, '#68798D', 500); g.fillText('NO. ' + (c.id || '발급 예정'), R0, 150);
+
+    /* 3) 상단 스티커 알약 */
+    var pillY = PY + 44, pillH = 62;
+    body(26, '#BE6530', 800);
+    var ebW = g.measureText('TIME OWNER · 365').width;
+    var ebX = CX - 26, ebWp = ebW + 106;
+    g.save(); g.shadowColor = 'rgba(198,138,102,.20)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.88)'; g.fill(); g.restore();
+    pactRound(g, ebX, pillY, ebWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,186,146,.75)'; g.lineWidth = 2; g.stroke();
+    emo(30); g.fillStyle = '#000'; g.fillText('☀️', ebX + 22, pillY + 43);
+    body(26, '#BE6530', 800); g.fillText('TIME OWNER · 365', ebX + 62, pillY + 41);
+
+    var chTxt = c.days + '일 금주 챌린지';
+    body(26, '#CF6047', 800);
+    var chWp = g.measureText(chTxt).width + 104, chX = CR + 26 - chWp;
+    g.save(); g.shadowColor = 'rgba(198,138,102,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
+    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); g.restore();
+    pactRound(g, chX, pillY, chWp, pillH, pillH / 2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 2; g.stroke();
+    emo(28); g.fillStyle = '#000'; g.fillText('🎉', chX + 20, pillY + 42);
+    body(26, '#CF6047', 800); g.fillText(chTxt, chX + 58, pillY + 41);
+
+    /* 4) 제목 */
+    emo(64); g.fillStyle = '#000'; g.fillText('🤝', CX - 4, PY + 228);
+    disp(78, INK); g.fillText('금주 약속카드', CX + 84, PY + 234);
+
+    /* 5) 가운데 — 이름 · 기간 · 금주합니다! */
+    var nameTxt = c.challenger || '○○';
+    var nSize = 116;
+    disp(nSize, INK);
+    var nameW = g.measureText(nameTxt).width;
+    if (nameW > 690){
+      nSize = Math.max(54, Math.floor(nSize * 690 / nameW));
+      disp(nSize, INK); nameW = g.measureText(nameTxt).width;
+    }
+    body(44, MUT, 700);
+    var sufW = g.measureText(' 님은').width;
+    var startX = MID - (nameW + sufW) / 2;
+    disp(nSize, INK); g.fillText(nameTxt, startX, PY + 364);
+    body(44, MUT, 700); g.fillText(' 님은', startX + nameW, PY + 364);
+
+    g.textAlign = 'center';
+    body(36, CORALD, 700);
+    g.fillText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end) + ' (' + c.days + '일)', MID, PY + 426);
+    disp(118, CORAL);
+    g.fillText('금주합니다!', MID, PY + 542);
+
+    /* 6) 말풍선 스티커 — 실패하면 */
+    var bx = CX, bw = CR - CX, by = PY + 592;
+    var parts = L.pactForfeitParts(c);
+    body(46, INK2, 800);
+    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, bw - 200);
+    if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
+    var bh = 186 + (lines.length - 1) * 58;
+    g.save(); g.shadowColor = 'rgba(196,120,90,.28)'; g.shadowBlur = 28; g.shadowOffsetY = 10;
+    pactRR(g, bx, by, bw, bh, 42, 42, 42, 12);
+    var bgg = g.createLinearGradient(bx, by, bx, by + bh);
+    bgg.addColorStop(0, '#FFFBF5'); bgg.addColorStop(1, '#FFEEE1');
+    g.fillStyle = bgg; g.fill(); g.restore();
 
     g.textAlign = 'left';
-    head(74, '#1E293B'); g.fillText('금주 약속카드', L0, 258);
-    mono(22, '#0A7A61', 600); g.fillText('W I T N E S S   P L E D G E', L0, 304);
-    mono(24, '#68798D', 500); g.fillText(L.dotDate(c.issued) + ' 발급', L0, 352);
+    body(26, '#BE5A3C', 800);
+    var tagTxt = '실패하면', tagW = g.measureText(tagTxt).width + 100;
+    g.save(); g.shadowColor = 'rgba(190,90,60,.25)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
+    pactRound(g, bx + 34, by - 24, tagW, 48, 24); g.fillStyle = '#FFE2CF'; g.fill(); g.restore();
+    emo(26); g.fillStyle = '#000'; g.fillText('😵', bx + 50, by + 4);
+    body(26, '#BE5A3C', 800); g.fillText(tagTxt, bx + 34 + 58, by + 2);
 
-    var hr = g.createLinearGradient(L0, 0, R0, 0);
-    hr.addColorStop(0, 'rgba(240,162,46,.6)'); hr.addColorStop(1, 'rgba(240,162,46,0)');
-    g.fillStyle = hr; g.fillRect(L0, 388, R0 - L0, 2);
+    body(32, '#7A6668', 600);
+    g.fillText('한 잔이라도 마시면', bx + 46, by + 86);
+    body(46, INK2, 800);
+    for (var i = 0; i < lines.length; i++) g.fillText(lines[i], bx + 46, by + 152 + i * 58);
 
-    body(46, '#334155', 600); g.fillText((c.challenger || '○○') + ' 님은', L0, 468);
-    mono(34, '#A8520A', 700); g.fillText(L.dotDate(c.start) + ' – ' + L.dotDate(c.end), L0, 534);
-    body(32, '#55647A', 500); g.fillText('(' + c.days + '일) 동안', L0, 586);
-    head(82, '#8A4008'); g.fillText('금주합니다!', L0, 682);
-
-    var bx = L0, by = 742, bw = R0 - L0, bh = 178;
     g.save();
-    pactRound(g, bx, by, bw, bh, 22);
-    g.fillStyle = 'rgba(44,184,148,.08)'; g.fill();
-    g.setLineDash([10, 8]); g.lineWidth = 2; g.strokeStyle = 'rgba(44,184,148,.55)'; g.stroke();
+    g.translate(CR - 84, by + bh / 2 + 10); g.rotate(-8 * Math.PI / 180);
+    emo(72); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000';
+    g.fillText(pactForfeitEmoji(c), 0, 0);
     g.restore();
-    body(30, '#55647A', 500); g.fillText('한 잔이라도 마시면', bx + 34, by + 58);
-    var parts = L.pactForfeitParts(c);
-    body(40, '#1E293B', 700);
-    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, bw - 68);
-    if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
-    for (var i = 0; i < lines.length; i++) g.fillText(lines[i], bx + 34, by + 116 + i * 48);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
 
-    body(32, '#55647A', 400);
-    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 540);
+    /* 7) 각오 한마디 + 스탬프 */
+    var vy = by + bh + 54;
+    hand(42, '#6A5D74');
+    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 600);
     if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
-    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], L0, 992 + i * 44);
+    for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], CX, vy + i * 46);
 
     g.save();
-    g.translate(852, 1078); g.rotate(-9 * Math.PI / 180);
-    g.beginPath(); g.arc(0, 0, 100, 0, Math.PI * 2);
-    g.strokeStyle = 'rgba(224,106,68,.72)'; g.lineWidth = 6; g.stroke();
+    g.translate(868, PY + 946); g.rotate(-8 * Math.PI / 180);
+    g.shadowColor = 'rgba(226,104,86,.45)'; g.shadowBlur = 26; g.shadowOffsetY = 10;
+    g.beginPath(); g.arc(0, 0, 102, 0, Math.PI * 2);
+    var sg = g.createRadialGradient(-36, -42, 8, 0, 0, 122);
+    sg.addColorStop(0, '#FFD3A2'); sg.addColorStop(.55, '#F58B70'); sg.addColorStop(1, '#E4685A');
+    g.fillStyle = sg; g.fill();
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
     g.beginPath(); g.arc(0, 0, 86, 0, Math.PI * 2);
-    g.strokeStyle = 'rgba(224,106,68,.45)'; g.lineWidth = 2; g.stroke();
+    g.setLineDash([13, 9]); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.stroke(); g.setLineDash([]);
     g.textAlign = 'center';
-    head(30, '#B04A2C'); g.fillText('오늘부터', 0, -8);
-    head(56, '#B04A2C'); g.fillText('1일', 0, 60);
+    disp(32, '#FFFAF6'); g.fillText('오늘부터', 0, -12);
+    disp(64, '#FFFFFF'); g.fillText('1일!', 0, 60);
     g.restore();
+    pactSpark(g, PX + PW - 66, PY + PH - 268, 22, '#FFFFFF', .75);
 
-    g.fillStyle = 'rgba(240,162,46,.4)'; g.fillRect(L0, 1206, R0 - L0, 2);
-    g.textAlign = 'left'; mono(24, '#8A4008', 700); g.fillText('타임오너 · 365 금주', L0, 1262);
-    g.textAlign = 'right'; mono(23, '#55647A', 500); g.fillText('https://timeowners.github.io/', R0, 1262);
+    /* 8) 프레임 여백의 손글씨 캡션 */
+    g.textAlign = 'center';
+    hand(44, '#B9897A');
+    g.fillText('타임오너 · timeowners.github.io', W / 2, 1248);
+    g.textAlign = 'right';
+    body(20, '#C6B2A8', 600);
+    g.fillText('NO. ' + (c.id || 'TO-••••••-••••'), W - 88, 1304);
     g.textAlign = 'left';
   }
   function pactDrawImage(c){
