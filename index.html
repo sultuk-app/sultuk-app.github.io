@@ -2524,7 +2524,7 @@ body.pact-lock{overflow:hidden}
   border:1px solid rgba(255,203,168,.62);
   box-shadow:0 24px 46px -30px rgba(206,132,102,.8), 0 2px 8px -4px rgba(130,90,70,.16)}
 .pcard-issue{display:none}
-.pc-poster{position:relative;overflow:hidden;border-radius:19px;padding:13px 13px 12px;
+.pc-poster{position:relative;overflow:hidden;border-radius:19px;padding:13px 13px 10px;
   background:
     radial-gradient(86% 50% at 104% -6%, rgba(255,192,154,.95) 0%, rgba(255,214,186,0) 64%),
     radial-gradient(80% 44% at -8% 106%, rgba(150,232,204,.9) 0%, rgba(196,246,226,0) 68%),
@@ -2582,7 +2582,7 @@ body.pact-lock{overflow:hidden}
 .pcard-stamp b{position:relative;display:block;font-size:6.6px;font-weight:400;letter-spacing:.02em}
 .pcard-stamp span{position:relative;display:block;font-size:12.4px}
 .pcard-stamp span::after{content:"!"}
-.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 5px 9px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 5px 7px}
 .pc-cap{display:flex;align-items:baseline;gap:1px;font-family:"Gaegu","Nanum Pen",var(--font-body);
   font-size:12.5px;color:#B9897A;letter-spacing:.005em;min-width:0}
 .pc-cap em{font-style:normal;color:#C4785A}
@@ -8330,15 +8330,29 @@ body.pact-lock{overflow:hidden}
     g.closePath(); g.fill(); g.restore();
   }
   function pactPaintCanvas(g, cv, c){
-    var W = 1080, H = 1350;
-    cv.width = W; cv.height = H;
-    var PX = 54, PY = 54, PW = W - 108, PH = 1080;
+    var W = 1080, PX = 54, PY = 54, PW = W - 108;
     var CX = PX + 68, CR = PX + PW - 68, MID = W / 2;
     var INK = '#3B3348', INK2 = '#5F5364', MUT = '#8B7E92', CORAL = '#E4685A', CORALD = '#C85D45';
     var disp = function(size, color){ g.font = '400 ' + size + 'px "Jua","Black Han Sans","Pretendard",sans-serif'; g.fillStyle = color; };
     var body = function(size, color, weight){ g.font = (weight || 400) + ' ' + size + 'px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif'; g.fillStyle = color; };
     var hand = function(size, color){ g.font = '400 ' + size + 'px "Gaegu","Nanum Pen","Pretendard",cursive'; g.fillStyle = color; };
     var emo = function(size){ g.font = '400 ' + size + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; };
+
+    /* 0) 내용을 먼저 재서 카드 높이를 정한다 — 포스터 아래 크림 여백을 슬림하게 유지 */
+    var parts = L.pactForfeitParts(c);
+    body(46, INK2, 800);
+    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, (CR - CX) - 200);
+    if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
+    var bh = 186 + (lines.length - 1) * 58;
+    hand(46, '#6A5D74');
+    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 780);
+    if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
+    var Y_BIG = PY + 542, HEAD_H = 46, GAP_A = 74, GAP_V = 74, PAD_B = 70, BAR_H = 116;
+    var vh = 16 + (vowLines.length - 1) * 48;
+    var contentBottom = Y_BIG + HEAD_H + GAP_A + bh + GAP_V + vh + PAD_B;
+    var PH = Math.max(900, Math.min(1210, Math.round((contentBottom - PY) / 2) * 2));
+    var H = PY + PH + BAR_H;
+    cv.width = W; cv.height = H;
 
     /* 1) 크림 프레임 — 포토카드 종이 */
     var fr = g.createLinearGradient(0, 0, 0, H);
@@ -8420,12 +8434,7 @@ body.pact-lock{overflow:hidden}
     g.fillText('금주합니다!', MID, PY + 542);
 
     /* 6) 말풍선 스티커 — 실패하면 */
-    var bx = CX, bw = CR - CX, by = PY + 592;
-    var parts = L.pactForfeitParts(c);
-    body(46, INK2, 800);
-    var lines = pactWrapLines(g, L.pactWitness(c) + ' 님께 ' + parts.obj + ' ' + parts.verb, bw - 200);
-    if (lines.length > 2){ lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…']; }
-    var bh = 186 + (lines.length - 1) * 58;
+    var bx = CX, bw = CR - CX, by = Y_BIG + HEAD_H + GAP_A;
     g.save(); g.shadowColor = 'rgba(196,120,90,.28)'; g.shadowBlur = 28; g.shadowOffsetY = 10;
     pactRR(g, bx, by, bw, bh, 42, 42, 42, 12);
     var bgg = g.createLinearGradient(bx, by, bx, by + bh);
@@ -8453,11 +8462,9 @@ body.pact-lock{overflow:hidden}
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
 
     /* 7) 각오 한마디 — 카드 하단 가운데, 넓게 */
-    var vy = by + bh + 66;
+    var vy = by + bh + GAP_V;
     hand(46, '#6A5D74');
     g.textAlign = 'center';
-    var vowLines = pactWrapLines(g, '\u201C' + c.vow + '\u201D', 780);
-    if (vowLines.length > 3){ vowLines = vowLines.slice(0, 3); vowLines[2] = vowLines[2].replace(/.$/, '\u2026'); }
     for (i = 0; i < vowLines.length; i++) g.fillText(vowLines[i], MID, vy + i * 48);
     g.textAlign = 'left';
 
@@ -8481,10 +8488,10 @@ body.pact-lock{overflow:hidden}
     /* 8) 프레임 여백의 손글씨 캡션 */
     g.textAlign = 'center';
     hand(44, '#B9897A');
-    g.fillText('타임오너 · timeowners.github.io', W / 2, 1248);
+    g.fillText('타임오너 · timeowners.github.io', W / 2, PY + PH + 50);
     g.textAlign = 'right';
     body(20, '#C6B2A8', 600);
-    g.fillText('NO. ' + (c.id || 'TO-••••••-••••'), W - 88, 1304);
+    g.fillText('NO. ' + (c.id || 'TO-••••••-••••'), W - 88, PY + PH + 84);
     g.textAlign = 'left';
   }
   function pactDrawImage(c){
