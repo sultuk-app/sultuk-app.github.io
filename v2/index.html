@@ -6606,7 +6606,7 @@ html[lang="en"] .ko-only{display:none}
  "30일 출석 캘린더": "30-day check-in calendar",
  "2027.01.01 – 01.30 · 하루 도장 1번": "Jan 1 – 30, 2027 · one stamp a day",
  "체험용 30일 완주 미리보기": "Preview a 30-day finish",
- "1월 1일부터 매일 밤 도장이 이 칸에 하나씩 채워져요.": "From Jan 1, one square fills each night.",
+ "매일 밤 도장이 한 칸씩 채워져요.": "One square fills each night.",
  "🎁 30칸을 모두 채우면 인증서가 열려요": "🎁 Fill all 30 squares to open your certificate",
  "아직": "Still",
  "칸이에요. 완주 인증서와 굿즈 신청 화면은 위의": "squares in. The certificate and goods screens are at the",
@@ -7025,7 +7025,7 @@ html[lang="en"] .ko-only{display:none}
  "흔들리면 이 카드": "When I wobble, this card",
  "내 소중한 사람": "someone I love",
  "아직 만든 약속카드가 없어요.": "No pact cards yet.",
- "첫 약속을 남기면 여기에 쌓여요.": "Your first promise will collect here.",
+ "첫 약속을 남기면 여기에 쌓여요.": "Your first pact shows up here.",
  "내 약속카드 저장하기": "Save my pact card",
  "약속카드 삭제": "Delete pact card",
  "✕": "✕",
@@ -7315,6 +7315,16 @@ html[lang="en"] .ko-only{display:none}
  "오늘의 다짐: 9시에 물 한 잔, 10시엔 핸드폰 내려놓기. 술 생각이 오면 “지금은 아니야”라고 말해보려고요.": "Today: a glass of water at nine, phone down at ten, and “not now” said out loud when the thought comes.",
  "도장을 찍으면 그날부터 여기에 쌓여요.": "Stamp a day and it shows up here.",
  "모아서 칭호·꾸미기·AI 코칭으로. 현금 교환·진료비 할인은 없어요.": "Spend on titles, card themes and AI coaching. No cash, no medical bill discounts.",
+ "시제품 · 점수와 패턴 기반 코칭. 정식 앱에서 실시간 AI 상담 연결. 진단·치료가 아닌 생활 습관 코칭입니다.": "Prototype · coaching from your score and patterns. The real app adds live AI counselling. Lifestyle coaching, not diagnosis or treatment.",
+ "체험용 인증서예요. 30칸을 채우면 그대로 열려요.": "A sample certificate — fill 30 squares and this is yours.",
+ "30일을 채웠어요. 문구를 복사해 올려 보세요.": "Thirty days done. Copy the message and share it.",
+ "공유창에 올렸어요. 카카오톡을 고르면 사진으로 전해져요.": "Shared — pick KakaoTalk and it arrives as a photo.",
+ "카드를 만들었어요. 저장이 안 되면 길게 눌러 저장하세요.": "Card made — if it does not save, press and hold to save it.",
+ "아직 없어요.": "Nothing yet.",
+ "기록이 없어요.": "No records yet.",
+ "오늘 한 줄부터.": "Start with one line today.",
+ "몸무게부터 하나씩 남겨보세요.": "Start with a weight.",
+ "노트 한 줄을 남기면 시간 순으로 쌓여요.": "One line of notes and it stacks up here by date.",
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
@@ -9450,7 +9460,7 @@ html[lang="en"] .ko-only{display:none}
     $('#noteCount').textContent = dates.length + '편';
     var box = $('#noteList');
     if (!dates.length){
-      box.innerHTML = '<p class="nempty">아직 쓴 노트가 없어요.<br>오늘 한 줄부터 남겨보세요.</p>';
+      box.innerHTML = '<p class="nempty">아직 없어요.<br>오늘 한 줄부터.</p>';
       return;
     }
     var today = L.todayISO(), html = '';
@@ -9889,7 +9899,7 @@ html[lang="en"] .ko-only{display:none}
   function renderHealthList(keys){
     var box = $('#healthList');
     if (!keys.length){
-      box.innerHTML = '<p class="hempty">아직 건강 기록이 없어요.<br>몸무게부터 숫자 하나씩 남겨보세요.</p>';
+      box.innerHTML = '<p class="hempty">기록이 없어요.<br>몸무게부터 하나씩 남겨보세요.</p>';
       return;
     }
     var html = '', shown = keys.slice(0, 10), i;
@@ -11694,7 +11704,7 @@ html[lang="en"] .ko-only{display:none}
       '</div>';
     h += '<button type="button" class="cxprimary" data-act="chat">🤖 AI 코치에게 1:1로 물어보기</button>';
     h += '<button type="button" class="cx-ghost" data-act="reset">상황 다시 고르기</button>';
-    h += '<div class="cxdis"><b>안내</b><p>현재 시제품에서는 입력하신 점수와 패턴 기반 맞춤 코칭이 제공되며, 정식 앱 출시 시 실시간 AI 상담 모델이 연결됩니다. 의학적 진단·치료를 대신하는 비의료 생활 습관 코칭입니다.</p></div>';
+    h += '<div class="cxdis"><b>안내</b><p>시제품 · 점수와 패턴 기반 코칭. 정식 앱에서 실시간 AI 상담 연결. 진단·치료가 아닌 생활 습관 코칭입니다.</p></div>';
 
     var box = $('#cxStep2');
     if (box) box.innerHTML = h;
@@ -12200,10 +12210,10 @@ html[lang="en"] .ko-only{display:none}
     if (bar) bar.style.width = Math.min(100, shown / NY_DAYS * 100) + '%';
     var hint = $('#nyHint');
     if (hint){
-      if (prev) hint.textContent = '체험용 미리보기로 30칸을 채워 봤어요. 실제 2027년 출석은 ' + real + ' / 30 이에요.';
-      else if (p.phase === 'before') hint.textContent = '1월 1일부터 매일 밤 도장이 이 칸에 하나씩 채워져요.';
-      else if (p.phase === 'during') hint.textContent = '오늘 ' + p.day + '일차예요. 오늘 탭에서 도장을 찍으면 이 칸이 채워져요.';
-      else hint.textContent = '챌린지 기간이 끝났어요. 채운 칸은 그대로 남아 있어요.';
+      if (prev) hint.textContent = '체험용으로 30칸을 채웠어요 · 실제 출석은 ' + real + ' / 30';
+      else if (p.phase === 'before') hint.textContent = '매일 밤 도장이 한 칸씩 채워져요.';
+      else if (p.phase === 'during') hint.textContent = '오늘 ' + p.day + '일차 · 오늘 탭에서 도장을 찍으면 채워져요.';
+      else hint.textContent = '기간이 끝났어요. 채운 칸은 그대로.';
     }
     var prevBtn = $('#nyPrevBtn');
     if (prevBtn){
@@ -12224,8 +12234,8 @@ html[lang="en"] .ko-only{display:none}
     if (tm) tm.textContent = L.formatDur(L.timeSavedMin(NY_DAYS, state.weekly, state.hours));
     var note = $('#nyCertNote');
     if (note) note.textContent = prev
-      ? '체험용 미리보기로 연 인증서예요. 실제 30칸을 채우면 이 화면이 그대로 열려요.'
-      : '30일을 채운 기록으로 인증서가 열렸어요. 문구를 복사해 SNS에 올려 보세요.';
+      ? '체험용 인증서예요. 30칸을 채우면 그대로 열려요.'
+      : '30일을 채웠어요. 문구를 복사해 올려 보세요.';
   }
 
   function nyRenderAll(){ nyRenderBanner(); nyRenderRoad(); nyRenderSheet(); }
@@ -12508,7 +12518,7 @@ html[lang="en"] .ko-only{display:none}
     var box = pactEl('pactMineList');
     if (!box) return;
     if (!list.length){
-      box.innerHTML = '<p class="pactempty">아직 만든 약속카드가 없어요.<br>첫 약속을 남기면 여기에 쌓여요.</p>';
+      box.innerHTML = '<p class="pactempty">아직 없어요.<br>첫 약속을 남기면 여기에 쌓여요.</p>';
       return;
     }
     var html = '', today = L.todayISO();
@@ -12721,7 +12731,7 @@ html[lang="en"] .ko-only{display:none}
       else pactCopyText(text, '약속 문구');
     };
     var done = function(){
-      pactSetMsg('약속카드 이미지를 공유창에 올렸어요. 카카오톡을 골라 보내면 카드가 사진으로 전해져요.' + (copied ? ' 약속 문구도 복사해 두었어요.' : ''), false);
+      pactSetMsg('공유창에 올렸어요. 카카오톡을 고르면 사진으로 전해져요.' + (copied ? ' 약속 문구도 복사해 두었어요.' : ''), false);
       ptToast('카톡 이미지 공유', '공유창에서 카카오톡을 골라 주세요');
     };
     var send = function(file){
@@ -13116,7 +13126,7 @@ html[lang="en"] .ko-only{display:none}
     var name = '술뚝-금주약속카드-' + pactCertLabel(c) + '.png';
     pactShowPng(url, name);
     pactDownloadPng(url, name);
-    pactSetMsg('카드 이미지를 만들었어요. 자동 저장이 안 되면 미리보기 이미지를 길게 눌러 저장해 주세요.', false);
+    pactSetMsg('카드를 만들었어요. 저장이 안 되면 길게 눌러 저장하세요.', false);
   }
   function pactImgClose(){
     var w = pactEl('pactImgWrap');
