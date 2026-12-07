@@ -343,6 +343,8 @@ section.block{margin-top:22px}
   fill:var(--amber);text-transform:uppercase;
 }
 .stampbtn.done{border-style:solid;border-color:var(--amber);transform:rotate(-3deg)}
+.stampbtn.slip{opacity:.72;filter:grayscale(.25)}
+.marks .m.slp{background:rgba(224,106,68,.14);border-color:rgba(224,106,68,.34);color:#A2432A}
 .stampbtn.done .txt b{color:var(--amber-2)}
 .stampbtn.done .txt b{color:var(--amber-deep)}
 .ink{
@@ -3163,6 +3165,57 @@ html[lang="en"] .en-care{display:block}
 .en-only{display:none}
 html[lang="en"] .en-only{display:block}
 html[lang="en"] .ko-only{display:none}
+
+/* ============ 실패 완충 · 노력 지표 ============ */
+.slipcard{
+  position:relative;border:1px solid rgba(44,184,148,.26);border-radius:20px;
+  background:linear-gradient(180deg,rgba(44,184,148,.09),rgba(44,184,148,.02));
+  padding:15px 16px 14px;overflow:hidden;
+}
+.slipcard::after{
+  content:"";position:absolute;right:-46px;bottom:-62px;width:172px;height:172px;border-radius:50%;
+  background:radial-gradient(circle,rgba(44,184,148,.16),transparent 70%);pointer-events:none;
+}
+.sliphead{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sliphead b{display:block;font-family:var(--font-head);font-size:14.5px;font-weight:400;color:var(--mint-2);letter-spacing:.005em}
+.sliphead span{display:block;margin-top:3px;font-size:10.5px;color:var(--faint);line-height:1.55;word-break:keep-all}
+.slipmode{flex:none;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.03em;color:var(--mint-2);background:rgba(44,184,148,.14);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.slipgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.slipstat{border-radius:14px;background:rgba(255,255,255,.76);border:1px solid var(--line);padding:10px 11px 9px;min-width:0}
+.slipstat em{display:block;font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slipstat b{display:flex;align-items:baseline;gap:2px;margin-top:4px;font-family:var(--font-mono);font-size:23px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.slipstat b i{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+.slipstat span{display:block;margin-top:4px;font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slipbar{position:relative;height:6px;border-radius:3px;background:rgba(30,41,59,.10);margin-top:11px;overflow:hidden}
+.slipbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),#6FD3B8);transition:width .55s cubic-bezier(.2,.9,.2,1)}
+.slipmsg{position:relative;margin-top:10px;font-size:11px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+.slipmsg span{display:block;margin-top:4px;font-weight:400;font-size:10.5px;color:var(--muted);line-height:1.55}
+.slipmsg.warm{margin-top:11px;padding:10px 12px;border-radius:12px;background:rgba(240,162,46,.13);color:var(--amber-deep);font-weight:500}
+.slipmsg.warm b{font-weight:700}
+.slipmsg.warm span{color:#8A6A3A}
+.slipacts{position:relative;display:flex;gap:8px;margin-top:11px}
+.slipbtn{flex:1;padding:9px 10px;border:1px solid rgba(44,184,148,.34);border-radius:12px;background:rgba(44,184,148,.10);font-size:11.5px;font-weight:600;color:var(--mint-2)}
+.slipbtn.line{border-style:dashed;background:transparent;color:var(--muted);border-color:var(--line-2)}
+.slipbtn:active{transform:scale(.98)}
+.slipbtn[hidden]{display:none}
+/* 음주 기록 시트 */
+.sliplead{font-size:11.5px;color:var(--muted);line-height:1.65;margin:2px 0 2px;word-break:keep-all}
+.slipfield{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+.slipfield > span{display:block;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.slipin{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;font-size:12.5px;color:var(--ink);font-family:var(--font-body)}
+.slipin:focus{outline:none;border-color:var(--mint)}
+.slipfoot{display:flex;gap:8px;margin-top:16px}
+.slipfoot button{flex:1;padding:12px;border-radius:14px;font-size:13px;font-weight:600}
+.slipgo{background:var(--mint);color:#fff}
+.slipgo:active{transform:scale(.98)}
+.slipcancel{background:var(--panel);border:1px solid var(--line);color:var(--ink-2)}
+.slipnote{margin-top:10px;font-size:10.5px;color:var(--faint);line-height:1.6;word-break:keep-all}
+.slipundo{width:100%;margin-top:9px;padding:10px;border-radius:12px;border:1px dashed var(--line-2);font-size:11.5px;color:var(--muted)}
+.slipundo[hidden]{display:none}
+@media (max-width:359px){
+  .slipstat b{font-size:20px}
+  .sliphead b{font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -3170,6 +3223,9 @@ html[lang="en"] .ko-only{display:none}
 
   <header class="topbar">
     <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M7 3h10M7 21h10M8 3c0 4 2 5.4 4 7 2-1.6 4-3 4-7M8 21c0-4 2-5.4 4-7 2 1.6 4 3 4 7"/>
+      </svg>
       <img class="brandmark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAABlCAMAAADTcTmKAAAAwFBMVEUmkHTw8vHn6+kfd2ANSzvz9fRQoYxjn5DQ3tooo4M4fn6Stqy34+Chsq5pq5qEuKq4185SiXzgq1ar2LlHd2tNiHeKtKmHwbGQwbQBqVVvrKr8zWoAPCzQkTP26poAqqqx0cm2zsdqwapfpl+Qy7t5eXn13qVFfW+lt3K8ehz3968AfwA0aV0A//9PeW5Ug3d8xbL/tP8+hnMA/wB//39/1Kp///+8hjb//wDjypcAAAASZ1EVdFsPWUb7/PwYhmkIl9dwAAAAQHRSTlP+WiP9/p/0p9P+A+kMFG9KY7H9DfPvl0rwAwb+/v7+A6TceAOZAoWf/v4FAroBZW2EA5IBAgYC/AF5AP7+/gv+OGuwNgAACT9JREFUeNrFnGlj4jgShm3JF8Em0MbpbibTA5tk+tg5915siv//r1aHbSRZp83svJ+6EwGPy+W6JBKdPQQw/Qmc/zxFXsxQKQJ/ang5PFj1Qt/p7eBY9RYIXZ5/wXtJ+Feoaz/mN6AX7ZZzFYIg6Ao+Y3whwoOec1T6WZp81uedWXm+yz8jKOFA/23RbgO3T/SAhgp2OJFEoJEnNCDs0CUmPJvIrjaH8vcQ6BLtVeh97EldE+iLVcmFvtdGWtVOdHlCCAVAlzCFxr7QFYFu7dQth241qDJ0iHtU8KhCJ8mTJ3QJsQsap+S9cty2dug4xNIal+b+4RX0nNAth37ygA6wdK0zdJJs/Uz950CXCJr9lDnx9GoXdPtHQFPnaC4a6GRHQjUsg+Y4d4cmzJsGJ1rlqHJTW6AHnHtDH0ozM6GGsoYZ0AqOF3TrCw0HgNzATBJZctkhcBnbI+S1d7T0zwd0rnZ6Ztznr59iQAcIgm7JxWri9ARaTTWvHnEaXtCZuIYu2CVCxsU5smNPoRNcyEpjDXSSaRbZoV8qoMgTM5NKASulBN6QLHM4vHlBM5x9msaSyHVPMuJlraxCVuiHB2I5qCiyJtRpXBLnJPbBP1/eHNCDDXGqwCCkg1YXgQH6r7yNgHqz0yFfnvFFS40/U3MD1B8fHkzQYrToSTkuLe8JdDSBVhYJZcMA/fbwxopsQI+UeD9Fpj8pCp2tKTbhfkS8xTi8PKjQcohj/jA2JKgqST2thVabGxkaKopbbTa7XUOaKQ0x8eQkIX621lJzbrzbbR6pq5xvVjFAV+e/09v6UDFDVQZoe2NbwS8MVwvcP3uUmbiXibrnxrhpdr/e/I9ARxpoGPuaerOpNO7RKpau/qVamqSIn1jjg80x+Zkz26gH8naPahs08emyetxsNnmeEUU7jXtQaLWxlX2avOjRkKr7AIef8SllwYlQXxJH/5TewhNA3Kh5IxtFmj9iE9JwoicZumujTNJqA7XyIJLHwZpFSNFfpH3gieMUW42dNLEErdqwd6Ob6el6GbrrOiw3tp3Y/4/QT6ZUTZGTNWdmTzuK08xm7OQkdDVIA60mbAW6Y1L/m0+SC0GJsRmZmpnHqTOnjtO9ydg04wmW9oBusQjd6dVmgiWi4SlGuba6SJ6f9x/SkZnNyJiLrPU+Quoh/gjdoLEfdGcm7qGRDC2aWiwuqJU/MDPfsijLYAx7r0nrLEsLd9LH0rQ2pdBd54BWMiK1XpZcVCPjrEgHZBCnRtTYcXrKZHOz0oIUDSBDdy7oY0yhu1Boaur0IoQLYmPcrBlyH+XlWRfz7JhkyKZl9r6VwWksX6AH9OtcaGK7fcJwiYWfMc5GYqSZ6/ZlA+Uu1hnPoow8yWZAP82HJlGP4CYXvCfAnJiHZu2AlNVdDJvYm4A3rDpJLoU8xSmt0DcgBzTWQnOvJrgnypv2VSxLnmAeiPYBkIGnxYmgK4Zm0NgEyx3qctFDS6NVFRrYEP5Q0qwx8PbFbFXZBvSHw6Gu+cJ4IKevLA/DfH+oPYQnVenLSYGVkaJGTeOTq1RC3m0IP3x2X3aH6AYuvpTWjwhF6kC6IaL1xPrDqSj68PQorZjOp/FaTC7kA8ep/FCd5HOkvPhvPEoCv39ChypK6KZicdFEqdzYVlDjubJM7nEbA4cGFFt066Ziu6R2i43qTU2rh0xVEM3NxLf/USO3yhKBx7KaPCo/M2haHNyDUlNQjLWKa2Pr7LkBxmPWf8KhW1/odEuak8dgvberpo9KIHTb+kNnf4SiklCHQLchwmmD9XlCr+v1Grl1xaQaq/2h2zYUutPmQafUaxGFr3T+wKDbexNz98ABqBrD60WbZi/otp0NPQ/ZzBwRaGSHbueq49B3tnIP7fsgzrT0nYkDodV9EveVUOi7Iw/QFaDtsXBorSbpk+sVpMRxQgcTj9BjGW9ResTKfkihTvM1ckDPQR6hwQN7so2TOmsyAh05g0QYMU0uHPrMej3g+wOmCl8DbegTxtE98mhoh8sYsWx3hS8gcRpQNHbW9NCFscBv1MGnYeGGt7vMDA12ZuXuKhm5syxdMUWs64rEcx07S00vS78qi/BQq1NTpw4VBaklxPvfnZTORiMFunaeFHHd7K4dzya4Ohb+gEey03Yn9+ONJGio5kILI5VohAZ3LxIfJ9Bx7HoRq6eF81XzoKU5UDT2zP0umrWD3yrQ+Bi75gDM/URoFA6tDq8iodEHfnIS6Kb/79rTgduVD/Q38ibf+BnMmnddi6CnE7dId7Tp4YePOtVa6JL97gdRh4/Gs6ah0NoxoQbaMlaLFfe4HmP9amU2NxfaMNvUQFewMei3PFOgs9d8/O1fbtooE8VZ0OaB7BQaajC3qYp7XFeGbnZrhvaJHo4psgYaAck5V08Z2lnlZJoM3VoPSWiOp7XKFFkHjQKgDdipCfqM4H2+DlTmhK4o9CI726HZnlWYThF2WRp8oS3VUoqkIwmR5H3ufkDRqxvaz9L2atAMXUIVOpN+yjKp6p0L7SphzdAkoK5staxOQnfCdkbmQHtMw6zQ0bxB1thIdeHQUbQIWnNSpA0ctoRCR54yQ9cKdPi88NqFRI/IX77QcyZaV72lV1fLO0Q+1+MF3c0cwumhnzJdXvpgVjYDev7YUO8ewTnrJEWxlRu6WzLp1EKHp6xjGHTIDFkzGuoaTROAEPhsuAkSoNmwIwg6uPfSdy7OFlftXV9XUlILghZP0PnK95tG1nPiHHpMu2HQWRFY9PGjQ3eAXomlQ7QKgk4Dn6BYOua8BHo1GzoiptsGqgS08Kus3D3mQnd4zpbq+6W2LuE3dgp1LnQUrut2KTSCuCg+Sdiz43TnObk/Ln0UEUo/UQnYQdBzdhmWQ8OPn7i+DNgB0PO2cpQPmAv9HdOXJgqBnreX029eL4X+7qYvjfeDOJc4uif0u17Nyjz3GKHnEtPi/U7Q7wR9//2XFIEFGi9A5hFvOfQ3+FEkJnpnt/QS3ntBI/gvZ+X6+vXrv83QpTZOB1/DcXn02L6TtY6N7kFHvZ4NrGvzeiG0ugUZG0e9dDvhmBZLlcZLCyZNf6bUjhJ0aC/nPF85F3rSnpl2AvjUFC1GRov/ygqnFs8IGDeKzsOvl0j5ysN8bNO3+iZfogztQLUbmvB/+HM2/wMUyU+iSKXLQQAAAABJRU5ErkJggg==" alt="술뚝" width="50" height="28">
     </div>
       <button class="pvtop" id="pvTop"><b>미리보기</b> ✕</button>
@@ -3321,6 +3377,34 @@ html[lang="en"] .ko-only{display:none}
           </div>
           <div class="marks" id="marks"></div>
           <div class="markscap"><span>2주 전</span><span>오늘</span></div>
+        </div>
+
+        <div class="slipcard" id="slipCard">
+          <div class="sliphead">
+            <div>
+              <b id="slipHeadTitle">노력은 사라지지 않아요</b>
+              <span id="slipHeadSub">한 번 마셔도 최근 30일 금주율과 총 누적 금주일은 그대로 남아요</span>
+            </div>
+            <span class="slipmode" id="slipModeTag">완전 금주</span>
+          </div>
+          <div class="slipgrid">
+            <div class="slipstat">
+              <em>최근 30일 금주율</em>
+              <b><span id="rate30Num">100</span><i>%</i></b>
+              <span id="rate30Sub">1/1일 성공</span>
+            </div>
+            <div class="slipstat">
+              <em>총 누적 금주일</em>
+              <b><span id="soberTotalNum">1</span><i>일</i></b>
+              <span id="soberTotalSub">연속 1일</span>
+            </div>
+          </div>
+          <div class="slipbar" aria-hidden="true"><i id="rate30Bar" style="width:100%"></i></div>
+          <p class="slipmsg" id="slipMsg">꾸준히 쌓이는 중이에요. 오늘 한 번 더 도장을 찍어볼까요?</p>
+          <div class="slipacts">
+            <button type="button" class="slipbtn" id="slipOpen">오늘 술 마셨다면 · 기록하기</button>
+            <button type="button" class="slipbtn line" id="slipUndo" hidden>오늘 기록 취소</button>
+          </div>
         </div>
       </section>
 
@@ -4904,6 +4988,15 @@ html[lang="en"] .ko-only{display:none}
     <div class="grab"></div>
     <div class="sheethead"><h2>내 기록 설정</h2><button id="sheetClose">닫기</button></div>
 
+    <div class="field">
+      <span>목표</span>
+      <div class="seg" id="segGoal" role="group" aria-label="금주 목표 고르기">
+        <button type="button" data-goal="abstain">완전 금주</button>
+        <button type="button" data-goal="moderate">절주</button>
+      </div>
+    </div>
+    <p class="sheetfoot" id="goalNote" style="padding-top:6px;margin-top:-4px">완전 금주는 한 잔도 마시지 않는 목표, 절주는 정한 만큼만 마시는 목표예요.</p>
+
     <label class="field">
       <span>금주 시작일</span>
       <input type="date" id="inStart">
@@ -5021,6 +5114,33 @@ html[lang="en"] .ko-only{display:none}
   </div>
 </div>
 
+<div class="sheetwrap" id="slipWrap" aria-hidden="true">
+  <div class="sheetback" id="slipBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="오늘 음주 기록">
+    <div class="grab"></div>
+    <div class="sheethead"><h2 id="slipTitle">오늘 음주 기록</h2><button type="button" id="slipClose">닫기</button></div>
+    <p class="sliplead" id="slipLead">사실대로 적어두면 다음 고비를 피할 수 있어요. 적는 것만으로도 기록은 남습니다.</p>
+
+    <div class="slipfield">
+      <span id="slipCauseLab">오늘의 원인 (골라주세요)</span>
+      <div class="moods" id="slipCauses" role="group" aria-label="오늘 음주 원인 고르기"></div>
+    </div>
+
+    <label class="slipfield" for="slipMemo">
+      <span>한 줄 메모 (선택)</span>
+      <input class="slipin" type="text" id="slipMemo" maxlength="120" autocomplete="off"
+        placeholder="예: 저녁 회식에서 한 잔, 거절이 어려웠어요">
+    </label>
+
+    <div class="slipfoot">
+      <button type="button" class="slipcancel" id="slipCancel">취소</button>
+      <button type="button" class="slipgo" id="slipSave">기록 저장</button>
+    </div>
+    <button type="button" class="slipundo" id="slipUndoToday" hidden>오늘 기록 취소하기</button>
+    <p class="slipnote">오늘 하루만 기록해요. 이 기기에만 저장되고, 지금까지 쌓은 금주일과 최근 30일 금주율은 그대로 남습니다.</p>
+  </div>
+</div>
+
 <script>
 /* ==LOGIC-START== */
 (function(root){
@@ -5078,9 +5198,14 @@ html[lang="en"] .ko-only{display:none}
     if (h > 0) return h + '시간' + (m > 0 ? ' ' + m + '분' : '');
     return m + '분';
   }
-  function streak(checkins, todayIs){
-    var set = {}, i;
-    for (i = 0; i < checkins.length; i++) set[checkins[i]] = true;
+  function streak(checkins, todayIs, slips){
+    var set = slips ? soberSet(checkins, slips) : {}, i;
+    if (!slips) for (i = 0; i < checkins.length; i++) set[checkins[i]] = true;
+    /* 오늘을 음주일로 남겼으면 오늘 연속은 0 — 대신 최근 30일 금주율과
+       총 누적 금주일이 그대로 남아 있음을 함께 보여준다. */
+    if (slips) for (i = 0; i < slips.length; i++){
+      if (slips[i] === todayIs) return { count: 0, todayDone: false, slipped: true };
+    }
     var done = !!set[todayIs];
     var cur = done ? todayIs : addDays(todayIs, -1);
     var n = 0;
@@ -5175,6 +5300,96 @@ html[lang="en"] .ko-only{display:none}
     var already = store.get(key, '') === '1';
     if (!already) store.set(key, '1');
     return { already: already, count: streak(checkinList(store), iso).count };
+  }
+
+  /* ---- 실패(Slip) 기록: 날짜별로 한 키씩 (to.slip.YYYY-MM-DD) ----
+     한 번 마신 날을 '실패'로 지워 버리지 않고, 남은 노력(최근 30일 금주율·
+     총 누적 금주일)을 함께 보여주기 위해 사유와 메모를 남긴다.
+     값: {"cause":"gathering|stress|habit|other","memo":"...","ts":123} */
+  var SLIP_PREFIX = 'to.slip.';
+  var GOAL_KEY = 'to.goalMode';
+  var SLIP_CAUSES = ['gathering', 'stress', 'habit', 'other'];
+  function goalMode(store){
+    return store.get(GOAL_KEY, 'abstain') === 'moderate' ? 'moderate' : 'abstain';
+  }
+  function slipList(store){
+    var keys = store.keys(), out = [];
+    for (var i = 0; i < keys.length; i++){
+      if (keys[i].indexOf(SLIP_PREFIX) === 0) out.push(keys[i].slice(SLIP_PREFIX.length));
+    }
+    return out.sort();
+  }
+  function readSlip(store, iso){
+    var raw = store.get(SLIP_PREFIX + iso, '');
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') throw new Error('bad');
+      var c = String(o.cause || '');
+      return {
+        cause: SLIP_CAUSES.indexOf(c) >= 0 ? c : '',
+        memo: typeof o.memo === 'string' ? o.memo : '',
+        ts: Number(o.ts) || 0
+      };
+    } catch (e) {
+      return { cause: '', memo: String(raw), ts: 0 };
+    }
+  }
+  function writeSlip(store, iso, rec){
+    rec = rec || {};
+    var c = SLIP_CAUSES.indexOf(String(rec.cause || '')) >= 0 ? String(rec.cause) : 'other';
+    var payload = JSON.stringify({ cause: c, memo: String(rec.memo == null ? '' : rec.memo).slice(0, 200), ts: Date.now() });
+    store.set(SLIP_PREFIX + iso, payload);
+    try { return JSON.parse(payload); } catch (e) { return { cause: c, memo: '', ts: 0 }; }
+  }
+  function clearSlip(store, iso){ store.del(SLIP_PREFIX + iso); }
+  function soberSet(checkins, slips){
+    var set = {}, i;
+    for (i = 0; i < checkins.length; i++) set[checkins[i]] = true;
+    if (slips) for (i = 0; i < slips.length; i++) delete set[slips[i]];
+    return set;
+  }
+  /* 최근 N일 금주율 — 금주 시작일 이전은 분모에서 뺀다.
+     예: 시작 5일째면 5/5일 100%, 30일이 지나면 28/30일 93%. */
+  function recentRate(store, startISO, todayIs, days){
+    days = Math.max(1, Math.min(365, Number(days) || 30));
+    var from = addDays(todayIs, -(days - 1));
+    if (startISO && startISO > from && startISO <= todayIs) from = startISO;
+    var checkins = checkinList(store), slips = slipList(store);
+    var sober = soberSet(checkins, slips);
+    var total = 0, ok = 0, cur = from, guard = 0;
+    while (cur <= todayIs && guard < 400){
+      total++;
+      if (sober[cur]) ok++;
+      cur = addDays(cur, 1);
+      guard++;
+    }
+    return { ok: ok, total: total, pct: total ? Math.round(ok * 100 / total) : 0, from: from };
+  }
+  /* 총 누적 금주일 — 오늘까지 남은 금주일 전부 (음주 기록한 날은 제외) */
+  function totalSober(store, todayIs){
+    var set = soberSet(checkinList(store), slipList(store));
+    var n = 0;
+    for (var k in set){
+      if (!Object.prototype.hasOwnProperty.call(set, k)) continue;
+      if (!todayIs || k <= todayIs) n++;
+    }
+    return n;
+  }
+  function weekStartISO(iso){
+    var t = isoToUTC(iso);
+    var dow = new Date(t).getUTCDay();        // 0=일
+    return utcToISO(t - ((dow + 6) % 7) * MS); // 월요일 시작
+  }
+  /* 이번 주(월~일) 음주일 수 — 절주 모드에서 목표 대비로 보여준다 */
+  function weekDrinks(store, todayIs){
+    var from = weekStartISO(todayIs), slips = slipList(store), n = 0;
+    for (var i = 0; i < slips.length; i++){ if (slips[i] >= from && slips[i] <= todayIs) n++; }
+    return n;
+  }
+  function lastSlipDate(store){
+    var slips = slipList(store);
+    return slips.length ? slips[slips.length - 1] : '';
   }
 
   /* ---- 금주 노트: 날짜별로 한 키씩 (to.note.YYYY-MM-DD) ---- */
@@ -5842,12 +6057,13 @@ html[lang="en"] .ko-only{display:none}
   function storyBuild(store, startISO, todayIs){
     var entries = storyEntries(store, startISO, todayIs);
     var s = storySummarize(entries, startISO, todayIs);
+    var slips = slipList(store);
     var checkins = checkinList(store);
-    var st = streak(checkins, todayIs);
-    s.checkinCount = checkins.length;
+    var st = streak(checkins, todayIs, slips);
+    s.checkinCount = totalSober(store, todayIs);
     s.streak = st.count;
     s.todayDone = st.todayDone;
-    s.hasData = s.hasEntries || checkins.length > 0;
+    s.hasData = s.hasEntries || s.checkinCount > 0;
     return s;
   }
   function storyWeekPath(s){
@@ -5959,6 +6175,20 @@ html[lang="en"] .ko-only{display:none}
     formatWon: formatWon,
     formatDur: formatDur,
     streak: streak,
+    slipList: slipList,
+    readSlip: readSlip,
+    writeSlip: writeSlip,
+    clearSlip: clearSlip,
+    soberSet: soberSet,
+    recentRate: recentRate,
+    totalSober: totalSober,
+    weekStartISO: weekStartISO,
+    weekDrinks: weekDrinks,
+    lastSlipDate: lastSlipDate,
+    goalMode: goalMode,
+    GOAL_KEY: GOAL_KEY,
+    SLIP_PREFIX: SLIP_PREFIX,
+    SLIP_CAUSES: SLIP_CAUSES,
     matchMilestone: matchMilestone,
     progressPct: progressPct,
     windowState: windowState,
@@ -6934,7 +7164,27 @@ html[lang="en"] .ko-only{display:none}
  "고르기": "Choose",
  "원": "KRW",
  "전체 초기화": "Reset everything",
- "2단계 확인": "2-step confirm"
+ "2단계 확인": "2-step confirm",
+ "노력은 사라지지 않아요": "Your effort is still here",
+ "한 번 마셔도 최근 30일 금주율과 총 누적 금주일은 그대로 남아요": "One drink does not erase your 30-day rate or the days you stayed sober",
+ "완전 금주": "Alcohol-free",
+ "절주": "Moderation",
+ "최근 30일 금주율": "Sober rate · last 30 days",
+ "총 누적 금주일": "Sober days in total",
+ "오늘 술 마셨다면 · 기록하기": "Drank today? Log it",
+ "오늘 기록 취소": "Undo today",
+ "오늘 음주 기록": "Log today's drink",
+ "사실대로 적어두면 다음 고비를 피할 수 있어요. 적는 것만으로도 기록은 남습니다.": "Writing it down honestly helps you see the next rough patch coming. The record stays either way.",
+ "오늘의 원인 (골라주세요)": "What led to it today?",
+ "한 줄 메모 (선택)": "One line of notes (optional)",
+ "예: 저녁 회식에서 한 잔, 거절이 어려웠어요": "e.g. one glass at a work dinner; it was hard to say no",
+ "기록 수정": "Update record",
+ "오늘 기록 취소하기": "Remove today's record",
+ "오늘 하루만 기록해요. 이 기기에만 저장되고, 지금까지 쌓은 금주일과 최근 30일 금주율은 그대로 남습니다.": "Only today is logged. It stays on this device, and the sober days you have built and your 30-day rate stay as they are.",
+ "목표": "Goal",
+ "꾸준히 쌓이는 중이에요. 오늘 한 번 더 도장을 찍어볼까요?": "You are building steadily. One more stamp today?",
+ "도장을 찍거나 음주를 기록하면, 그날부터 노력이 여기에 쌓여요.": "Stamp a sober day or log a drink — from that day your effort shows here.",
+ "아직 기록 전": "No days yet"
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
@@ -7026,7 +7276,22 @@ html[lang="en"] .ko-only{display:none}
     [/^(\d+)번$/, '$1'],
     [/^(\d+)분 전$/, '$1 min ago'],
     [/^(\d+)시간 전$/, '$1 h ago'],
-    [/^(\d+)일 전$/, '$1 days ago']
+    [/^(\d+)일 전$/, '$1 days ago'],
+    [/^최근 30일 금주율 (\d+)%$/, 'Last 30 days · $1%'],
+    [/^최근 30일 금주율 (\d+)% · 연속 (\d+)일$/, 'Last 30 days $1% · $2-day streak'],
+    [/^(\d+)\/(\d+)일 성공$/, '$1 of $2 days'],
+    [/^연속 (\d+)일$/, '$1-day streak'],
+    [/^연속 0일 · 오늘부터 다시$/, 'Streak 0 · restart today'],
+    [/^이번 주 음주 (\d+)일$/, '$1 drink days this week'],
+    [/^연속 (\d+)일 · 이번 주 음주 (\d+)일$/, '$1-day streak · $2 this week'],
+    [/^오늘의 원인 · (.+)$/, 'Cause today · $1'],
+    [/^마지막 음주는 (\d+)일 전이에요\. 다시 이어가고 있어요\.$/, 'The last drink was $1 days ago. You are carrying on.'],
+    [/^오늘은 음주를 기록했어요 · 내일 다시$/, 'Logged a drink today · tomorrow again'],
+    [/^오늘은 마셨다고 기록했어요 · 내일 다시 찍어요$/, 'Logged a drink today · stamp again tomorrow'],
+    [/^오늘 기록 수정$/, "Edit today's record"],
+    [/^오늘 음주 기록하기$/, "Log today's drinks"],
+    [/^오늘 아직 안 찍었어요$/, 'Not stamped yet today'],
+    [/^오늘 밤, 도장 한 번 찍어두세요$/, 'One stamp before bed tonight']
   ];
   function norm(s){
     return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t\r\n]+/g, ' ').trim();
@@ -7190,6 +7455,7 @@ html[lang="en"] .ko-only{display:none}
     try {
       renderHero();
       renderStamp();
+      renderSlip();
       renderWindow();
       renderQuote(shownDay());
       renderVideos();
@@ -7654,6 +7920,7 @@ html[lang="en"] .ko-only{display:none}
     weekly: L.num(store.get(K.weekly, '4'), 4),
     cost: L.num(store.get(K.cost, '25000'), 25000),
     hours: L.num(store.get(K.hours, '3'), 3),
+    goal: L.goalMode(store),
     test: store.get(K.test, '0') === '1'
   };
   if (!state.start){
@@ -7731,8 +7998,11 @@ html[lang="en"] .ko-only{display:none}
     $('#startLine').textContent = dateKor(state.start) + ' 시작';
 
     var checkins = L.checkinList(store);
-    var st = L.streak(checkins, L.todayISO());
-    $('#todayState').textContent = st.todayDone ? '오늘 출석 완료 · 연속 ' + st.count + '일' : '오늘 아직 안 찍었어요';
+    var st = L.streak(checkins, L.todayISO(), L.slipList(store));
+    var slipToday = !!L.readSlip(store, L.todayISO());
+    $('#todayState').textContent = slipToday
+      ? tx('오늘은 음주를 기록했어요 · 내일 다시', 'Logged a drink today · tomorrow again')
+      : (st.todayDone ? '오늘 출석 완료 · 연속 ' + st.count + '일' : '오늘 아직 안 찍었어요');
 
     var min = L.timeSavedMin(day, state.weekly, state.hours);
     var won = L.moneySaved(day, state.weekly, state.cost);
@@ -7832,32 +8102,220 @@ html[lang="en"] .ko-only{display:none}
     var box = $('#marks');
     var today = L.todayISO();
     var checkins = L.checkinList(store);
-    var set = {};
+    var slips = L.slipList(store);
+    var set = {}, sset = {};
     checkins.forEach(function(d){ set[d] = true; });
+    slips.forEach(function(d){ sset[d] = true; });
     var html = '';
     for (var i = 13; i >= 0; i--){
       var d = L.addDays(today, -i);
       var dayNum = Number(d.slice(-2));
-      var cls = 'm' + (set[d] ? ' on' : '') + (i === 0 ? ' today' : '');
+      var cls = 'm' + (set[d] && !sset[d] ? ' on' : '') + (sset[d] ? ' slp' : '') + (i === 0 ? ' today' : '');
       html += '<div class="' + cls + '" title="' + d + '">' + dayNum + '</div>';
     }
     box.innerHTML = html;
   }
+  /* ---------- 실패(Slip) 완충 · 노력 지표 ---------- */
+  var SLIP_CAUSES_UI = [
+    { id: 'gathering', e: '🍻', ko: '회식·모임', en: 'Dinner · gathering' },
+    { id: 'stress', e: '😣', ko: '스트레스', en: 'Stress' },
+    { id: 'habit', e: '🕗', ko: '습관·심심함', en: 'Habit · boredom' },
+    { id: 'other', e: '✏️', ko: '기타', en: 'Other' }
+  ];
+  var slipCauseDraft = '';
+  function slipCauseLabel(id){
+    for (var i = 0; i < SLIP_CAUSES_UI.length; i++){
+      if (SLIP_CAUSES_UI[i].id === id) return tx(SLIP_CAUSES_UI[i].ko, SLIP_CAUSES_UI[i].en);
+    }
+    return '';
+  }
+  function paintSlipCauses(){
+    var box = $('#slipCauses');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < SLIP_CAUSES_UI.length; i++){
+      var c = SLIP_CAUSES_UI[i], on = slipCauseDraft === c.id;
+      html += '<button type="button" class="mood' + (on ? ' on' : '') + '" data-cause="' + c.id + '" aria-pressed="' + on + '">' +
+        '<i aria-hidden="true">' + c.e + '</i>' + tx(c.ko, c.en) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+  /* 카드 아래쪽 문장: 줄을 나눠 넣는다(번역·줄바꿈 안전) */
+  function slipMsgSet(strong, rest, tone){
+    var el = $('#slipMsg');
+    if (!el) return;
+    el.className = 'slipmsg' + (tone === 'warm' ? ' warm' : '');
+    el.innerHTML = '';
+    if (strong){
+      var b = document.createElement('b');
+      b.textContent = strong;
+      el.appendChild(b);
+    }
+    for (var i = 0; i < rest.length; i++){
+      if (!rest[i]) continue;
+      var s = document.createElement('span');
+      s.textContent = rest[i];
+      el.appendChild(s);
+    }
+  }
+  function renderSlip(){
+    var today = L.todayISO();
+    var mode = L.goalMode(store);
+    var rate = L.recentRate(store, state.start, today, 30);
+    var total = L.totalSober(store, today);
+    var slips = L.slipList(store);
+    var st = L.streak(L.checkinList(store), today, slips);
+    var slip = L.readSlip(store, today);
+    var last = L.lastSlipDate(store);
+
+    var tag = $('#slipModeTag');
+    if (tag) tag.textContent = mode === 'moderate' ? tx('절주', 'Moderation') : tx('완전 금주', 'Alcohol-free');
+    var rn = $('#rate30Num');
+    var hasAny = L.checkinList(store).length + slips.length > 0;
+    if (rn) rn.textContent = hasAny ? String(rate.pct) : '—';
+    var rs = $('#rate30Sub');
+    if (rs) rs.textContent = (hasAny && rate.total)
+      ? tx(rate.ok + '/' + rate.total + '일 성공', rate.ok + ' of ' + rate.total + ' days')
+      : tx('아직 기록 전', 'No days yet');
+    var tn = $('#soberTotalNum');
+    if (tn) tn.textContent = String(total);
+    var unit = tn && tn.parentNode ? tn.parentNode.querySelector('i') : null;
+    if (unit) unit.textContent = tx('일', 'days');
+    var ts = $('#soberTotalSub');
+    if (ts){
+      if (mode === 'moderate'){
+        var wd = L.weekDrinks(store, today);
+        ts.textContent = slip
+          ? tx('이번 주 음주 ' + wd + '일', wd + (wd === 1 ? ' drink day this week' : ' drink days this week'))
+          : tx('연속 ' + st.count + '일 · 이번 주 음주 ' + wd + '일',
+            st.count + '-day streak · ' + wd + ' this week');
+      } else if (slip){
+        ts.textContent = tx('연속 0일 · 오늘부터 다시', 'Streak 0 · restart today');
+      } else {
+        ts.textContent = tx('연속 ' + st.count + '일', st.count + '-day streak');
+      }
+    }
+    var bar = $('#rate30Bar');
+    if (bar) bar.style.width = (hasAny ? rate.pct : 0) + '%';
+
+    var openBtn = $('#slipOpen'), undoBtn = $('#slipUndo');
+    if (openBtn){
+      openBtn.textContent = slip
+        ? tx('오늘 기록 수정', 'Edit today\'s record')
+        : (mode === 'moderate' ? tx('오늘 음주 기록하기', 'Log today\'s drinks') : tx('오늘 술 마셨다면 · 기록하기', 'Drank today? Log it'));
+    }
+    if (undoBtn) undoBtn.hidden = !slip;
+
+    if (slip){
+      var why = slip.cause ? slipCauseLabel(slip.cause) : '';
+      var rest = [];
+      if (mode === 'moderate'){
+        rest.push(tx('기록해 두면 다음에 조절하기 쉬워져요. 이번 주 흐름을 함께 봐요.',
+          'Once it is written down, next time is easier to steer. Let\'s watch this week together.'));
+      } else {
+        rest.push(tx('연속 일수는 오늘부터 다시 세면 돼요. 물 한 잔부터 시작해요.',
+          'The streak can start again from today. Begin with a glass of water.'));
+      }
+      if (why) rest.push(tx('오늘의 원인 · ' + why, 'Cause today · ' + why));
+      slipMsgSet(tx('괜찮아요, 지금까지 쌓은 ' + total + '일은 사라지지 않아요.',
+        'It\'s okay — the ' + total + ' days you built don\'t disappear.'), rest, 'warm');
+    } else if (total === 0){
+      slipMsgSet('', [tx('도장을 찍거나 음주를 기록하면, 그날부터 노력이 여기에 쌓여요.',
+        'Stamp a sober day or log a drink — from that day your effort shows here.')], '');
+    } else if (last && last < today){
+      var ago = Math.max(1, Math.round((L.isoToUTC(today) - L.isoToUTC(last)) / 86400000));
+      slipMsgSet('', [tx('마지막 음주는 ' + ago + '일 전이에요. 다시 이어가고 있어요.',
+        'The last drink was ' + ago + (ago === 1 ? ' day' : ' days') + ' ago. You are carrying on.'),
+        tx('최근 30일 금주율 ' + rate.pct + '% · 연속 ' + st.count + '일',
+          'Last 30 days ' + rate.pct + '% · ' + st.count + '-day streak')], '');
+    } else {
+      slipMsgSet('', [tx('꾸준히 쌓이는 중이에요. 오늘 한 번 더 도장을 찍어볼까요?',
+        'You are building steadily. One more stamp today?')], '');
+    }
+  }
+  /* ---- 음주 기록 시트 ---- */
+  var slipWrap = $('#slipWrap');
+  function openSlipSheet(){
+    var rec = L.readSlip(store, L.todayISO());
+    slipCauseDraft = rec && rec.cause ? rec.cause : '';
+    var memo = $('#slipMemo');
+    if (memo) memo.value = rec ? (rec.memo || '') : '';
+    var t = $('#slipTitle');
+    if (t) t.textContent = tx('오늘 음주 기록', 'Log today\'s drink');
+    var lead = $('#slipLead');
+    if (lead) lead.textContent = tx('사실대로 적어두면 다음 고비를 피할 수 있어요. 적는 것만으로도 기록은 남습니다.',
+      'Writing it down honestly helps you see the next rough patch coming. The record stays either way.');
+    var save = $('#slipSave');
+    if (save) save.textContent = rec ? tx('기록 수정', 'Update record') : tx('기록 저장', 'Save record');
+    var undo = $('#slipUndoToday');
+    if (undo) undo.hidden = !rec;
+    paintSlipCauses();
+    if (slipWrap){ slipWrap.classList.add('on'); slipWrap.setAttribute('aria-hidden', 'false'); }
+  }
+  function closeSlipSheet(){
+    if (!slipWrap) return;
+    slipWrap.classList.remove('on');
+    slipWrap.setAttribute('aria-hidden', 'true');
+  }
+  function saveSlip(){
+    var today = L.todayISO();
+    var memoEl = $('#slipMemo');
+    L.writeSlip(store, today, { cause: slipCauseDraft || 'other', memo: memoEl ? memoEl.value : '' });
+    closeSlipSheet();
+    renderStamp(); renderHero(); renderSlip(); nyRenderAll();
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    try { if ($('#slipCard')) $('#slipCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+  function undoTodaysSlip(){
+    L.clearSlip(store, L.todayISO());
+    slipCauseDraft = '';
+    closeSlipSheet();
+    renderStamp(); renderHero(); renderSlip(); nyRenderAll();
+  }
+  if ($('#slipOpen')) $('#slipOpen').addEventListener('click', openSlipSheet);
+  if ($('#slipUndo')) $('#slipUndo').addEventListener('click', undoTodaysSlip);
+  if ($('#slipUndoToday')) $('#slipUndoToday').addEventListener('click', undoTodaysSlip);
+  if ($('#slipClose')) $('#slipClose').addEventListener('click', closeSlipSheet);
+  if ($('#slipCancel')) $('#slipCancel').addEventListener('click', closeSlipSheet);
+  if ($('#slipBack')) $('#slipBack').addEventListener('click', closeSlipSheet);
+  if ($('#slipSave')) $('#slipSave').addEventListener('click', saveSlip);
+  if ($('#slipCauses')) $('#slipCauses').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-cause]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-cause');
+    slipCauseDraft = slipCauseDraft === id ? '' : id;
+    paintSlipCauses();
+  });
+
   function renderStamp(){
+    var today = L.todayISO();
     var checkins = L.checkinList(store);
-    var st = L.streak(checkins, L.todayISO());
+    var slips = L.slipList(store);
+    var st = L.streak(checkins, today, slips);
+    var slipToday = !!L.readSlip(store, today);
     $('#streakNum').textContent = st.count;
     var btn = $('#stampBtn');
     btn.classList.toggle('done', st.todayDone);
-    $('#stampHint').textContent = st.todayDone
-      ? '오늘 도장 찍음 · ' + st.count + '일 연속'
-      : '오늘 밤, 도장 한 번 찍어두세요';
+    btn.classList.toggle('slip', slipToday);
+    var word = $('.stampbtn .txt b'), tap = $('.stampbtn .txt span');
+    if (word) word.innerHTML = slipToday
+      ? tx('오늘은<br>쉬어가기', 'Rest<br>today')
+      : tx('오늘도<br>술 안 마셨다', 'No drink<br>today');
+    if (tap) tap.textContent = slipToday ? tx('SEE YOU TOMORROW', 'SEE YOU TOMORROW') : 'TAP TO STAMP';
+    $('#stampHint').textContent = slipToday
+      ? tx('오늘은 마셨다고 기록했어요 · 내일 다시 찍어요', 'Logged a drink today · stamp again tomorrow')
+      : (st.todayDone ? '오늘 도장 찍음 · ' + st.count + '일 연속' : '오늘 밤, 도장 한 번 찍어두세요');
     renderMarks();
   }
   $('#stampBtn').addEventListener('click', function(){
     var today = L.todayISO();
     var key = K.checkin(today);
     var btn = $('#stampBtn'), ink = $('#ink');
+    if (L.readSlip(store, today)){
+      $('#stampHint').textContent = tx('오늘은 마셨다고 기록했어요 · 내일 다시 찍어요', 'Logged a drink today · stamp again tomorrow');
+      renderSlip();
+      return;
+    }
     btn.classList.remove('slam');
     ink.classList.remove('go');
     void btn.offsetWidth;
@@ -7870,7 +8328,7 @@ html[lang="en"] .ko-only{display:none}
     }
     L.markCheckin(store, today);
     ptEarnOnce('checkin', 10, '오늘 출석 도장');
-    setTimeout(function(){ renderStamp(); renderHero(); nyRenderAll(); }, 260);
+    setTimeout(function(){ renderStamp(); renderHero(); renderSlip(); nyRenderAll(); }, 260);
   });
 
   /* ---------- videos ---------- */
@@ -9711,11 +10169,39 @@ html[lang="en"] .ko-only{display:none}
     $$('#segHours button').forEach(function(b){
       b.classList.toggle('on', Number(b.getAttribute('data-h')) === state.hours);
     });
+    state.goal = L.goalMode(store);
+    $$('#segGoal button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-goal') === state.goal);
+    });
+    var gn = $('#goalNote');
+    if (gn) gn.textContent = state.goal === 'moderate'
+      ? tx('절주는 정한 횟수만큼만 마시는 목표예요. 마신 날은 “오늘 음주 기록”으로 남겨요.',
+        'Moderation means drinking only as often as you planned. Log drinking days with “Log today\'s drinks”.')
+      : tx('완전 금주는 한 잔도 마시지 않는 목표, 절주는 정한 만큼만 마시는 목표예요.',
+        'Alcohol-free means not a single glass; moderation means only as much as you planned.');
     paintPush();
     bkRefreshCount();
     wrap.classList.add('on');
     wrap.setAttribute('aria-hidden', 'false');
   }
+  function setGoal(mode){
+    state.goal = mode === 'moderate' ? 'moderate' : 'abstain';
+    store.set(L.GOAL_KEY, state.goal);
+    $$('#segGoal button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-goal') === state.goal);
+    });
+    var gn = $('#goalNote');
+    if (gn) gn.textContent = state.goal === 'moderate'
+      ? tx('절주는 정한 횟수만큼만 마시는 목표예요. 마신 날은 “오늘 음주 기록”으로 남겨요.',
+        'Moderation means drinking only as often as you planned. Log drinking days with “Log today\'s drinks”.')
+      : tx('완전 금주는 한 잔도 마시지 않는 목표, 절주는 정한 만큼만 마시는 목표예요.',
+        'Alcohol-free means not a single glass; moderation means only as much as you planned.');
+    renderSlip();
+    renderHero();
+  }
+  $$('#segGoal button').forEach(function(b){
+    b.addEventListener('click', function(){ setGoal(b.getAttribute('data-goal')); });
+  });
   function closeSheet(){
     wrap.classList.remove('on');
     wrap.setAttribute('aria-hidden', 'true');
@@ -9783,7 +10269,7 @@ html[lang="en"] .ko-only{display:none}
   }
   function bkCountText(){
     var n = 0, keys = bkDataKeys();
-    for (var i = 0; i < keys.length; i++){ if (keys[i].indexOf('to.note.') === 0 || keys[i].indexOf('to.health.') === 0 || keys[i].indexOf('to.checkin.') === 0) n++; }
+    for (var i = 0; i < keys.length; i++){ if (keys[i].indexOf('to.note.') === 0 || keys[i].indexOf('to.health.') === 0 || keys[i].indexOf('to.checkin.') === 0 || keys[i].indexOf('to.slip.') === 0) n++; }
     var photos = L.photoKeys().length;
     return (isEn() ? (n + ' records · ' + photos + ' photos') : (n + '건 · 사진 ' + photos + '장'));
   }
@@ -13415,6 +13901,7 @@ html[lang="en"] .ko-only{display:none}
     renderStars();
     renderHero();
     renderStamp();
+    renderSlip();
     renderWindow();
     buildStrip();
     renderVideos();
@@ -13437,7 +13924,7 @@ html[lang="en"] .ko-only{display:none}
     window.addEventListener('resize', function(){ arcLen = 0; paintArc(pct(shownDay())); });
     document.addEventListener('visibilitychange', function(){
       if (!document.hidden){
-        renderWindow(); renderHero(); nyRenderAll(); quoteTick();
+        renderWindow(); renderHero(); renderSlip(); nyRenderAll(); quoteTick();
         if (noteDraftDate !== L.todayISO()){ noteEdit = null; noteConfirmDel = null; loadTodayDraft(); renderNotes();
           if (healthDate === noteDraftDate) healthDate = L.todayISO();
           paintHealthForm(); renderHealth(); }
