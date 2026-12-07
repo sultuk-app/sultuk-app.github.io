@@ -7994,7 +7994,7 @@ html[lang="en"] .ko-only{display:none}
 
     $('#dayNum').textContent = String(day);
     var unitEl = $('.dnum .unit');
-    if (unitEl && isEn()) unitEl.textContent = (day === 1 ? 'day' : 'days');
+    if (unitEl) unitEl.textContent = isEn() ? (day === 1 ? 'day' : 'days') : '일차';
     $('#startLine').textContent = dateKor(state.start) + ' 시작';
 
     var checkins = L.checkinList(store);
