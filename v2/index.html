@@ -1828,7 +1828,18 @@ body{
   color:var(--mint-2);font-size:11px;font-weight:700;
 }
 .cmempty{padding:18px 8px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--faint);word-break:keep-all}
-.cmfoot{margin-top:15px;font-size:10px;line-height:1.62;color:var(--faint);text-align:center;word-break:keep-all}
+.cmfoot{
+  margin:16px auto 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit;
+  background:var(--amber-soft);border:1px solid rgba(240,162,46,.45);
+  font-size:12px;font-weight:700;line-height:1.3;color:var(--amber-deep);
+  text-align:center;word-break:keep-all;
+  transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.cmfoot:hover{background:rgba(240,162,46,.24);border-color:rgba(240,162,46,.6)}
+.cmfoot:active{transform:scale(.97)}
+.cmfoot .cfar{font-size:13px;line-height:1;transition:transform .15s ease}
+.cmfoot:hover .cfar,.cmfoot:active .cfar{transform:translateX(2px)}
 .cta[data-goto]{display:block;width:100%;text-align:center;cursor:pointer}
 
 /* ============ 추천 영상: 다큐 / 의사·전문가 ============ */
@@ -3749,7 +3760,7 @@ html[lang="en"] .ko-only{display:none}
         </button>
         <button class="openbtn" type="button" data-toggle="#sec-cmfeed" aria-expanded="false" aria-controls="sec-cmfeed">
           <span class="bi c-mint" aria-hidden="true">💬</span>
-          <span class="bt"><em>같은 일차</em><b>응원 글 보기</b></span>
+          <span class="bt"><em>공감 · 소통</em><b>응원 글 보기</b></span>
           <span class="bc" aria-hidden="true">›</span>
         </button>
         <button class="openbtn" type="button" data-toggle="#sec-pactjoin" aria-expanded="false" aria-controls="sec-pactjoin">
@@ -3806,7 +3817,7 @@ html[lang="en"] .ko-only{display:none}
       </div>
       </section>
 
-      <p class="cmfoot">위급하면 SOS 탭으로</p>
+      <button class="cmfoot" type="button" data-goto="sos"><span>위급하면 SOS 탭으로</span><span class="cfar" aria-hidden="true">→</span></button>
 
       <p class="foot">술뚝</p>
     </section>
@@ -7006,7 +7017,7 @@ html[lang="en"] .ko-only{display:none}
  "예시": "Sample",
  "시제품 화면": "prototype screen",
  "지금 이 10분": "These 10 minutes",
- "위급하면 SOS 탭으로": "In danger? SOS tab",
+ "위급하면 SOS 탭으로": "In danger? Open SOS tab",
  "2027 30일 챌린지": "2027 30-day challenge",
  "🎍 2027 30일 챌린지": "🎍 2027 30-day challenge",
  "금주 스토리": "My story",
@@ -7069,7 +7080,7 @@ html[lang="en"] .ko-only{display:none}
  "미리 알기": "Heads-up",
  "오늘의 명언": "Today's quote",
  "오늘 한 줄 남기기": "Leave a line today",
- "같은 일차": "Same day",
+ "공감 · 소통": "Empathy · connect",
  "응원 글 보기": "Read cheers",
  "오늘 한 줄": "One line today",
  "응원 글": "Cheers",
