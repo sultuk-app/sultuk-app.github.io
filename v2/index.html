@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
 <meta name="theme-color" content="#EAF5FF">
 <title>술뚝 v2</title>
 <link rel="canonical" href="https://sultuk-app.github.io/v2/">
@@ -69,8 +70,14 @@ html{-webkit-text-size-adjust:100%}
    자동 다크 변환(Chrome Android Auto Dark Theme, WebView 강제 다크)이
    색을 뒤집지 않도록 문서 전체를 "only light"로 고정한다. */
 html,body{color-scheme:only light}
+/* 삼성 인터넷·안드로이드 WebView의 "웹 콘텐츠 어둡게"가 위 선언을 무시하고
+   색을 뒤집는 경우가 있어, 문서와 화면의 큰 컨테이너에 강제 색 보정 해제를 함께 건다. */
+html,body,.app,.pane,.topbar,.hero,.card,.block,.stampcard,.biglist,.openbtn,.cta,.tabbar,.ledger,.cxsheet,.sheet{
+  forced-color-adjust:none;
+}
 @media (prefers-color-scheme: dark){
-  html,body{background-color:var(--bg);color:var(--ink)}
+  html,body{background-color:var(--bg);color:var(--ink);color-scheme:only light}
+  .app,.pane,.hero,.card,.block,.stampcard,.biglist,.openbtn,.cta,.tabbar,.cxsheet,.sheet{forced-color-adjust:none}
 }
 body{
   font-family:var(--font-body);
