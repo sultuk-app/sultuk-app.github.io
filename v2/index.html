@@ -1507,6 +1507,70 @@ body{
 }
 .ptbadge .pl{color:#7A6A50}
 
+/* ---------- 내 닉네임 배지 — 히어로 상단, ✦ 포인트 바로 왼쪽 ----------
+   360px 폭에서도 `금주 여정` · 닉네임 · ✦ 포인트가 한 줄에 남도록
+   닉네임 배지만 줄어들고(ellipsis), 포인트 배지는 줄지 않는다. */
+.h-top{gap:8px}
+.h-top-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  min-width:0;flex:0 1 auto}
+.h-brand{min-width:0;flex:0 0 auto}
+.h-brand .word{white-space:nowrap}
+/* EN 라벨('Sober days')은 한글보다 글자가 많아, 360px에서도 세 배지가
+   한 줄에 남도록 영문일 때만 살짝 작게 */
+html[lang="en"] .h-brand .word{font-size:19px;letter-spacing:-.015em}
+.nckbadge{
+  min-height:34px;min-width:0;max-width:min(190px,44vw);
+  display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;cursor:pointer;
+  border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.66);
+  color:#31506D;border-radius:999px;padding:7px 12px 7px 10px;font:inherit;line-height:1;
+  box-shadow:0 8px 20px -16px rgba(24,68,110,.55);backdrop-filter:blur(6px);
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.nckbadge:active{background:rgba(255,255,255,.95);transform:scale(.97)}
+.nckbadge .nckic{width:12px;height:12px;flex:none;opacity:.62}
+.nckbadge b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;color:#2F4E6B}
+
+/* ---------- 닉네임 바꾸기 시트 ---------- */
+.nckwrap{position:fixed;inset:0;z-index:92;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(18,38,60,.36);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.nckwrap.on{opacity:1;pointer-events:auto}
+.ncksheet{width:100%;max-width:540px;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-bottom:0;
+  border-radius:22px 22px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -26px 60px -30px rgba(24,68,110,.55);
+  transform:translateY(18px);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.nckwrap.on .ncksheet{transform:none}
+.nckh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nckh .eb{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:#93A6B6;font-weight:600}
+.nckh button{width:40px;height:40px;border-radius:50%;background:#F1F5F9;color:#5C7590;font-size:14px;line-height:1}
+.ncksheet h2{margin:4px 0 0;font-family:var(--font-head);font-size:20px;line-height:1.25;color:#17324D;letter-spacing:-.01em}
+.ncksub{margin:6px 0 14px;font-size:11.5px;line-height:1.55;color:#5C7590;word-break:keep-all}
+.nckfield{display:flex;align-items:center;gap:9px;min-height:52px;padding:0 13px;border-radius:14px;
+  background:#F5F8FB;border:1px solid rgba(30,41,59,.09);transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.nckfield:focus-within{border-color:rgba(44,184,148,.55);background:#fff;box-shadow:0 0 0 3px rgba(44,184,148,.10)}
+.nckfield .ic{flex:none;width:15px;height:15px;color:#7E93A6}
+.nckfield input{flex:1;min-width:0;border:0;background:none;outline:none;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;color:#17324D}
+.nckfield input::placeholder{color:#A9BACA;font-weight:600}
+.nckfield em{flex:none;font-family:var(--font-mono);font-size:10.5px;color:#93A6B6;letter-spacing:.02em}
+.nckchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.nckchips button{min-height:32px;max-width:100%;padding:6px 11px;border-radius:999px;background:#fff;
+  border:1px solid rgba(30,41,59,.12);font-size:11.5px;font-weight:700;color:#3E5C74;line-height:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nckchips button.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft);color:var(--mint-2)}
+.nckacts{display:flex;gap:8px;margin-top:14px}
+.nckacts button{flex:1;min-height:46px;border-radius:14px;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.nckcancel{background:#F1F5F9;color:#5C7590}
+.ncksave{background:var(--mint);color:#fff;box-shadow:0 14px 24px -16px rgba(44,184,148,.95)}
+.ncksave:disabled{opacity:.45;box-shadow:none}
+@media (max-width:374px){
+  .h-top{gap:6px}
+  .nckbadge{max-width:132px;padding:6px 10px 6px 8px;gap:4px}
+  .nckbadge b{font-size:11.5px}
+  .ptbadge{padding:6px 10px 6px 8px}
+}
+
 /* ---------- 카드 표면: 흰 종이 + 옅은 그림자 ---------- */
 .win,.stampcard,.card,.badgeroad,.hhero,.hform,.quote,.note,.auditgender,.aq,.auditres,
 .hcard,.callrow,.starget,.ptbox,.pushcard,.comm{
@@ -4282,9 +4346,15 @@ html[lang="en"] .ko-only{display:none}
           <div class="h-brand">
             <span class="word">금주 여정</span>
           </div>
-          <button class="ptbadge" id="ptBadge" aria-label="포인트함 열기">
-            <span class="star" aria-hidden="true">✦</span><b id="ptVal">0</b><span class="pl">P</span>
-          </button>
+          <div class="h-top-right">
+            <button class="nckbadge" id="nckBadge" type="button" aria-label="내 닉네임 바꾸기">
+              <svg class="nckic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 19.6a7.2 7.2 0 0 1 14.2 0"/></svg>
+              <b id="nckVal">오늘도 한 걸음</b>
+            </button>
+            <button class="ptbadge" id="ptBadge" aria-label="포인트함 열기">
+              <span class="star" aria-hidden="true">✦</span><b id="ptVal">0</b><span class="pl">P</span>
+            </button>
+          </div>
         </div>
 
         <div class="htitle" id="todayTitle" hidden></div>
@@ -5437,6 +5507,30 @@ html[lang="en"] .ko-only{display:none}
 
     <h3>내 해금함 <span id="ptVCount" style="color:var(--faint);font-weight:400"></span></h3>
     <div class="ptvlist" id="ptVouchers"></div>
+  </div>
+</div>
+
+<div class="nckwrap" id="nckWrap" aria-hidden="true">
+  <div class="ncksheet" role="dialog" aria-modal="true" aria-labelledby="nckTitle">
+    <div class="nckh">
+      <span class="eb">MY NICKNAME</span>
+      <button id="nckClose" type="button" aria-label="닉네임 창 닫기">✕</button>
+    </div>
+    <h2 id="nckTitle">내 닉네임</h2>
+    <p class="ncksub">히어로 배지 · 🏆 술뚝 랭킹 · 응원광장에 함께 쓰여요.</p>
+
+    <div class="nckfield">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 19.6a7.2 7.2 0 0 1 14.2 0"/></svg>
+      <input id="nckInput" type="text" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="오늘도 한 걸음" aria-label="내 닉네임">
+      <em id="nckLen">0 / 12</em>
+    </div>
+
+    <div class="nckchips" id="nckChips" role="group" aria-label="자주 쓰는 닉네임"></div>
+
+    <div class="nckacts">
+      <button type="button" class="nckcancel" id="nckCancel">취소</button>
+      <button type="button" class="ncksave" id="nckSave">저장</button>
+    </div>
   </div>
 </div>
 
@@ -7181,7 +7275,7 @@ html[lang="en"] .ko-only{display:none}
  "함께": "Community",
  "SOS·도움": "SOS · Help",
  "술뚝 로드맵": "Roadmap",
- "금주 여정": "Sobriety Journey",
+ "금주 여정": "Sober days",
  "🛣 술뚝 로드맵 보기": "🛣 Sultuk roadmap",
  "일차": "days",
  "오늘 아직": "Not yet today",
@@ -7898,6 +7992,16 @@ html[lang="en"] .ko-only{display:none}
  "남기기": "Post",
  "이야기": "stories",
  "오늘도 한 걸음": "One step today",
+ "한 걸음씩": "Step by step",
+ "다시 첫날": "First day again",
+ "내 닉네임": "My nickname",
+ "내 닉네임 바꾸기": "Change my nickname",
+ "닉네임 창 닫기": "Close nickname window",
+ "자주 쓰는 닉네임": "Frequent nicknames",
+ "히어로 배지 · 🏆 술뚝 랭킹 · 응원광장에 함께 쓰여요.": "Shown on the hero badge, the 🏆 ranking and the cheer plaza.",
+ "닉네임이 비어 있어요": "Nickname is empty",
+ "한 글자만 넣어 주세요": "Add at least one letter",
+ "닉네임을 바꿨어요": "Nickname changed",
  "막차타고집에": "LastTrainHome",
  "어제 회식에서 “약 먹어서 오늘은 못 마셔요”라고 했어요. 거짓말하는 것 같아 민망했는데, 아무도 더 안 물었어요. 자리도 생각보다 일찍 파했고요. 다음 회식도 이 말로 버텨보려고요.": "At yesterday's company dinner I said “I'm on medication so I can't drink.” I felt awkward, like I was lying — but nobody asked again. The evening even ended earlier than usual. I'll use that line next time too.",
  "저도 그 말 씁니다. 생각보다 다들 아무렇지 않아요.": "I use that line too. People care far less than you'd think.",
@@ -8774,6 +8878,8 @@ html[lang="en"] .ko-only{display:none}
       if (auditAnswers && auditAnswers.length) auditPaint();
       cmRender();
       rkRender();
+      nckChipsPaint();
+      nckPaint();
       pactRender();
       pactRenderMine();
       pactRenderEntry();
@@ -12560,6 +12666,7 @@ html[lang="en"] .ko-only{display:none}
     $('#cmNick').addEventListener('change', function(){
       this.value = cmNickNow();
       store.set(CM_NICK, this.value);
+      try { nckPaint(); } catch (e) {}
       cmRender();
     });
     $('#cmSubmit').addEventListener('click', cmSubmitPost);
@@ -12760,6 +12867,120 @@ html[lang="en"] .ko-only{display:none}
     mine: rkMine, rows: rkRows, render: rkRender,
     mode: function(){ return rkMode; },
     setMode: function(m){ rkMode = m === 'all' ? 'all' : 'week'; rkRender(); }
+  };
+
+  /* ---------- 내 닉네임 배지 (히어로 상단 · ✦ 포인트 바로 왼쪽) ----------
+     닉네임은 to.community.nick 하나뿐이고, 히어로 배지·🏆 랭킹·응원광장이
+     같은 값을 같이 읽는다. 배지를 누르면 아래 시트에서 바로 바꿀 수 있다. */
+  var NCK_PRESET = ['오늘도 한 걸음', '한 걸음씩', '천천히', '다시 첫날'];
+  function nckNick(){ return cmNickNow(); }
+  function nckPaint(){
+    var v = nckNick();
+    var b = document.getElementById('nckVal');
+    if (b) b.textContent = t2(v);
+    var btn = document.getElementById('nckBadge');
+    if (btn) btn.setAttribute('aria-label', tx('내 닉네임 바꾸기: ', 'Change my nickname: ') + t2(v));
+    var inp = document.getElementById('nckInput');
+    if (inp){
+      var l = document.getElementById('nckLen');
+      if (l) l.textContent = String(inp.value || '').length + ' / 12';
+    }
+    var chips = document.getElementById('nckChips');
+    if (chips && chips.children){
+      var cur = inp ? String(inp.value || '') : v;
+      for (var i = 0; i < chips.children.length; i++){
+        var c = chips.children[i];
+        c.classList.toggle('on', c.getAttribute('data-nk') === cur);
+      }
+    }
+  }
+  function nckChipsPaint(){
+    var box = document.getElementById('nckChips');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < NCK_PRESET.length; i++){
+      html += '<button type="button" data-nk="' + esc(NCK_PRESET[i]) + '">' + esc(t2(NCK_PRESET[i])) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+  function nckOpen(){
+    var w = document.getElementById('nckWrap');
+    if (!w) return;
+    nckChipsPaint();
+    var inp = document.getElementById('nckInput');
+    if (inp) inp.value = nckNick();
+    nckPaint();
+    w.classList.add('on');
+    w.setAttribute('aria-hidden', 'false');
+    if (inp) setTimeout(function(){
+      try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+    }, 140);
+  }
+  function nckClose(){
+    var w = document.getElementById('nckWrap');
+    if (!w) return;
+    w.classList.remove('on');
+    w.setAttribute('aria-hidden', 'true');
+  }
+  function nckApply(raw){
+    var v = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 12);
+    if (!v) v = CM_NICK_DEF;
+    store.set(CM_NICK, v);
+    var cm = document.getElementById('cmNick');
+    if (cm) cm.value = v;                 /* 응원광장 작성자 입력란과 같은 값 */
+    var ava = document.getElementById('cmMyAva');
+    if (ava) ava.textContent = (t2(v).charAt(0) || tx('오', 'O'));
+    nckPaint();
+    if (document.getElementById('rkRows')) rkRender();   /* 🏆 술뚝 랭킹의 '나' 줄 */
+    try { cmRender(); } catch (e) {}                      /* 응원광장 */
+    return v;
+  }
+  (function nckInit(){
+    var btn = document.getElementById('nckBadge');
+    if (btn && btn.addEventListener) btn.addEventListener('click', nckOpen);
+    var inp = document.getElementById('nckInput');
+    function commit(){
+      var v = inp ? inp.value : '';
+      if (!String(v || '').replace(/\s/g, '')){
+        ptToast(tx('닉네임이 비어 있어요', 'Nickname is empty'), tx('한 글자만 넣어 주세요', 'Add at least one letter'));
+        if (inp) inp.focus();
+        return;
+      }
+      var saved = nckApply(v);
+      nckClose();
+      ptToast(tx('닉네임을 바꿨어요', 'Nickname changed'), saved);
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    }
+    if (inp){
+      inp.addEventListener('input', nckPaint);
+      inp.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); commit(); }
+      });
+    }
+    var chips = document.getElementById('nckChips');
+    if (chips && chips.addEventListener) chips.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-nk]') : null;
+      if (!b) return;
+      if (inp) inp.value = b.getAttribute('data-nk');
+      nckPaint();
+      if (inp) { try { inp.focus(); } catch (e2) {} }
+    });
+    var sv = document.getElementById('nckSave');
+    if (sv) sv.addEventListener('click', commit);
+    var cc = document.getElementById('nckCancel');
+    if (cc) cc.addEventListener('click', nckClose);
+    var x = document.getElementById('nckClose');
+    if (x) x.addEventListener('click', nckClose);
+    var w = document.getElementById('nckWrap');
+    if (w) w.addEventListener('click', function(e){ if (e.target === this) nckClose(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') nckClose(); });
+    nckPaint();
+  })();
+  /* 테스트/디버그용 최소 훅 */
+  window.TONick = {
+    get: nckNick,
+    set: function(v){ var s = nckApply(v); nckClose(); return s; },
+    paint: nckPaint, open: nckOpen, close: nckClose
   };
 
 
