@@ -9109,8 +9109,8 @@ html[lang="en"] .ko-only{display:none}
     var openBtn = $('#slipOpen'), undoBtn = $('#slipUndo');
     if (openBtn){
       openBtn.textContent = slip
-        ? tx('오늘 기록 수정', 'Edit today\'s record')
-        : (mode === 'moderate' ? tx('오늘 음주 기록', 'Log today') : tx('오늘 마셨다면', 'Drank today?'));
+        ? tx('오늘 기록 수정하기', 'Edit today\'s record')
+        : (mode === 'moderate' ? tx('오늘 음주 기록하기', 'Log today\'s drink') : tx('오늘 술 마셨다면 · 기록하기', 'Drank today? Log it'));
     }
     if (undoBtn) undoBtn.hidden = !slip;
 
@@ -9121,7 +9121,7 @@ html[lang="en"] .ko-only{display:none}
       slipMsgSet(tx('쌓은 ' + total + '일은 그대로예요',
         'Your ' + total + ' days stay'), rest, 'warm');
     } else if (total === 0){
-      slipMsgSet('', [tx('찍으면 여기에 쌓여요', 'Stamp and it adds up')], '');
+      slipMsgSet('', [tx('오늘 도장을 찍으면 첫 기록이 쌓여요', 'Stamp today and your first record starts')], '');
     } else if (last && last < today){
       var ago = Math.max(1, Math.round((L.isoToUTC(today) - L.isoToUTC(last)) / 86400000));
       slipMsgSet('', [tx('마지막 음주 ' + ago + '일 전',
