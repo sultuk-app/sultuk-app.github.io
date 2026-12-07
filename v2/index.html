@@ -83,7 +83,7 @@ h1,h2,h3,p,ul,li{margin:0;padding:0;list-style:none}
 em{font-style:normal}
 .app{
   max-width:520px;margin:0 auto;
-  padding:8px 16px calc(96px + env(safe-area-inset-bottom));
+  padding:8px 16px calc(104px + env(safe-area-inset-bottom));
   min-height:100vh;
 }
 .eyebrow{
@@ -3181,6 +3181,13 @@ html[lang="en"] .ko-only{display:none}
 [hidden]{display:none!important}
 .catsec .recohead{display:none}
 #sec-recoQuit,#sec-recoDoc,#sec-recoExp,#sec-recoBooks,#sec-recoMine,#noteBlock,#healthBlock,#stampBlock{scroll-margin-top:74px}
+
+/* --- 탭바 글씨 키우기 --- */
+.tabbtn{font-size:11.5px;font-weight:600;gap:4px;padding:8px 2px 7px}
+.tabbtn svg{width:23px;height:23px}
+
+/* --- 칩은 잘리지 않고 줄바꿈 --- */
+.moods{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 
 /* --- 오늘 탭: 메뉴와 큰 숫자 --- */
 #stampBlock .blockhead h2{font-size:19px}
