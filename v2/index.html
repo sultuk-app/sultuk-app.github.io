@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#EAF5FF">
 <title>술뚝 v2</title>
 <link rel="canonical" href="https://sultuk-app.github.io/v2/">
@@ -62,7 +63,14 @@ html{-webkit-text-size-adjust:100%}
   --font-head:"Black Han Sans","Pretendard",sans-serif;
   --font-num:"DSEG7 Classic","Barlow Condensed",monospace;
   --font-mono:"JetBrains Mono","Barlow Condensed",monospace;
-  color-scheme:light;
+  color-scheme:only light;
+}
+/* 이 화면은 언제나 밝은 라이트 테마 하나만 쓴다. 기기·브라우저가 다크모드여도
+   자동 다크 변환(Chrome Android Auto Dark Theme, WebView 강제 다크)이
+   색을 뒤집지 않도록 문서 전체를 "only light"로 고정한다. */
+html,body{color-scheme:only light}
+@media (prefers-color-scheme: dark){
+  html,body{background-color:var(--bg);color:var(--ink)}
 }
 body{
   font-family:var(--font-body);
