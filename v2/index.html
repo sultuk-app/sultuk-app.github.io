@@ -3261,6 +3261,20 @@ html[lang="en"] .ko-only{display:none}
 .afx-step .v b{font-family:var(--font-head);font-size:30px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .afx-step .v i{font-style:normal;font-size:12.5px;font-weight:700;color:#8494A6}
 
+/* ---- 건강 기록: 숫자를 탭해 직접 입력 ---- */
+.afx-health .afx-step .v{cursor:pointer;border-radius:12px;padding:2px 5px;-webkit-tap-highlight-color:transparent}
+.afx-health .afx-step .v b{border-bottom:2px solid rgba(91,184,236,.28);padding-bottom:1px;line-height:1.05}
+.afx-health .afx-step .v b.empty{border-bottom-style:dashed;border-bottom-color:rgba(198,209,220,.9)}
+.afx-health .afx-step .v:active b{border-bottom-color:rgba(91,184,236,.75)}
+.afx-health .afx-step .v:focus-visible{outline:2px solid rgba(91,184,236,.5);outline-offset:2px}
+.afx-health .afx-step .v input.hedit{
+  flex:none;width:92px;min-width:0;box-sizing:border-box;height:40px;padding:0 4px;
+  border:0;border-radius:11px;background:#EAF3FB;box-shadow:inset 0 0 0 1.8px rgba(91,184,236,.62);
+  font-family:var(--font-head);font-size:28px;font-weight:400;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;text-align:center;line-height:1;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+
 /* ---- 공통: 토글 스위치 ---- */
 .afx-sw{position:relative;flex:none;width:52px;height:32px;border:0;border-radius:999px;background:#DDE5ED;transition:background .18s ease}
 .afx-sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(16,42,66,.25);transition:transform .18s ease}
@@ -3822,8 +3836,24 @@ html[lang="en"] .ko-only{display:none}
 /* ---- 로드맵 카드 안 중복 제목 정리 ---- */
 .afx-pt .blockhead{display:none}
 .afx-health .hl > span:last-child{white-space:nowrap}
-.afx-health .afx-hrow{padding:14px 0}
+.afx-health .afx-hrow{padding:14px 0;flex-wrap:wrap}
 .afx-health .afx-hrow + .afx-hrow{padding-top:14px}
+.afx-health .afx-hrow .afx-step{margin-left:auto}
+
+/* 360px 안드로이드에서 '0.1kg 단위'·'30분 단위'가 − 버튼에 가려지지 않도록 */
+@media (max-width:400px){
+  .afx-health .afx-hrow{gap:8px}
+  .afx-health .hl{gap:8px}
+  .afx-health .hl .ic{width:34px;height:34px;border-radius:11px;font-size:17px}
+  .afx-health .hl b{font-size:15px}
+  .afx-health .hl span{font-size:11px}
+  .afx-health .afx-step{gap:4px}
+  .afx-health .afx-step button{width:40px;height:44px;border-radius:12px;font-size:22px}
+  .afx-health .afx-step .v{min-width:74px;padding:2px 2px}
+  .afx-health .afx-step .v b{font-size:26px}
+  .afx-health .afx-step .v i{font-size:11px}
+  .afx-health .afx-step .v input.hedit{width:70px;font-size:24px;height:38px}
+}
 
 /* ---- 노트: 점선 구분·겹 테두리 걷어내기 ---- */
 .afx-note .nmedia{margin-top:16px;border:0;padding:0;background:none}
@@ -4275,7 +4305,7 @@ html[lang="en"] .ko-only{display:none}
           </span>
           <div class="afx-step">
             <button type="button" id="hWeightMinus" aria-label="체중 0.1kg 줄이기">−</button>
-            <span class="v"><b id="hWeightVal" class="empty">—</b><i>kg</i></span>
+            <span class="v" id="hWeightBox" role="button" tabindex="0" aria-label="체중 직접 입력"><b id="hWeightVal" class="empty">—</b><i>kg</i></span>
             <button type="button" id="hWeightPlus" aria-label="체중 0.1kg 늘리기">+</button>
           </div>
         </div>
@@ -4287,7 +4317,7 @@ html[lang="en"] .ko-only{display:none}
           </span>
           <div class="afx-step">
             <button type="button" id="hSleepMinus" aria-label="수면 30분 줄이기">−</button>
-            <span class="v"><b id="hSleepVal" class="empty">—</b><i>시간</i></span>
+            <span class="v" id="hSleepBox" role="button" tabindex="0" aria-label="수면 직접 입력"><b id="hSleepVal" class="empty">—</b><i>시간</i></span>
             <button type="button" id="hSleepPlus" aria-label="수면 30분 늘리기">+</button>
           </div>
         </div>
@@ -10545,8 +10575,19 @@ html[lang="en"] .ko-only{display:none}
   }
   function paintHealthVals(){
     var w = $('#hWeightVal'), sl = $('#hSleepVal');
-    if (w){ w.textContent = healthW === null ? '—' : numTxt(healthW); w.classList.toggle('empty', healthW === null); }
-    if (sl){ sl.textContent = healthS === null ? '—' : numTxt(healthS); sl.classList.toggle('empty', healthS === null); }
+    if (w){ w.textContent = healthW === null ? '—' : decTxt(healthW); w.classList.toggle('empty', healthW === null); }
+    if (sl){ sl.textContent = healthS === null ? '—' : decTxt(healthS); sl.classList.toggle('empty', healthS === null); }
+    paintHealthAria();
+  }
+  function decTxt(v){ return (Math.round((Number(v) || 0) * 10) / 10).toFixed(1); }
+  function paintHealthAria(){
+    var wb = $('#hWeightBox'), sb = $('#hSleepBox');
+    if (wb) wb.setAttribute('aria-label', healthW === null
+      ? tx('체중 직접 입력', 'Enter weight')
+      : tx('체중 ' + numTxt(healthW) + '킬로그램, 탭해서 수정', 'Weight ' + numTxt(healthW) + ' kg, tap to edit'));
+    if (sb) sb.setAttribute('aria-label', healthS === null
+      ? tx('수면 직접 입력', 'Enter sleep hours')
+      : tx('수면 ' + numTxt(healthS) + '시간, 탭해서 수정', 'Sleep ' + numTxt(healthS) + ' h, tap to edit'));
   }
   function healthPrevRec(){
     var keys = L.healthKeys(store);
@@ -10558,6 +10599,7 @@ html[lang="en"] .ko-only{display:none}
     return null;
   }
   function paintHealthForm(){
+    if (healthEdit) commitHealthEdit(false);
     var rec = L.readHealth(store, healthDate);
     healthW = rec.weight; healthS = rec.sleep;
     if (healthW === null || healthS === null){
@@ -10573,6 +10615,7 @@ html[lang="en"] .ko-only{display:none}
     paintCond();
   }
   function stepHealth(kind, dir){
+    if (healthEdit) commitHealthEdit(true);
     if (kind === 'w'){
       var bw = healthW === null ? 70 : healthW;
       healthW = Math.max(0, Math.min(300, Math.round((bw + dir * 0.1) * 10) / 10));
@@ -10584,7 +10627,73 @@ html[lang="en"] .ko-only{display:none}
     if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false);
     try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   }
+  /* ---------- 건강 수치 직접 입력: 숫자를 탭하면 바로 키패드 ---------- */
+  var healthEdit = null;
+  function beginHealthEdit(kind){
+    if (healthEdit) commitHealthEdit(true);
+    var b = $(kind === 'w' ? '#hWeightVal' : '#hSleepVal');
+    if (!b || b.hidden) return;
+    var block = $('#healthBlock');
+    if (block && block.hidden) return;
+    var cur = kind === 'w' ? healthW : healthS;
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'hedit';
+    inp.setAttribute('inputmode', 'decimal');
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('enterkeyhint', 'done');
+    inp.setAttribute('maxlength', '6');
+    inp.setAttribute('aria-label', kind === 'w' ? tx('체중 입력, 단위 kg', 'Weight in kg') : tx('수면 입력, 단위 시간', 'Sleep in hours'));
+    inp.value = cur === null ? '' : decTxt(cur);
+    var unitEl = b.nextElementSibling;
+    if (unitEl && unitEl.tagName === 'I') unitEl.hidden = true;
+    b.hidden = true;
+    b.parentNode.insertBefore(inp, b.nextSibling);
+    healthEdit = { kind: kind, input: inp, b: b, unit: unitEl && unitEl.tagName === 'I' ? unitEl : null, prev: cur };
+    try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {}
+    inp.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter'){ ev.preventDefault(); commitHealthEdit(true); }
+      else if (ev.key === 'Escape'){ ev.preventDefault(); commitHealthEdit(false); }
+    });
+    inp.addEventListener('blur', function(){
+      if (healthEdit && healthEdit.input === inp) commitHealthEdit(true);
+    });
+  }
+  function commitHealthEdit(apply){
+    if (!healthEdit) return;
+    var e = healthEdit;
+    healthEdit = null;
+    var raw = String(e.input.value == null ? '' : e.input.value).replace(/\s+/g, '').replace(',', '.');
+    var num = raw === '' ? NaN : Number(raw);
+    var next = e.prev;
+    if (isFinite(num)){
+      next = e.kind === 'w'
+        ? Math.round(Math.max(20, Math.min(250, num)) * 10) / 10
+        : Math.round(Math.max(0, Math.min(24, num)) * 10) / 10;
+    }
+    try { if (e.input.parentNode) e.input.parentNode.removeChild(e.input); } catch (err) {}
+    e.b.hidden = false;
+    if (e.unit) e.unit.hidden = false;
+    if (apply){ if (e.kind === 'w') healthW = next; else healthS = next; }
+    paintHealthVals();
+    if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+  }
+  [['#hWeightBox', 'w'], ['#hSleepBox', 's']].forEach(function(t){
+    var box = $(t[0]);
+    if (!box) return;
+    box.addEventListener('click', function(ev){
+      if (ev.target && ev.target.tagName === 'INPUT') return;
+      beginHealthEdit(t[1]);
+    });
+    box.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+      if (ev.target && ev.target.tagName === 'INPUT') return;
+      ev.preventDefault(); beginHealthEdit(t[1]);
+    });
+  });
   function saveHealth(){
+    if (healthEdit) commitHealthEdit(true);
     if (healthW === null && healthS === null && !healthCond){
       setHealthMsg(tx('컨디션을 고르거나 몸무게·수면을 +/−로 맞춰 주세요.', 'Pick a condition, or adjust weight and sleep with +/−.'), false);
       return;
