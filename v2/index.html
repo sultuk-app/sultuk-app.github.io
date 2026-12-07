@@ -12647,17 +12647,31 @@ html[lang="en"] .ko-only{display:none}
   function rkNum(n){ return L.commas(Math.max(0, Math.round(Number(n) || 0))); }
   function rkMedal(pos){ return pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : ''; }
   /* 내 실제 포인트: 이번 주(월~일) 적립분 / 누적 적립분.
-     앱은 처음을 제외하면 늘 적립 기록을 남기므로 둘 다 to.earn.*에서 센다.
-     예전 기록을 그대로 이어받은 기기는 잔액(to.points)이 더 클 수 있어 누적은 큰 쪽을 쓴다. */
+     랭킹은 '사용 가능 잔액'이 아니라 '지금까지 적립한 포인트'로 매긴다.
+     그래서 포인트함에서 칭호·테마·스티커를 해금해 써도 순위가 내려가지 않는다.
+     · 이번 주 = to.earn.<종류>.<날짜> 가 이번 주(월요일~)인 기록의 합
+     · 누적 = 적립 기록 합과 (잔액 + 쓴 포인트) 중 큰 쪽
+       - 잔액+사용액은 하루에 여러 번 적립된 기록(SOS 반복 등)과 예전에 넘어온 기록까지 담는다.
+       - 쓴 포인트는 to.redeemed.<상품> 기록을 포인트샵 가격표로 되살려 센다. */
+  function rkSpent(){
+    var out = 0, i, rec;
+    /* 칭호는 단계마다 값이 달라(100/300/600P) 해금한 단계 수만큼 더한다 */
+    rec = ptReadRed('title');
+    for (i = 0; i < rec.count && i < TITLES.length; i++) out += TITLES[i].p;
+    for (i = 1; i < CARD_THEMES.length; i++) out += ptReadRed('theme.' + CARD_THEMES[i].id).count * CARD_THEMES[i].cost;
+    for (i = 1; i < CARD_STICKERS.length; i++) out += ptReadRed('sticker.' + CARD_STICKERS[i].id).count * CARD_STICKERS[i].cost;
+    out += ptReadRed('coach').count * 200;   /* AI 코치 심층 패스 (shopItems와 같은 값) */
+    return out;
+  }
   function rkMine(){
     var keys = store.keys(), from = L.weekStartISO(L.todayISO());
-    var week = 0, all = 0, i, m, v;
+    var week = 0, earned = 0, i, m, v;
     for (i = 0; i < keys.length; i++){
       m = /^to\.earn\.([a-z]+)\.(\d{4}-\d{2}-\d{2})$/.exec(keys[i]);
       if (!m) continue;
       v = RK_PT[m[1]];
       if (!v) continue;
-      all += v;
+      earned += v;
       if (m[2] >= from) week += v;
     }
     var bal = 0;
@@ -12666,7 +12680,7 @@ html[lang="en"] .ko-only{display:none}
     try { nick = cmNickNow(); } catch (e) {}
     if (!nick) nick = CM_NICK_DEF;
     try { st = L.streak(L.checkinList(store), L.todayISO(), L.slipList(store)).count || 0; } catch (e) {}
-    return { nick: nick, week: week, all: Math.max(all, bal), streak: st };
+    return { nick: nick, week: week, all: Math.max(earned, bal + rkSpent()), streak: st };
   }
   function rkRows(){
     var isWeek = rkMode !== 'all';
@@ -12708,7 +12722,7 @@ html[lang="en"] .ko-only{display:none}
           '<span class="rkmemeta">' + esc(meta) + '</span>' +
         '</span>' +
         '<span class="rkmep"><b>' + rkNum(myPts) + 'P</b><em>' +
-          esc(isWeek ? tx('이번 주', 'this week') : tx('누적', 'all-time')) + '</em></span>';
+          esc(isWeek ? tx('이번 주', 'this week') : tx('누적 적립', 'all-time')) + '</em></span>';
     }
 
     var html = '';
