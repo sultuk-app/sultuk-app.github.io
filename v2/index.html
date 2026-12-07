@@ -306,7 +306,7 @@ section.block{margin-top:22px}
 /* ============ stamp card ============ */
 .stampcard{
   position:relative;border:1px solid var(--line);border-radius:20px;
-  background:var(--panel);padding:16px;overflow:hidden;
+  background:var(--panel);padding:12px 16px 14px;overflow:hidden;
 }
 .stampcard::after{
   content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
@@ -316,7 +316,7 @@ section.block{margin-top:22px}
 .streakline b{font-family:var(--font-mono);font-size:22px;font-weight:600;color:var(--amber-2);font-variant-numeric:tabular-nums}
 .streakline b{color:var(--amber-deep)}
 .streakline span{font-size:11px;color:var(--muted)}
-.stampzone{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 2px}
+.stampzone{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0 0}
 .stampbtn{
   position:relative;width:172px;height:172px;border-radius:50%;
   display:grid;place-items:center;
@@ -361,12 +361,12 @@ section.block{margin-top:22px}
 .stampbtn.slam{animation:press .45s ease 1}
 @keyframes press{0%{transform:rotate(-5deg) scale(1)}40%{transform:rotate(-2deg) scale(.9)}100%{transform:rotate(-3deg) scale(1)}}
 .stamphint{font-size:11px;color:var(--muted);text-align:center;min-height:16px}
-.marks{display:flex;gap:4px;width:100%;margin-top:14px}
+.marks{display:flex;gap:5px;width:100%;margin-top:10px}
 .marks .m{
   flex:1;min-width:0;aspect-ratio:1/.92;border-radius:6px;
   border:1px solid var(--line);background:rgba(255,255,255,.02);
   display:grid;place-items:center;position:relative;
-  font-family:var(--font-mono);font-size:8.5px;color:var(--faint);
+  font-family:var(--font-mono);font-size:10.5px;color:var(--faint);
 }
 .marks .m.on{
   border-color:transparent;
@@ -382,7 +382,7 @@ section.block{margin-top:22px}
   content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
   width:4px;height:4px;border-radius:50%;background:var(--amber);
 }
-.markscap{display:flex;justify-content:space-between;font-size:9px;color:var(--faint);padding:7px 1px 0;letter-spacing:.03em}
+.markscap{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);padding:6px 1px 0;letter-spacing:.03em}
 
 /* ============ tab panes ============ */
 .pane{display:none;animation:fade .28s ease}
@@ -397,93 +397,18 @@ section.block{margin-top:22px}
 .phead h1 em{color:var(--amber-deep)}
 .phead .lead{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.6}
 
-/* ============ video strip + cards ============ */
-.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.vchip{
-  flex:none;padding:8px 12px 7px;border-radius:13px;border:1px solid var(--line);
-  background:var(--panel);text-align:left;transition:transform .15s ease;
-  display:flex;flex-direction:column;gap:1px;min-width:58px;
+/* ============ 2줄 카드 (영상 · 다큐 · 전문가 · 책) ============ */
+.dselwrap{flex:none;display:inline-flex;align-items:center}
+.dsel{
+  appearance:none;-webkit-appearance:none;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.02em;
+  color:var(--amber-deep);background-color:#FFF4DF;
+  border:1px solid rgba(240,162,46,.5);border-radius:8px;
+  padding:3px 16px 3px 7px;line-height:1.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A4008' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;background-size:9px 9px;
 }
-.vchip:active{transform:scale(.95)}
-.vchip b{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.vchip span{font-size:9.5px;color:var(--faint);white-space:nowrap}
-.vchip.on{border-color:var(--amber);background:var(--amber-soft)}
-.vchip.on b{color:var(--amber-2)}
-.vchip.on b{color:var(--amber-deep)}
-.vchip.on span{color:var(--ink-2)}
-.vchip.pin::after{content:"오늘";display:block;font-size:8px;letter-spacing:.06em;color:var(--amber);margin-top:1px}
-html[lang="en"] .vchip.pin::after{content:"today"}
-
-.vcard{
-  display:none;border:1px solid var(--line);border-radius:22px;overflow:hidden;
-  background:var(--panel);position:relative;
-}
-.vcard.on{display:block;animation:fade .3s ease}
-.vcard.is-target{border-color:rgba(245,182,74,.45)}
-.vflag{
-  position:absolute;top:12px;left:12px;z-index:3;
-  display:none;align-items:center;gap:5px;
-  padding:4px 9px;border-radius:999px;
-  background:rgba(8,12,22,.72);border:1px solid rgba(245,182,74,.45);
-  color:var(--amber-2);font-size:9.5px;letter-spacing:.06em;font-family:var(--font-mono);
-  backdrop-filter:blur(4px);
-}
-.vflag{background:rgba(255,253,247,.86);color:var(--amber-deep)}
-.vcard.is-target .vflag{display:inline-flex}
-.vthumb{
-  display:block;position:relative;height:178px;overflow:hidden;
-  background:linear-gradient(160deg,#0a1224 0%,#16233a 55%,#2b3a52 100%);
-  -webkit-tap-highlight-color:transparent;
-}
-.vthumb:active .vplay{transform:translate(-50%,-50%) scale(.94)}
-
-  .vthumb{background:linear-gradient(160deg,#26364c 0%,#3c506a 60%,#6a5a44 100%)}
-
-.vthumb::after{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(60% 50% at 76% 86%, rgba(245,182,74,.38), transparent 70%),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
-}
-.vthumb .rec{
-  position:absolute;left:14px;bottom:12px;z-index:2;
-  display:flex;align-items:center;gap:5px;
-  font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.72);
-}
-.vthumb .rec i{width:5px;height:5px;border-radius:50%;background:#ef6a4a;animation:blip 2s infinite}
-.vthumb .big{
-  position:absolute;right:16px;bottom:4px;z-index:2;
-  font-family:var(--font-num);font-size:74px;line-height:1;
-  color:rgba(255,255,255,.13);letter-spacing:0;
-}
-.vthumb .ofnum{
-  position:absolute;right:18px;top:14px;z-index:2;
-  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:rgba(255,255,255,.5);
-}
-.vplay{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
-  width:52px;height:52px;border-radius:50%;
-  display:grid;place-items:center;
-  border:1.4px solid rgba(255,231,180,.7);
-  background:rgba(10,16,28,.34);backdrop-filter:blur(3px);
-  box-shadow:0 0 26px rgba(245,182,74,.35);
-}
-.vplay svg{width:18px;height:18px;color:#ffe7b4;margin-left:2px}
-.vbody{padding:15px 16px 16px}
-.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.vdaylbl{font-family:var(--font-head);font-size:15px;letter-spacing:.01em}
-.vcat{
-  display:inline-flex;align-items:center;gap:4px;flex:none;
-  padding:3px 9px;border-radius:999px;font-size:10px;letter-spacing:.01em;
-  color:var(--ink-2);background:rgba(255,255,255,.05);border:1px solid var(--line);
-  white-space:nowrap;
-}
-.vcat{background:rgba(255,255,255,.72)}
-.vreal{
-  margin-top:8px;font-size:10.5px;line-height:1.55;color:var(--faint);
-  font-family:var(--font-mono);letter-spacing:.005em;word-break:keep-all;
-}
+.dsel:focus{outline:none;box-shadow:0 0 0 2px rgba(240,162,46,.28)}
 .vquote{
   margin-top:9px;font-size:13.5px;line-height:1.72;color:var(--ink-2);
   letter-spacing:-.003em;
@@ -1438,8 +1363,6 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
   .ledger{margin:0 -24px;padding:14px 24px 15px}
   .dnum{font-size:96px}
   .phead h1{font-size:32px}
-  .vthumb{height:230px}
-  .vthumb .big{font-size:96px}
   .stampzone{flex-direction:row;justify-content:center;gap:28px}
   .stampcard .marks{margin-top:18px}
   .vescape{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
@@ -1641,7 +1564,7 @@ body{
 
 /* ---------- 카드 표면: 흰 종이 + 옅은 그림자 ---------- */
 .win,.stampcard,.card,.badgeroad,.hhero,.hform,.quote,.note,.auditgender,.aq,.auditres,
-.hcard,.callrow,.starget,.ptbox,.pushcard,.vcard,.comm{
+.hcard,.callrow,.starget,.ptbox,.pushcard,.comm{
   box-shadow:0 16px 32px -24px rgba(24,68,110,.40), 0 1px 0 rgba(255,255,255,.9);
 }
 .win,.stampcard,.card,.badgeroad,.hhero,.hform,.quote,.note,.auditgender,.aq,.hcard,.callrow,.starget,.ptbox,.pushcard{
@@ -1654,8 +1577,6 @@ body{
 /* ---------- 선택 상태: 민트 ---------- */
 .chip.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft)}
 .chip.on b{color:var(--mint-2)}
-.vchip.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft)}
-.vchip.on b{color:var(--mint-2)}
 .mood.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft);color:var(--mint-2)}
 .attbtn.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft);color:var(--mint-2)}
 .aopt.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft);color:var(--mint-2)}
@@ -1708,20 +1629,6 @@ body{
 .streakline b{color:#B26A08}
 
 /* ---------- 영상 카드 ---------- */
-.vthumb{background:linear-gradient(158deg,#CBE8FB 0%,#E4F3FF 54%,#FFF0CB 100%)}
-.vthumb::after{
-  background:
-    radial-gradient(58% 48% at 76% 88%, rgba(248,190,80,.42), transparent 70%),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.5) 0 1px, transparent 1px 4px);
-}
-.vthumb .rec{color:rgba(30,60,90,.55)}
-.vthumb .rec i{background:#E4603C}
-.vthumb .big{color:rgba(30,70,110,.10)}
-.vthumb .ofnum{color:rgba(30,60,90,.45)}
-.vplay{border:1.4px solid #fff;background:rgba(255,255,255,.72);box-shadow:0 10px 24px -10px rgba(26,92,140,.55)}
-.vplay svg{color:#B26A08}
-.vflag{background:rgba(255,255,255,.92);border-color:rgba(224,148,40,.45);color:#8A4008}
-.vcat{background:#F2FAFF;border-color:rgba(30,41,59,.10);color:#3F5D78}
 .vlink{background:#F7FBFF;border-color:rgba(30,41,59,.09)}
 .vlink svg{color:var(--sky-2)}
 .listnote{color:#7A8C9E}
@@ -2071,44 +1978,40 @@ body{
 .rcard.srs::before{background:linear-gradient(180deg,rgba(240,162,46,.92),rgba(224,106,68,.6))}
 .rbadge.srs{color:#FFF8E9;background:var(--amber-deep);letter-spacing:.05em}
 .srs .rwhy strong{color:var(--amber-deep);font-weight:700}
-.srs .serieslead{margin:9px 0 0}
-.srs .serieslead .sday{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;color:var(--amber-deep);margin-bottom:2px}
-.srs .serieslead .sday em{font-style:normal;font-family:var(--font-num);font-size:13px;letter-spacing:0;vertical-align:-1px}
-.srs .serieslead #vSub{display:block}
-.srs .strip{padding:7px 0 9px}
-.srs .vcard{border-radius:15px;border-color:rgba(30,41,59,.1);box-shadow:none}
-.srs .vbody{padding:13px 13px 14px}
-.srs .listnote{margin-top:8px;padding:0}
-.rlist{margin-top:11px;display:flex;flex-direction:column;gap:9px}
+.srs .listnote{margin-top:6px;padding:0}
+.rlist{margin-top:10px;display:flex;flex-direction:column;gap:7px}
 .rcard{
-  position:relative;border:1px solid rgba(30,41,59,.11);border-radius:16px;background:#fff;
-  padding:12px 13px 11px 16px;
-  box-shadow:0 14px 28px -24px rgba(24,68,110,.42), 0 1px 0 rgba(255,255,255,.9);
+  position:relative;border:1px solid rgba(30,41,59,.11);border-radius:14px;background:#fff;
+  padding:9px 11px 10px 15px;
+  box-shadow:0 12px 24px -22px rgba(24,68,110,.38), 0 1px 0 rgba(255,255,255,.9);
 }
 .rcard::before{
-  content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;
   border-radius:0 3px 3px 0;background:var(--sky);
 }
 .rcard.exp::before{background:var(--mint)}
-.rtop{display:flex;align-items:center;gap:6px;min-width:0}
+.rtop{display:flex;align-items:center;gap:6px;min-width:0;min-height:21px}
 .rbadge{
   flex:none;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;
   color:var(--sky-2);background:var(--sky-soft);border-radius:5px;padding:2px 6px;
 }
 .rcard.exp .rbadge{color:var(--mint-2);background:var(--mint-soft)}
 .rchan{
-  min-width:0;font-size:9.5px;color:var(--faint);
+  flex:0 1 auto;min-width:0;font-size:9.5px;color:var(--faint);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .rtime{flex:none;margin-left:auto;font-family:var(--font-mono);font-size:8.5px;color:var(--faint);letter-spacing:.01em}
-.rtitle{margin-top:7px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.rtitle{
+  margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
 .rtitle em{color:var(--muted);font-weight:500;font-size:11px}
-.rwhy{margin-top:5px;font-size:11px;line-height:1.64;color:var(--muted);word-break:keep-all}
+.rwhy{margin-top:4px;font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .rlink{
-  margin-top:9px;display:inline-flex;align-items:center;gap:5px;
-  padding:7px 11px;border-radius:10px;
+  flex:none;margin-top:0;margin-left:auto;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:8px;line-height:1.35;white-space:nowrap;
   border:1px solid rgba(91,184,236,.38);background:#F4FAFF;
-  color:var(--sky-2);font-size:10.5px;font-weight:700;letter-spacing:.01em;
+  color:var(--sky-2);font-size:10px;font-weight:700;letter-spacing:.01em;
 }
 .rcard.exp .rlink{border-color:rgba(44,184,148,.38);background:#F3FCF8;color:var(--mint-2)}
 .rlink:active{transform:scale(.97)}
@@ -2120,32 +2023,38 @@ button.rlink{
 
 /* ---------- 금주 추천 도서 ---------- */
 .bktag{
-  display:inline-flex;align-items:center;
-  margin-bottom:6px;padding:2px 8px;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;
+  margin-bottom:0;padding:2px 8px;border-radius:999px;
   font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;
   border:1px solid transparent;
 }
 .bktag.t1{color:#0A7A61;background:var(--mint-soft);border-color:rgba(44,184,148,.32)}
 .bktag.t2{color:#0B6FA4;background:var(--sky-soft);border-color:rgba(91,184,236,.32)}
 .bktag.t3{color:var(--amber-deep);background:var(--amber-soft);border-color:rgba(240,162,46,.32)}
-.bklist{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.bklist{margin-top:10px;display:flex;flex-direction:column;gap:7px}
 .bkcard{
-  position:relative;border:1px solid rgba(30,41,59,.11);border-radius:16px;
+  position:relative;border:1px solid rgba(30,41,59,.11);border-radius:14px;
   background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF3 100%);
-  padding:12px 13px 11px 16px;
-  box-shadow:0 14px 28px -24px rgba(24,68,110,.42), 0 1px 0 rgba(255,255,255,.9);
+  padding:9px 11px 10px 15px;
+  box-shadow:0 12px 24px -22px rgba(24,68,110,.38), 0 1px 0 rgba(255,255,255,.9);
 }
 .bkcard::before{
-  content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;
   border-radius:0 3px 3px 0;
   background:linear-gradient(180deg,rgba(240,162,46,.85),rgba(224,106,68,.65));
 }
-.bktitle{font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.bktitle{
+  margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
 .bktitle em{display:block;margin-top:2px;font-size:10px;font-weight:500;color:var(--faint);line-height:1.4}
-.bkauthor{margin-top:3px;font-size:10px;color:var(--faint);font-family:var(--font-mono);letter-spacing:.01em}
-.bkwhy{margin-top:6px;font-size:11px;line-height:1.64;color:var(--muted);word-break:keep-all}
+.bkauthor{
+  flex:0 1 auto;min-width:0;margin-top:0;font-size:9.5px;color:var(--faint);font-family:var(--font-mono);letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bkwhy{margin-top:4px;font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .bklink{
-  margin-top:8px;margin-left:0;padding:6px 10px;font-size:10px;
+  margin-top:0;margin-left:auto;padding:4px 9px;font-size:10px;
   border-color:rgba(240,162,46,.4);background:#FFF9EC;color:var(--amber-deep);
 }
 
@@ -2178,23 +2087,24 @@ button.rlink{
 .mpmsg{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--mint-2);word-break:keep-all}
 .mpmsg[hidden]{display:none}
 .mpmsg.warn{color:#A8520A}
-.mypicklist{display:flex;flex-direction:column;gap:9px;margin-top:9px}
-.mypick{position:relative;border:1px solid rgba(30,41,59,.11);border-radius:16px;padding:11px 12px 10px 16px;
+.mypicklist{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.mypick{position:relative;border:1px solid rgba(30,41,59,.11);border-radius:14px;padding:9px 11px 10px 15px;
   background:linear-gradient(180deg,#FFFFFF 0%,#F6FCF9 100%);
-  box-shadow:0 14px 28px -26px rgba(24,68,110,.4)}
-.mypick::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;
+  box-shadow:0 12px 24px -22px rgba(24,68,110,.38)}
+.mypick::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;
   background:linear-gradient(180deg,rgba(44,184,148,.85),rgba(91,184,236,.6))}
-.mptag{display:inline-flex;padding:2px 8px;border-radius:999px;font-family:var(--font-mono);font-size:8.5px;
+.mptag{flex:none;display:inline-flex;padding:2px 8px;border-radius:999px;font-family:var(--font-mono);font-size:8.5px;
   letter-spacing:.06em;color:#0A7A61;background:var(--mint-soft);border:1px solid rgba(44,184,148,.3)}
 .mypick[data-kind="book"] .mptag{color:#0B6FA4;background:var(--sky-soft);border-color:rgba(91,184,236,.32)}
-.mptitle{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.mptitle{margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .mptitle a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(44,184,148,.45)}
-.mpwhy{margin-top:5px;font-size:11px;line-height:1.62;color:var(--muted);word-break:keep-all}
-.mpacts{display:flex;align-items:center;gap:7px;margin-top:8px}
-.mplink{margin-top:0;margin-left:0;padding:6px 10px;font-size:10px;
+.mpwhy{font-style:normal;font-size:10.5px;font-weight:500;color:var(--faint)}
+.mpacts{display:flex;align-items:center;gap:6px;margin-top:0;margin-left:auto}
+.mplink{margin-top:0;margin-left:0;padding:3px 8px;font-size:9.5px;
   border-color:rgba(44,184,148,.4);background:#F2FCF8;color:var(--mint-2)}
-.mpdel{margin-left:auto;padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);
-  background:none;color:var(--faint);font-size:10px;font-family:var(--font-body)}
+.mpdel{margin-left:0;padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);
+  background:none;color:var(--faint);font-size:9.5px;font-family:var(--font-body);line-height:1.35}
 .mpdel.arm{color:#B04A2C;border-color:rgba(224,106,68,.55);background:rgba(224,106,68,.08);font-weight:700}
 .mpempty{margin:9px 2px 0;padding:14px 12px;border-radius:12px;text-align:center;border:1px dashed var(--line);
   font-size:10.5px;line-height:1.6;color:var(--faint);word-break:keep-all}
@@ -3221,14 +3131,98 @@ html[lang="en"] .ko-only{display:none}
 .phead.h1only h1{font-size:23px;margin-top:0;letter-spacing:-.01em}
 .phead.h1only h1::after{content:"";display:block;width:34px;height:3px;border-radius:2px;margin-top:9px;
   background:linear-gradient(90deg,var(--amber),rgba(224,106,68,.55))}
-.srs .vbody{padding:11px 12px 12px}
-.srs .vreal{margin:0}
 .sliphead{justify-content:flex-end}
 #hBigWrap.empty, #hBigWrap.empty + .hbigfoot, #hBigWrap.empty + .hbigfoot + .hbigdates{display:none}
 .hbigempty{padding:16px 0 8px;text-align:center}
 .pvblock .chip{min-width:0;padding:8px 13px}
 .pvblock .chip b{font-size:13.5px}
 
+/* ============ v2.2 · 큰 버튼식 간소화 + 큰 글씨 ============ */
+/* --- 큰 버튼 (카테고리·기능 열기) --- */
+.biglist{display:flex;flex-direction:column;gap:11px;margin:16px 0 6px}
+.openbtn{
+  display:flex;align-items:center;gap:13px;width:100%;min-height:64px;text-align:left;
+  padding:13px 14px;border-radius:18px;border:1px solid rgba(30,41,59,.06);
+  background:#fff;box-shadow:0 12px 24px -22px rgba(24,68,110,.5);
+  font-family:var(--font-body);color:var(--ink);transition:transform .12s ease;
+}
+.openbtn:active{transform:scale(.992)}
+.openbtn .bi{
+  flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+  font-size:22px;background:#FFF3DC;border:0;
+}
+.openbtn .bi.c-amber{background:linear-gradient(180deg,#FFF4DE,#FFE7BC)}
+.openbtn .bi.c-mint{background:linear-gradient(180deg,#E8FBF4,#CCF3E4)}
+.openbtn .bi.c-sky{background:linear-gradient(180deg,#EAF6FF,#D3EBFF)}
+.openbtn .bt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.openbtn .bt em{order:-1;font-style:normal;font-size:11.5px;line-height:1.3;color:#8B9AAB;letter-spacing:.01em}
+.openbtn .bt b{font-size:17px;font-weight:800;letter-spacing:-.015em;line-height:1.32;color:var(--ink);word-break:keep-all}
+.openbtn .bt .bsub{font-size:12px;line-height:1.4;color:var(--muted);word-break:keep-all}
+.openbtn .bt .bsub:empty{display:none}
+.openbtn .bgo{flex:none;font-size:12px;font-weight:800;color:var(--amber-deep);
+  background:var(--amber-soft);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.openbtn .bc{flex:none;width:16px;text-align:center;font-size:20px;line-height:1;color:#B6C2CF;transition:transform .2s ease}
+.openbtn.on .bc{transform:rotate(90deg);color:var(--amber-deep)}
+.openbtn.on{border-color:rgba(240,162,46,.45);background:#FFFCF4}
+.openbtn[hidden]{display:none}
+.openbtn.mint .bi{background:linear-gradient(180deg,#E8FBF4,#CCF3E4)}
+.openbtn.sky .bi{background:linear-gradient(180deg,#EAF6FF,#D3EBFF)}
+
+/* --- 접히는 구역 --- */
+.foldsec[hidden]{display:none!important}
+.foldsec{margin-top:14px}
+.foldcap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 9px}
+.foldcap b{font-size:15.5px;font-weight:800;color:var(--ink-2)}
+.foldcap .foldx{font-size:12.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;background:#fff}
+
+/* --- 카테고리 묶음 (중독탈출기) --- */
+.catsec[hidden]{display:none!important}
+.catsec{margin-top:12px}
+[hidden]{display:none!important}
+.catsec .recohead{display:none}
+#sec-recoQuit,#sec-recoDoc,#sec-recoExp,#sec-recoBooks,#sec-recoMine,#noteBlock,#healthBlock,#stampBlock{scroll-margin-top:74px}
+
+/* --- 오늘 탭: 메뉴와 큰 숫자 --- */
+#stampBlock .blockhead h2{font-size:19px}
+.slipstat b{font-size:29px}
+.slipstat em{font-size:11.5px}
+.slipstat span{font-size:12px}
+.slipmsg{font-size:13.5px}
+.slipbtn{font-size:14px;padding:12px 10px}
+.pactban,.nyban{display:none!important}
+
+/* --- SOS 메뉴 · 로드맵 메뉴 --- */
+#subnav.biglist{background:none;border:0;border-radius:0;padding:0;margin-top:6px;overflow:visible}
+.sosback{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:700;color:var(--ink-2)}
+
+/* --- 큰 글씨 (가독성) --- */
+.phead h1,.phead.h1only h1{font-size:28px}
+.blockhead h2{font-size:19px}
+.blockhead .meta{font-size:12px}
+.lead{font-size:14px}
+.rtitle,.bktitle,.mptitle{font-size:15px;line-height:1.42}
+.rchan,.bkauthor{font-size:11.5px}
+.rbadge,.bktag,.mptag{font-size:10.5px;padding:3px 8px}
+.rlink{font-size:12px;padding:5px 10px}
+.rlist,.bklist,.mypicklist{gap:9px}
+.recosearch input{font-size:15px}
+.recosum .rscount,.recyt{font-size:12.5px}
+.quote p{font-size:16.5px}
+.quote .qa{font-size:12px}
+.notesave{font-size:14.5px;padding:11px 18px}
+.notein,.cmtext{font-size:14.5px}
+.note-date b{font-size:15px}
+.cmbody{font-size:14.5px}
+.cmname b{font-size:13px}
+.cftime{font-size:11px}
+.helplead{font-size:13px}
+.fine{font-size:11.5px}
+.sosfoot,.cmfoot{font-size:12px}
+.foot{font-size:11px}
+.hfield > span{font-size:12.5px}
+.hin input{font-size:15px}
+.blockhead{padding-bottom:11px}
 </style>
 </head>
 <body>
@@ -3313,58 +3307,7 @@ html[lang="en"] .ko-only{display:none}
         </div>
       </div>
 
-      <button class="pactban" id="pactBan" type="button" aria-label="금주 약속카드 만들기">
-        <span class="pactban-ic" aria-hidden="true">🤝</span>
-        <span class="pactban-tx">
-          <b>금주 약속카드</b>
-          <span class="pactban-s" id="pactBanSub"></span>
-        </span>
-        <span class="pactban-go" id="pactBanGo">만들기</span>
-      </button>
-
-      <button class="nyban" id="nyBan" type="button" aria-label="2027 새해 30일 금주 챌린지 열기">
-        <span class="nyban-ic" aria-hidden="true">🎍</span>
-        <span class="nyban-tx">
-          <b>2027 30일 챌린지</b>
-          <span class="nyban-s" id="nyBanSub"></span>
-        </span>
-        <span class="nyban-go" id="nyBanGo">예약</span>
-      </button>
-
-      <div class="pvblock">
-        <div class="pvhead">
-          <b>미리보기</b>
-        </div>
-        <div class="chips" id="pvChips">
-          <button class="chip" data-day="1" aria-label="1일차"><b>1</b></button>
-          <button class="chip" data-day="3" aria-label="3일차"><b>3</b></button>
-          <button class="chip" data-day="7" aria-label="7일차"><b>7</b></button>
-          <button class="chip" data-day="14" aria-label="14일차"><b>14</b></button>
-          <button class="chip" data-day="30" aria-label="30일차"><b>30</b></button>
-          <button class="chip" data-day="100" aria-label="100일차"><b>100</b></button>
-          <button class="chip" data-day="365" aria-label="365일차"><b>365</b></button>
-        </div>
-        <div class="pvnote" id="pvNote">
-          <span id="pvNoteText">미리보기 30일차 · 실제 5일차</span>
-          <button id="pvOff">돌아가기</button>
-        </div>
-      </div>
-
-      <section class="block">
-        <div class="win">
-          <div class="win-head">
-            <span>유혹 시간대</span>
-            <span class="win-status" id="winStatus">유혹까지 5시간 20분</span>
-          </div>
-          <div class="band">
-            <div class="track"><div class="risk"></div></div>
-            <div class="now" id="nowMark"></div>
-          </div>
-          <div class="ticks"><span>18시</span><span>21시</span><span>00시</span><span>03시</span><span>06시</span></div>
-        </div>
-      </section>
-
-      <section class="block">
+      <section class="block" id="stampBlock">
         <div class="blockhead">
           <h2>오늘의 출석</h2>
           <div class="streakline"><b id="streakNum">0</b><span>일 연속</span></div>
@@ -3384,7 +3327,72 @@ html[lang="en"] .ko-only{display:none}
           <div class="marks" id="marks"></div>
           <div class="markscap"><span>2주 전</span><span>오늘</span></div>
         </div>
+      </section>
 
+      <div class="biglist" id="todayMenu">
+        <button class="openbtn" id="pactBan" type="button" aria-label="금주 약속카드 만들기">
+          <span class="bi c-amber" aria-hidden="true">🤝</span>
+          <span class="bt"><em>함께 약속</em><b>금주 약속카드</b><span class="bsub" id="pactBanSub"></span></span>
+          <span class="bgo" id="pactBanGo">만들기</span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" id="nyBan" type="button" aria-label="2027 새해 30일 금주 챌린지 열기">
+          <span class="bi c-mint" aria-hidden="true">🎍</span>
+          <span class="bt"><em>새해 준비</em><b>2027 30일 챌린지</b><span class="bsub" id="nyBanSub"></span></span>
+          <span class="bgo" id="nyBanGo">예약</span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" id="slipQuick" type="button" aria-label="오늘 술 마셨다면 기록하기">
+          <span class="bi c-amber" aria-hidden="true">🥃</span>
+          <span class="bt"><em>솔직한 기록</em><b>오늘 술 마셨다면</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-slip" aria-expanded="false" aria-controls="sec-slip">
+          <span class="bi c-sky" aria-hidden="true">📊</span>
+          <span class="bt"><em>기록</em><b>금주율 · 누적</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#noteBlock" aria-expanded="false" aria-controls="noteBlock">
+          <span class="bi c-amber" aria-hidden="true">📝</span>
+          <span class="bt"><em>하루 한 줄</em><b>노트 · 사진</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#healthBlock" aria-expanded="false" aria-controls="healthBlock">
+          <span class="bi c-mint" aria-hidden="true">💪</span>
+          <span class="bt"><em>몸의 변화</em><b>건강 기록</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-win" aria-expanded="false" aria-controls="sec-win">
+          <span class="bi c-sky" aria-hidden="true">⏰</span>
+          <span class="bt"><em>미리 알기</em><b>유혹 시간대</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-quote" aria-expanded="false" aria-controls="sec-quote">
+          <span class="bi c-amber" aria-hidden="true">💬</span>
+          <span class="bt"><em>오늘의 한 줄</em><b>오늘의 명언</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-pv" aria-expanded="false" aria-controls="sec-pv">
+          <span class="bi c-sky" aria-hidden="true">👀</span>
+          <span class="bt"><em>앞날 미리 보기</em><b>미리보기</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <section class="block" id="sec-quote" hidden>
+        <div class="blockhead">
+          <h2>오늘의 한 줄</h2>
+          <span class="meta" id="quoteMeta">D+1</span>
+        </div>
+        <div class="quote">
+          <span class="qmark" aria-hidden="true">“</span>
+          <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
+          <span class="qa" id="quoteAuthor">— 술뚝</span>
+        </div>
+      </section>
+
+      <section class="foldsec" id="sec-slip" hidden>
+        <div class="foldcap"><b>📊 금주율 · 누적</b><button class="foldx" type="button" data-toggle="#sec-slip">접기</button></div>
         <div class="slipcard" id="slipCard">
           <div class="sliphead">
             <span class="slipmode" id="slipModeTag">완전 금주</span>
@@ -3410,19 +3418,40 @@ html[lang="en"] .ko-only{display:none}
         </div>
       </section>
 
-      <section class="block">
-        <div class="blockhead">
-          <h2>오늘의 한 줄</h2>
-          <span class="meta" id="quoteMeta">D+1</span>
-        </div>
-        <div class="quote">
-          <span class="qmark" aria-hidden="true">“</span>
-          <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
-          <span class="qa" id="quoteAuthor">— 술뚝</span>
+      <section class="block" id="sec-win" hidden>
+        <div class="win">
+          <div class="win-head">
+            <span>유혹 시간대</span>
+            <span class="win-status" id="winStatus">유혹까지 5시간 20분</span>
+          </div>
+          <div class="band">
+            <div class="track"><div class="risk"></div></div>
+            <div class="now" id="nowMark"></div>
+          </div>
+          <div class="ticks"><span>18시</span><span>21시</span><span>00시</span><span>03시</span><span>06시</span></div>
         </div>
       </section>
 
-      <section class="block" id="healthBlock">
+      <div class="pvblock" id="sec-pv" hidden>
+        <div class="pvhead">
+          <b>미리보기</b>
+        </div>
+        <div class="chips" id="pvChips">
+          <button class="chip" data-day="1" aria-label="1일차"><b>1</b></button>
+          <button class="chip" data-day="3" aria-label="3일차"><b>3</b></button>
+          <button class="chip" data-day="7" aria-label="7일차"><b>7</b></button>
+          <button class="chip" data-day="14" aria-label="14일차"><b>14</b></button>
+          <button class="chip" data-day="30" aria-label="30일차"><b>30</b></button>
+          <button class="chip" data-day="100" aria-label="100일차"><b>100</b></button>
+          <button class="chip" data-day="365" aria-label="365일차"><b>365</b></button>
+        </div>
+        <div class="pvnote" id="pvNote">
+          <span id="pvNoteText">미리보기 30일차 · 실제 5일차</span>
+          <button id="pvOff">돌아가기</button>
+        </div>
+      </div>
+
+      <section class="block" id="healthBlock" hidden>
         <div class="blockhead">
           <h2>건강 체크</h2>
           <span class="meta" id="healthCount">0일 기록</span>
@@ -3500,7 +3529,7 @@ html[lang="en"] .ko-only{display:none}
         <div class="hlist" id="healthList"></div>
       </section>
 
-      <section class="block" id="noteBlock">
+      <section class="block" id="noteBlock" hidden>
         <div class="blockhead">
           <h2>금주 노트</h2>
           <span class="meta" id="noteCount">0편</span>
@@ -3576,10 +3605,12 @@ html[lang="en"] .ko-only{display:none}
 
     </section>
 
+    </section>
+
     <!-- ======================= 중독탈출기 ======================= -->
     <section class="pane" id="pane-videos">
 
-      <div class="phead h1only">
+<div class="phead h1only">
         <h1>중독탈출기</h1>
       </div>
 
@@ -3589,287 +3620,216 @@ html[lang="en"] .ko-only{display:none}
           placeholder="영상·책 검색" aria-label="중독탈출기 검색">
         <button type="button" class="rsclear" id="recoSearchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
+
       <div class="recosum" id="recoSummary" hidden>
         <span class="rscount" id="recoCount">검색 결과 0건</span>
         <a class="recyt" id="recoYtMore" href="https://www.youtube.com/results?search_query=%EA%B8%88%EC%A3%BC" target="_blank" rel="noopener">🔎 유튜브에서 더 찾기</a>
       </div>
-      <p class="recoempty" id="recoEmpty" hidden>검색 결과 없음</p>
 
-      <div class="corner-nav" id="recoNav" role="tablist" aria-label="중독탈출기 목차">
-        <button class="cnav on" type="button" data-jump="recoQuit" role="tab" aria-selected="true"><b>금주 후기</b><span>7편</span></button>
-        <button class="cnav" type="button" data-jump="recoDoc" role="tab" aria-selected="false"><b>다큐</b><span>5편</span></button>
-        <button class="cnav" type="button" data-jump="recoExp" role="tab" aria-selected="false"><b>전문가</b><span>5편</span></button>
-        <button class="cnav" type="button" data-jump="recoBooks" role="tab" aria-selected="false"><b>금주 도서</b><span>6권</span></button>
+      <p class="recoempty" id="recoEmpty" hidden>
+
+      <div class="biglist" id="recoCats">
+        <button class="openbtn" type="button" data-toggle="#sec-recoQuit" aria-expanded="false" aria-controls="sec-recoQuit">
+          <span class="bi c-amber" aria-hidden="true">🎤</span>
+          <span class="bt"><em>7편 · 타임오너 365일 영상</em><b>유튜버 금주 후기</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-recoDoc" aria-expanded="false" aria-controls="sec-recoDoc">
+          <span class="bi c-amber" aria-hidden="true">🎞</span>
+          <span class="bt"><em>5편 · KBS·EBS 중독 다큐</em><b>다큐멘터리</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-recoExp" aria-expanded="false" aria-controls="sec-recoExp">
+          <span class="bi c-amber" aria-hidden="true">🩺</span>
+          <span class="bt"><em>5편 · 정신건강의학과 전문의</em><b>전문가·의사 영상</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-recoBooks" aria-expanded="false" aria-controls="sec-recoBooks">
+          <span class="bi c-amber" aria-hidden="true">📚</span>
+          <span class="bt"><em>6권 · 중독·마음 치료</em><b>금주 도서</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-recoMine" aria-expanded="false" aria-controls="sec-recoMine">
+          <span class="bi c-amber" aria-hidden="true">⭐</span>
+          <span class="bt"><em>내가 저장한 목록 · 제보 양식</em><b>내 추천 · 제보</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
       </div>
 
-      <!-- ---------- 1. 유튜버들의 금주 후기 (6편 + 타임오너 시리즈) ---------- -->
+      <section class="catsec" id="sec-recoQuit" hidden aria-label="🎤 유튜버 금주 후기">
+        <div class="foldcap"><b>🎤 유튜버 금주 후기</b><button class="foldx" type="button" data-toggle="#sec-recoQuit">접기</button></div>
       <div class="recohead" id="recoQuit">
         <h2><span class="ic" aria-hidden="true">🎤</span>금주 후기</h2>
       </div>
 
       <div class="rlist" id="recoQuitList">
         <article class="rcard srs" id="recoSeries">
-          <div class="rtop"><span class="rbadge srs">시리즈</span><span class="rchan">타임오너</span></div>
-          <p class="rtitle">타임오너 · 365일 금주 영상</p>
-          <div class="strip" id="strip" role="tablist" aria-label="일차 선택"></div>
-
-          <div id="cards">
-
-        <article class="vcard" data-day="1" data-level="5" data-short="첫날">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=L7ehZvcMIyE" aria-label="타임오너 Day 1 영상 열기">
-            <span class="big">01</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 1] 금주 전 마지막으로 마신 술은?</p>
+          <div class="rtop">
+            <span class="rbadge srs">시리즈</span>
+            <span class="rchan">타임오너</span>
+            <span class="dselwrap"><select class="dsel" id="daySelect" aria-label="일차 선택">
+                <option value="1" data-url="https://www.youtube.com/watch?v=L7ehZvcMIyE" data-title="[일일금주영상 Day 1] 금주 전 마지막으로 마신 술은?">Day 1</option>
+                <option value="3" data-url="https://www.youtube.com/watch?v=M6RJSO-2ieE" data-title="[일일금주영상 DAY 3] 금단현상 함께 이겨냅시다.">Day 3</option>
+                <option value="7" data-url="https://www.youtube.com/watch?v=e3fDsutVW_k" data-title="[일일금주영상 Day 7] 금주 일주일 어떤 변화가 있을까?">Day 7</option>
+                <option value="14" data-url="https://www.youtube.com/watch?v=uRdTTsMiRTM" data-title="[일일금주영상 Day 14] 알코올중독. 술이 잘못한거야? 내가 잘못한거야?">Day 14</option>
+                <option value="30" data-url="https://www.youtube.com/watch?v=KotXPnvqRXw" data-title="[일일금주영상 Day 30] 술 그만 좀 주시면 안될까요??">Day 30</option>
+                <option value="60" data-url="https://www.youtube.com/watch?v=4QbytnyVnW8" data-title="[일일금주영상 Day 60] 꾸준함이 가져오는 삶의 변화">Day 60</option>
+                <option value="100" data-url="https://www.youtube.com/shorts/74lDHkjtGVU" data-title="[일일금주영상 Day 100] 금주 100일 달성">Day 100</option>
+                <option value="200" data-url="https://www.youtube.com/shorts/3ZJ0xuKk2lo" data-title="[일일금주영상 Day 200] 금주 200일 달성">Day 200</option>
+                <option value="365" data-url="https://www.youtube.com/watch?v=aJ0dfx8eFN8" data-title="[일일금주영상 Day 365] (금주 1년 달성) 알코올 의존에서 벗어나는 삶의 방식 10번째">Day 365</option>
+            </select></span>
+            <a class="rlink" id="seriesLink" href="https://www.youtube.com/watch?v=L7ehZvcMIyE">▶ 보기</a>
           </div>
-        </article>
-
-        <article class="vcard" data-day="3" data-level="5" data-short="금단">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=M6RJSO-2ieE" aria-label="타임오너 Day 3 영상 열기">
-            <span class="big">03</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 DAY 3] 금단현상 함께 이겨냅시다.</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="7" data-level="4" data-short="1주 변화">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=e3fDsutVW_k" aria-label="타임오너 Day 7 영상 열기">
-            <span class="big">07</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 7] 금주 일주일 어떤 변화가 있을까?</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="14" data-level="3" data-short="중독 이해">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=uRdTTsMiRTM" aria-label="타임오너 Day 14 영상 열기">
-            <span class="big">14</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 14] 알코올중독. 술이 잘못한거야? 내가 잘못한거야?</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="30" data-level="3" data-short="술자리">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=KotXPnvqRXw" aria-label="타임오너 Day 30 영상 열기">
-            <span class="big">30</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 30] 술 그만 좀 주시면 안될까요??</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="60" data-level="2" data-short="꾸준함">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=4QbytnyVnW8" aria-label="타임오너 Day 60 영상 열기">
-            <span class="big">60</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 60] 꾸준함이 가져오는 삶의 변화</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="100" data-level="2" data-short="100일">
-          <a class="vthumb" href="https://www.youtube.com/shorts/74lDHkjtGVU" aria-label="타임오너 Day 100 영상 열기">
-            <span class="big">100</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 100] 금주 100일 달성</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="200" data-level="2" data-short="200일">
-          <a class="vthumb" href="https://www.youtube.com/shorts/3ZJ0xuKk2lo" aria-label="타임오너 Day 200 영상 열기">
-            <span class="big">200</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 200] 금주 200일 달성</p>
-          </div>
-        </article>
-
-        <article class="vcard" data-day="365" data-level="1" data-short="1년">
-          <a class="vthumb" href="https://www.youtube.com/watch?v=aJ0dfx8eFN8" aria-label="타임오너 Day 365 영상 열기">
-            <span class="big">365</span>
-            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a>
-          <div class="vbody">
-            <p class="vreal">[일일금주영상 Day 365] (금주 1년 달성) 알코올 의존에서 벗어나는 삶의 방식 10번째</p>
-          </div>
-        </article>
-          </div>
+          <p class="rtitle" id="seriesTitle">[일일금주영상 Day 1] 금주 전 마지막으로 마신 술은?</p>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">30일</span><span class="rchan">술익는집</span></div>
+          <div class="rtop"><span class="rbadge">30일</span><span class="rchan">술익는집</span><a class="rlink" href="https://www.youtube.com/watch?v=cO_R4Ar41Mo">▶ 보기</a></div>
           <p class="rtitle">한 달 동안 술을 끊어 봤습니다</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=cO_R4Ar41Mo">▶ 보기</a>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">100일</span><span class="rchan">오마르의 삶</span></div>
+          <div class="rtop"><span class="rbadge">100일</span><span class="rchan">오마르의 삶</span><a class="rlink" href="https://www.youtube.com/watch?v=HpIoewVWGdo">▶ 보기</a></div>
           <p class="rtitle">100일 금주, 변화와 느낀점</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=HpIoewVWGdo">▶ 보기</a>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">9개월</span><span class="rchan">무빙워터</span></div>
+          <div class="rtop"><span class="rbadge">9개월</span><span class="rchan">무빙워터</span><a class="rlink" href="https://www.youtube.com/watch?v=DO4-47MByw4">▶ 보기</a></div>
           <p class="rtitle">금주 9개월, 생각 보다 많은 것이 달라졌다.</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=DO4-47MByw4">▶ 보기</a>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">1년</span><span class="rchan">이너게임_멘탈코치</span></div>
+          <div class="rtop"><span class="rbadge">1년</span><span class="rchan">이너게임_멘탈코치</span><a class="rlink" href="https://www.youtube.com/watch?v=KwTbBGFxvD8">▶ 보기</a></div>
           <p class="rtitle">1년간 금주하고 일어난 10가지 변화</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=KwTbBGFxvD8">▶ 보기</a>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">2년</span><span class="rchan">안심약사</span></div>
+          <div class="rtop"><span class="rbadge">2년</span><span class="rchan">안심약사</span><a class="rlink" href="https://www.youtube.com/watch?v=B7F9SLZpSGo">▶ 보기</a></div>
           <p class="rtitle">금주 2년, 술 끊는 팁과 술 끊고 얻은 것들 3가지</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=B7F9SLZpSGo">▶ 보기</a>
         </article>
 
         <article class="rcard q">
-          <div class="rtop"><span class="rbadge">4년</span><span class="rchan">키슬의 마인트리션 Mindtrition</span></div>
+          <div class="rtop"><span class="rbadge">4년</span><span class="rchan">키슬의 마인트리션 Mindtrition</span><a class="rlink" href="https://www.youtube.com/watch?v=_Y8QpCdUzuw">▶ 보기</a></div>
           <p class="rtitle">술 끊으면 뭐가 좋은 걸까? 금주 4년, 술과 맞바꾼 기적 다섯 가지</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=_Y8QpCdUzuw">▶ 보기</a>
         </article>
       </div>
 
-      <!-- ---------- 추천: 금주·치료 다큐 ---------- -->
+      </section>
+
+      <section class="catsec" id="sec-recoDoc" hidden aria-label="🎞 다큐멘터리">
+        <div class="foldcap"><b>🎞 다큐멘터리</b><button class="foldx" type="button" data-toggle="#sec-recoDoc">접기</button></div>
       <div class="recohead" id="recoDoc">
         <h2><span class="ic" aria-hidden="true">🎬</span>금주·치료 다큐</h2>
       </div>
 
       <div class="rlist" id="recoDocList">
         <article class="rcard">
-          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span></div>
+          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span><a class="rlink" href="https://www.youtube.com/watch?v=atEi0WLtrBY">▶ 보기</a></div>
           <p class="rtitle">알코올 중독, 낙인 대신 회복의 기회가 필요한 사람들</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=atEi0WLtrBY">▶ 보기</a>
         </article>
 
         <article class="rcard">
-          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span></div>
+          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span><a class="rlink" href="https://www.youtube.com/watch?v=6xCMoi1qhFE">▶ 보기</a></div>
           <p class="rtitle">[3주 프로젝트] “나는 애주가일 뿐”이 의존이었다</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=6xCMoi1qhFE">▶ 보기</a>
         </article>
 
         <article class="rcard">
-          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 추적60분</span></div>
+          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 추적60분</span><a class="rlink" href="https://www.youtube.com/watch?v=0laprfflM5I">▶ 보기</a></div>
           <p class="rtitle">2024 중독사회 1부 — 젊고 멀쩡해 보이는 알코올 중독자들의 나라</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=0laprfflM5I">▶ 보기</a>
         </article>
 
         <article class="rcard">
-          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">EBS 다큐 시선</span></div>
+          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">EBS 다큐 시선</span><a class="rlink" href="https://www.youtube.com/watch?v=INOeJvzC-qk">▶ 보기</a></div>
           <p class="rtitle">알코올 의존의 그림자</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=INOeJvzC-qk">▶ 보기</a>
         </article>
 
         <article class="rcard">
-          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span></div>
+          <div class="rtop"><span class="rbadge">DOC</span><span class="rchan">KBS 생로병사의 비밀</span><a class="rlink" href="https://www.youtube.com/watch?v=KA9-pj3CdSU">▶ 보기</a></div>
           <p class="rtitle">“블랙아웃을 즐기면 ‘알코올성 치매’가 온다”</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=KA9-pj3CdSU">▶ 보기</a>
         </article>
       </div>
 
-      <!-- ---------- 추천: 의사·전문가 ---------- -->
+      </section>
+
+      <section class="catsec" id="sec-recoExp" hidden aria-label="🩺 전문가·의사 영상">
+        <div class="foldcap"><b>🩺 전문가·의사 영상</b><button class="foldx" type="button" data-toggle="#sec-recoExp">접기</button></div>
       <div class="recohead" id="recoExp">
         <h2><span class="ic" aria-hidden="true">🩺</span>의사·전문가</h2>
       </div>
 
       <div class="rlist" id="recoExpList">
         <article class="rcard exp">
-          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">YTN 메디컬 인사이트 · 한양대병원 정신건강의학과 노성원 교수</span></div>
+          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">YTN 메디컬 인사이트 · 한양대병원 정신건강의학과 노성원 교수</span><a class="rlink" href="https://www.youtube.com/watch?v=HbIbLqbbzbg">▶ 보기</a></div>
           <p class="rtitle">정신건강의학과 전문의가 알려주는 ‘알코올 의존증’의 모든 것</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=HbIbLqbbzbg">▶ 보기</a>
         </article>
 
         <article class="rcard exp">
-          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">삼성서울병원 · 정신건강의학과 최정석</span></div>
+          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">삼성서울병원 · 정신건강의학과 최정석</span><a class="rlink" href="https://www.youtube.com/watch?v=wqAS_YlnGZQ">▶ 보기</a></div>
           <p class="rtitle">“혼술하면 더 안 좋을까 봐 같이…” 알코올중독 환자 가족들을 위한 대처방법</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=wqAS_YlnGZQ">▶ 보기</a>
         </article>
 
         <article class="rcard exp">
-          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">아주대병원TV · 정신건강의학과 손상준 교수</span></div>
+          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">아주대병원TV · 정신건강의학과 손상준 교수</span><a class="rlink" href="https://www.youtube.com/watch?v=vsmdRNmes5c">▶ 보기</a></div>
           <p class="rtitle">알코올 의존, 무조건 술을 끊는 게 정답인가요?</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=vsmdRNmes5c">▶ 보기</a>
         </article>
 
         <article class="rcard exp">
-          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">닥터딩요 · 이준서</span></div>
+          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">닥터딩요 · 이준서</span><a class="rlink" href="https://www.youtube.com/watch?v=DhFNFZY1pwI">▶ 보기</a></div>
           <p class="rtitle">중증 알코올 중독이었던 의사가 알려주는 술 100% 끊는 방법</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=DhFNFZY1pwI">▶ 보기</a>
         </article>
 
         <article class="rcard exp">
-          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">정신과의사 노승훈 · 정신건강의학과 전문의</span></div>
+          <div class="rtop"><span class="rbadge">의사</span><span class="rchan">정신과의사 노승훈 · 정신건강의학과 전문의</span><a class="rlink" href="https://www.youtube.com/watch?v=fujbpFEilC4">▶ 보기</a></div>
           <p class="rtitle">매일같이 술과 함께 하루를 마무리 한다면? 특히 혼술러들 주목</p>
-          <a class="rlink" href="https://www.youtube.com/watch?v=fujbpFEilC4">▶ 보기</a>
         </article>
       </div>
 
       <button class="rlink recogoto" type="button" data-goto="sos" data-subgoto="care">🏥 기관·병원에서 찾기</button>
 
-      <!-- ---------- 추천: 금주 도서 ---------- -->
+      </section>
+
+      <section class="catsec" id="sec-recoBooks" hidden aria-label="📚 금주 도서">
+        <div class="foldcap"><b>📚 금주 도서</b><button class="foldx" type="button" data-toggle="#sec-recoBooks">접기</button></div>
       <div class="recohead" id="recoBooks">
         <h2><span class="ic" aria-hidden="true">📚</span>금주 도서</h2>
       </div>
 
       <div class="bklist" id="recoBookList">
         <article class="bkcard">
-          <span class="bktag t1">중독치료</span>
+          <div class="rtop"><span class="bktag t1">중독치료</span><span class="bkauthor">가키부치 요이치 · 코리아닷컴</span><a class="rlink bklink" href="https://www.yes24.com/product/goods/105537060">예스24에서 보기</a></div>
           <p class="bktitle">슬슬 술 끊을까 생각할 때 읽는 책</p>
-          <p class="bkauthor">가키부치 요이치 · 코리아닷컴</p>
-          <a class="rlink bklink" href="https://www.yes24.com/product/goods/105537060">예스24에서 보기</a>
         </article>
 
         <article class="bkcard">
-          <span class="bktag t1">중독치료</span>
+          <div class="rtop"><span class="bktag t1">중독치료</span><span class="bkauthor">A.A. 한국</span><a class="rlink bklink" href="https://www.aakorea.org/books">A.A. 한국 안내 보기</a></div>
           <p class="bktitle">온전한 생활 (Living Sober)</p>
-          <p class="bkauthor">A.A. 한국</p>
-          <a class="rlink bklink" href="https://www.aakorea.org/books">A.A. 한국 안내 보기</a>
         </article>
 
         <article class="bkcard">
-          <span class="bktag t2">마음치료</span>
+          <div class="rtop"><span class="bktag t2">마음치료</span><span class="bkauthor">아놀드 루드비히 · 김원·민은주 옮김</span><a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000000931866">교보문고에서 보기</a></div>
           <p class="bktitle">중독자의 내면 심리 들여다보기</p>
-          <p class="bkauthor">아놀드 루드비히 · 김원·민은주 옮김</p>
-          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000000931866">교보문고에서 보기</a>
         </article>
 
         <article class="bkcard">
-          <span class="bktag t2">마음치료</span>
+          <div class="rtop"><span class="bktag t2">마음치료</span><span class="bkauthor">가보 마테</span><a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000030907738">교보문고에서 원서 보기</a></div>
           <p class="bktitle">굶주린 유령들의 왕국</p>
-          <p class="bkauthor">가보 마테</p>
-          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000030907738">교보문고에서 원서 보기</a>
         </article>
 
         <article class="bkcard">
-          <span class="bktag t3">금주</span>
+          <div class="rtop"><span class="bktag t3">금주</span><span class="bkauthor">마치다 고 · 이은정 옮김 · 팩토리나인</span><a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000001835630">교보문고에서 보기</a></div>
           <p class="bktitle">술은 잘못이 없다</p>
-          <p class="bkauthor">마치다 고 · 이은정 옮김 · 팩토리나인</p>
-          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000001835630">교보문고에서 보기</a>
         </article>
 
         <article class="bkcard">
-          <span class="bktag t3">금주</span>
+          <div class="rtop"><span class="bktag t3">금주</span><span class="bkauthor">캐럴라인 냅</span><a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000001512955">교보문고에서 보기</a></div>
           <p class="bktitle">드링킹: 러브 스토리</p>
-          <p class="bkauthor">캐럴라인 냅</p>
-          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000001512955">교보문고에서 보기</a>
         </article>
       </div>
 
-      <!-- ---------- 📌 내 추천 보관함 ---------- -->
+      </section>
+
+      <section class="catsec" id="sec-recoMine" hidden aria-label="⭐ 내 추천 · 제보">
+        <div class="foldcap"><b>⭐ 내 추천 · 제보</b><button class="foldx" type="button" data-toggle="#sec-recoMine">접기</button></div>
       <div class="recohead" id="recoMine">
         <h2><span class="ic" aria-hidden="true">📌</span>내 추천 보관함</h2>
       </div>
@@ -3908,7 +3868,6 @@ html[lang="en"] .ko-only{display:none}
         <p class="mpempty" id="myPickEmpty">아직 없어요</p>
       </div>
 
-      <!-- ---------- 🙋 나도 추천하기 ---------- -->
       <div class="recohead" id="recoShare">
         <h2><span class="ic" aria-hidden="true">🙋</span>나도 추천하기</h2>
       </div>
@@ -3929,11 +3888,13 @@ html[lang="en"] .ko-only{display:none}
         <p class="mpmsg" id="recoPrepMsg"></p>
       </div>
 
-      <!-- ---------- AD · 건강 · 논알콜 파트너 (contents.json partners) ---------- -->
+      </section>
+
       <div class="ads" id="adsBlock">
         <div class="adshead"><span class="adeb">AD</span><b>건강 · 논알콜 파트너</b></div>
         <div class="adslist" id="adsList"></div>
       </div>
+
     </section>
 
     <!-- ======================= 함께 · 응원광장 ======================= -->
@@ -3943,26 +3904,26 @@ html[lang="en"] .ko-only{display:none}
         <h1>응원광장</h1>
       </div>
 
-      <div class="pactjoin" id="pactJoin">
-        <div class="pactjoin-top">
-          <b>🤝 금주 약속카드</b>
-        </div>
-        <button class="pactjoin-btn" id="pactJoinBtn" type="button">약속카드 만들기</button>
-        <div class="pactjoin-list" id="pactJoinList"></div>
+      <div class="biglist" id="cmMenu">
+        <button class="openbtn" type="button" data-toggle="#sec-cmwrite" aria-expanded="false" aria-controls="sec-cmwrite">
+          <span class="bi c-amber" aria-hidden="true">✍️</span>
+          <span class="bt"><em>오늘의 다짐</em><b>오늘 한 줄 남기기</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-cmfeed" aria-expanded="false" aria-controls="sec-cmfeed">
+          <span class="bi c-mint" aria-hidden="true">💬</span>
+          <span class="bt"><em>같은 일차</em><b>응원 글 보기</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-pactjoin" aria-expanded="false" aria-controls="sec-pactjoin">
+          <span class="bi c-sky" aria-hidden="true">🤝</span>
+          <span class="bt"><em>함께 약속</em><b>금주 약속카드</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
       </div>
 
-      <div class="cmnotice" role="note" id="cmNotice">
-        <span class="ic" aria-hidden="true">🕊️</span>
-        <p>예시 글 포함 · 시제품</p>
-      </div>
-
-      <div class="cmfilters" id="cmFilters" role="tablist" aria-label="이야기 분류">
-        <button class="cfchip on" data-cat="all" role="tab" aria-selected="true" type="button">전체 <span id="cmN-all">8</span></button>
-        <button class="cfchip" data-cat="crisis" role="tab" aria-selected="false" type="button">고비 넘김 <span id="cmN-crisis">3</span></button>
-        <button class="cfchip" data-cat="change" role="tab" aria-selected="false" type="button">변화 후기 <span id="cmN-change">4</span></button>
-        <button class="cfchip" data-cat="vow" role="tab" aria-selected="false" type="button">오늘의 다짐 <span id="cmN-vow">2</span></button>
-      </div>
-
+      <section class="foldsec" id="sec-cmwrite" hidden>
+        <div class="foldcap"><b>✍️ 오늘 한 줄</b><button class="foldx" type="button" data-toggle="#sec-cmwrite">접기</button></div>
       <div class="cmwrite" id="cmWrite">
         <div class="cmwrite-head">
           <span class="cmava" id="cmMyAva" aria-hidden="true">오</span>
@@ -3978,24 +3939,47 @@ html[lang="en"] .ko-only{display:none}
           <button class="cmbtn" id="cmSubmit" type="button" disabled>한 줄 남기기</button>
         </div>
       </div>
+      </section>
+
+      <section class="foldsec" id="sec-cmfeed" hidden>
+        <div class="foldcap"><b>💬 응원 글</b><button class="foldx" type="button" data-toggle="#sec-cmfeed">접기</button></div>
+      <div class="cmnotice" role="note" id="cmNotice">
+        <span class="ic" aria-hidden="true">🕊️</span>
+        <p>예시 글 포함 · 시제품</p>
+      </div>
+
+      <div class="cmfilters" id="cmFilters" role="tablist" aria-label="이야기 분류">
+        <button class="cfchip on" data-cat="all" role="tab" aria-selected="true" type="button">전체 <span id="cmN-all">8</span></button>
+        <button class="cfchip" data-cat="crisis" role="tab" aria-selected="false" type="button">고비 넘김 <span id="cmN-crisis">3</span></button>
+        <button class="cfchip" data-cat="change" role="tab" aria-selected="false" type="button">변화 후기 <span id="cmN-change">4</span></button>
+        <button class="cfchip" data-cat="vow" role="tab" aria-selected="false" type="button">오늘의 다짐 <span id="cmN-vow">2</span></button>
+      </div>
 
       <div class="cmfeed" id="cmFeed" aria-live="polite"></div>
+      </section>
+
+      <section class="foldsec" id="sec-pactjoin" hidden>
+        <div class="foldcap"><b>🤝 약속카드</b><button class="foldx" type="button" data-toggle="#sec-pactjoin">접기</button></div>
+      <div class="pactjoin" id="pactJoin">
+        <div class="pactjoin-top">
+          <b>🤝 금주 약속카드</b>
+        </div>
+        <button class="pactjoin-btn" id="pactJoinBtn" type="button">약속카드 만들기</button>
+        <div class="pactjoin-list" id="pactJoinList"></div>
+      </div>
+      </section>
 
       <p class="cmfoot">위급하면 SOS 탭으로</p>
 
       <p class="foot">술뚝<br>PROTOTYPE</p>
     </section>
 
+    </section>
+
     <!-- ======================= SOS ======================= -->
     <section class="pane" id="pane-sos">
       <div class="phead h1only">
         <h1>지금 이 10분</h1>
-      </div>
-
-      <div class="subnav" id="subnav" role="tablist" aria-label="도움 화면 선택">
-        <button class="on" data-sub="hold" role="tab" aria-selected="true">10분 버티기</button>
-        <button data-sub="test" role="tab" aria-selected="false">자가진단</button>
-        <button data-sub="care" role="tab" aria-selected="false">기관·병원</button>
       </div>
 
       <div class="helpers on" id="sub-hold">
@@ -4062,7 +4046,22 @@ html[lang="en"] .ko-only{display:none}
       </div>
 
       <!-- ---------- 자가진단 (AUDIT-K) ---------- -->
+
+      <div class="biglist" id="subnav" role="tablist" aria-label="도움 화면 선택">
+        <button class="openbtn" data-sub="test" role="tab" aria-selected="false">
+          <span class="bi c-sky" aria-hidden="true">🩺</span>
+          <span class="bt"><em>1분 · 10문항</em><b>내 습관 자가진단</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" data-sub="care" role="tab" aria-selected="false">
+          <span class="bi c-mint" aria-hidden="true">🏥</span>
+          <span class="bt"><em>지역별</em><b>기관·병원 찾기</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+      </div>
+
       <div class="helpers" id="sub-test">
+        <button class="sosback" type="button" data-sub="hold">‹ 10분 버티기로</button>
         <div class="helphead">
           <h2>내 음주 습관,<br>지금 얼마나 위험할까</h2>
           <p class="helplead">최근 1년 · 1분</p>
@@ -4098,7 +4097,9 @@ html[lang="en"] .ko-only{display:none}
       </div>
 
       <!-- ---------- 기관·병원 ---------- -->
+
       <div class="helpers" id="sub-care">
+        <button class="sosback" type="button" data-sub="hold">‹ 10분 버티기로</button>
         <div class="helphead">
           <h2>혼자 끊기 어려울 때,<br>연결되는 곳</h2>
           <p class="helplead">상담은 무료, 비밀은 지켜져요</p>
@@ -4301,6 +4302,7 @@ html[lang="en"] .ko-only{display:none}
           <p class="fine">Helpline numbers and meeting times change — check the official page before you call. This app is not a medical service; for diagnosis and treatment, see a clinician. In an emergency, call your local emergency number.</p>
         </div>
       </div>
+
     </section>
 
     <!-- ======================= 365 로드맵 ======================= -->
@@ -4327,7 +4329,26 @@ html[lang="en"] .ko-only{display:none}
         <p class="fine" id="nyRoadFine"></p>
       </div>
 
-      <div class="vescape">
+      <div class="biglist" id="roadMenu">
+        <button class="openbtn" type="button" data-toggle="#sec-badges" aria-expanded="false" aria-controls="sec-badges">
+          <span class="bi c-amber" aria-hidden="true">🏅</span>
+          <span class="bt"><em>일차별</em><b>내 배지 목록</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-pactcomm" aria-expanded="false" aria-controls="sec-pactcomm">
+          <span class="bi c-mint" aria-hidden="true">🤝</span>
+          <span class="bt"><em>약속 · 응원</em><b>약속카드 · 응원광장</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+        <button class="openbtn" type="button" data-toggle="#sec-points" aria-expanded="false" aria-controls="sec-points">
+          <span class="bi c-sky" aria-hidden="true">🎁</span>
+          <span class="bt"><em>포인트</em><b>포인트 &amp; 리워드</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <section class="foldsec" id="sec-badges" hidden>
+        <div class="foldcap"><b>🏅 내 배지</b><button class="foldx" type="button" data-toggle="#sec-badges">접기</button></div>
         <div class="badgeroad" id="badgeroad">
           <div class="brow" data-day="3">
             <div class="bnode"><span>3</span></div>
@@ -4360,7 +4381,10 @@ html[lang="en"] .ko-only{display:none}
             <div class="bstate">잠김</div>
           </div>
         </div>
+      </section>
 
+      <section class="foldsec" id="sec-pactcomm" hidden>
+        <div class="foldcap"><b>🤝 약속 · 응원</b><button class="foldx" type="button" data-toggle="#sec-pactcomm">접기</button></div>
         <div>
           <div class="card pactroad" id="roadPactCard">
             <span class="tag">약속카드</span>
@@ -4374,9 +4398,12 @@ html[lang="en"] .ko-only{display:none}
             <button class="cta" data-goto="community" type="button">응원광장 둘러보기</button>
           </div>
         </div>
-      </div>
+      
+      </section>
 
-      <section class="block">
+      <section class="foldsec" id="sec-points" hidden>
+        <div class="foldcap"><b>🎁 포인트</b><button class="foldx" type="button" data-toggle="#sec-points">접기</button></div>
+
         <div class="blockhead">
           <h2>포인트 &amp; 리워드</h2>
           <span class="meta" id="ptRoadBal">0P</span>
@@ -7239,6 +7266,45 @@ html[lang="en"] .ko-only{display:none}
  "아직 없어요": "Nothing yet",
  "기타": "Other",
  "사진": "Photo",
+ "유튜버 금주 후기": "YouTubers' stories",
+ "다큐멘터리": "Documentaries",
+ "전문가·의사 영상": "Doctors & experts",
+ "내 추천 · 제보": "My picks · Share",
+ "접기": "Close",
+ "함께 약속": "Together",
+ "새해 준비": "New year",
+ "솔직한 기록": "Honest log",
+ "오늘 술 마셨다면": "Drank today?",
+ "기록": "Records",
+ "금주율 · 누적": "Sober rate · total",
+ "하루 한 줄": "Daily line",
+ "노트 · 사진": "Notes · photos",
+ "몸의 변화": "Body change",
+ "건강 기록": "Health log",
+ "미리 알기": "Heads-up",
+ "오늘의 명언": "Today's quote",
+ "앞날 미리 보기": "Look ahead",
+ "오늘 한 줄 남기기": "Leave a line today",
+ "같은 일차": "Same day",
+ "응원 글 보기": "Read cheers",
+ "오늘 한 줄": "One line today",
+ "응원 글": "Cheers",
+ "내 습관 자가진단": "Check my drinking",
+ "1분 · 10문항": "1 min · 10 items",
+ "지역별": "By region",
+ "기관·병원 찾기": "Centers · clinics",
+ "‹ 10분 버티기로": "‹ Back to 10 minutes",
+ "일차별": "By day",
+ "내 배지 목록": "My badges",
+ "약속 · 응원": "Pacts · cheers",
+ "약속카드 · 응원광장": "Pact cards · Cheer Square",
+ "포인트": "Points",
+ "내 배지": "My badges",
+ "7편 · 타임오너 365일 영상": "7 videos · Time Owner 365",
+ "5편 · KBS·EBS 중독 다큐": "5 docs · KBS · EBS",
+ "5편 · 정신건강의학과 전문의": "5 videos · psychiatrists",
+ "6권 · 중독·마음 치료": "6 books · addiction & mind",
+ "내가 저장한 목록 · 제보 양식": "My saved list · share a pick",
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
@@ -8379,9 +8445,73 @@ html[lang="en"] .ko-only{display:none}
     setTimeout(function(){ renderStamp(); renderHero(); renderSlip(); nyRenderAll(); }, 260);
   });
 
-  /* ---------- videos ---------- */
-  var cards = $$('.vcard');
-  var cardDays = cards.map(function(c){ return Number(c.getAttribute('data-day')); });
+  /* 오늘 메뉴: 술 마셨다면 기록 시트 바로 열기 */
+  var slipQuick = $('#slipQuick');
+  if (slipQuick){
+    slipQuick.addEventListener('click', function(){
+      var b = $('#slipOpen');
+      if (b) b.click();
+    });
+  }
+
+  /* ---------- videos · 타임오너 시리즈 (2줄 카드 + 일차 선택) ---------- */
+  var seriesDays = [];
+  var seriesDayShown = 0;
+  var daySel = $('#daySelect');
+  var seriesTitle = $('#seriesTitle');
+  var seriesLink = $('#seriesLink');
+  var seriesCard = $('#recoSeries');
+
+  /* 일차 목록 읽기: option 의 data-title / data-url 이 곧 카드 2줄 내용 */
+  function readDayOptions(){
+    seriesDays = [];
+    if (!daySel) return;
+    $$('option', daySel).forEach(function(o){
+      seriesDays.push({
+        day: Number(o.value) || 1,
+        title: o.getAttribute('data-title') || '',
+        url: o.getAttribute('data-url') || ''
+      });
+    });
+    if (seriesCard){
+      seriesCard.setAttribute('data-search', seriesDays.map(function(d){ return d.title; }).join(' '));
+    }
+  }
+  function buildDaySelect(list){
+    if (!daySel || !list || !list.length) return readDayOptions();
+    var html = '';
+    for (var i = 0; i < list.length; i++){
+      var v = list[i], d = Number(v.day) || 1;
+      html += '<option value="' + d + '" data-url="' + esc(v.url || v.thumbHref || '') + '" data-title="' + esc(v.real || v.title || '') + '">Day ' + d + '</option>';
+    }
+    daySel.innerHTML = html;
+    readDayOptions();
+  }
+  /* 선택한 일차 → 카드 2줄 제목 + ▶ 보기 링크 교체 */
+  function selectCard(day){
+    if (!seriesDays.length) readDayOptions();
+    if (!seriesDays.length) return;
+    var want = Number(day) || seriesDays[0].day;
+    var hit = seriesDays[0];
+    for (var i = 0; i < seriesDays.length; i++){
+      if (seriesDays[i].day === want){ hit = seriesDays[i]; break; }
+    }
+    if (daySel && daySel.value !== String(hit.day)) daySel.value = String(hit.day);
+    if (seriesTitle) seriesTitle.textContent = hit.title;
+    if (seriesLink && hit.url) seriesLink.setAttribute('href', hit.url);
+    seriesDayShown = hit.day;
+  }
+  if (daySel){
+    daySel.addEventListener('change', function(){
+      viewDay = Number(daySel.value) || 1;
+      pickedDay = true;
+      selectCard(viewDay);
+    });
+  }
+  function renderVideos(){
+    /* 시리즈 카드의 기본 영상은 1일차 */
+    selectCard(viewDay || 1);
+  }
 
   /* 중독탈출기 목차 칩 */
   var cnavs = $$('.cnav');
@@ -8400,106 +8530,47 @@ html[lang="en"] .ko-only{display:none}
     });
   });
 
-  function buildStrip(){
-    var strip = $('#strip');
-    var html = '';
-    cards.forEach(function(c){
-      var d = Number(c.getAttribute('data-day'));
-      html += '<button class="vchip" role="tab" data-day="' + d + '"><b>' + d + '</b><span>' + c.getAttribute('data-short') + '</span></button>';
-    });
-    strip.innerHTML = html;
-    $$('.vchip', strip).forEach(function(b){
-      b.addEventListener('click', function(){
-        viewDay = Number(b.getAttribute('data-day'));
-        pickedDay = true;
-        selectCard(viewDay, false);
-      });
-    });
-  }
-
-  function selectCard(day, auto){
-    var day2 = shownDay();
-    var m = L.matchMilestone(day2, cardDays);
-    var target = day || m.target;
-    cards.forEach(function(c){
-      var d = Number(c.getAttribute('data-day'));
-      var on = d === target;
-      c.classList.toggle('on', on);
-      c.classList.toggle('is-target', d === m.target);
-      var flag = $('.vflag', c);
-      if (flag && d === m.target){
-        flag.textContent = m.exact !== null ? ('오늘의 기록 · ' + d + '일차 루틴') : ('가장 가까운 기록 · ' + d + '일차 루틴');
-      }
-    });
-    $$('.vchip').forEach(function(b){
-      var d = Number(b.getAttribute('data-day'));
-      b.classList.toggle('on', d === target);
-      b.classList.toggle('pin', d === m.target);
-      b.setAttribute('aria-selected', d === target ? 'true' : 'false');
-    });
-    var active = $('.vchip.on');
-    if (active && active.scrollIntoView){
-      try { active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-    }
-    var sub = $('#vSub');
-    if (sub){
-      if (target === m.target && m.exact !== null){
-        sub.textContent = '딱 ' + m.exact + '일차 기록이에요.';
-      } else if (target === m.target && m.prev !== null && m.next !== null){
-        sub.textContent = m.prev + '일차와 ' + m.next + '일차 사이 · ' + m.prev + '일차 기록부터';
-      } else if (target === m.target){
-        sub.textContent = m.next !== null ? (m.next + '일차 기록부터 보여드릴게요.') : '1년을 넘겼어요 · 마지막 날 기록';
-      } else {
-        sub.textContent = target + '일차의 기록이에요.';
-      }
-    }
-  }
-
-  function renderVideos(){
-    var day = shownDay();
-    if ($('#vDay')) $('#vDay').textContent = day;
-    /* 시리즈 카드의 기본 대표 영상은 1일차 — 칩을 누르기 전까지 1일차를 보여준다 */
-    selectCard(viewDay || 1, false);
-    if (!pickedDay && $('#vSub')) $('#vSub').textContent = '1일차 기록이에요. 칩을 누르면 그날 영상으로.';
-  }
-
   /* ---------- 중독탈출기: 목록 렌더 · 검색 · contents.json ---------- */
   var RECO_SECTIONS = [
-    { head: 'recoQuit', note: 'recoQuitNote', list: 'recoQuitList' },
-    { head: 'recoDoc', note: 'recoDocNote', list: 'recoDocList' },
-    { head: 'recoExp', note: 'recoExpNote', list: 'recoExpList' },
-    { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList' },
-    { head: 'recoMine', note: 'recoMineNote', list: 'myPickBox', sel: '.mypick', countBtn: 'myPickOpen', countEl: 'myPickCount' }
+    { head: 'recoQuit', note: 'recoQuitNote', list: 'recoQuitList', sec: 'sec-recoQuit' },
+    { head: 'recoDoc', note: 'recoDocNote', list: 'recoDocList', sec: 'sec-recoDoc' },
+    { head: 'recoExp', note: 'recoExpNote', list: 'recoExpList', sec: 'sec-recoExp' },
+    { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList', sec: 'sec-recoBooks' },
+    { head: 'recoMine', note: 'recoMineNote', list: 'myPickBox', sel: '.mypick', countBtn: 'myPickOpen', countEl: 'myPickCount', sec: 'sec-recoMine' }
   ];
+  /* 카테고리 접기/펼치기 */
+  function recoSetCat(id, open){
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    sec.hidden = !open;
+    $$('[data-toggle="#' + id + '"]').forEach(function(b){
+      b.classList.toggle('on', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  function recoResetCats(){
+    for (var i = 0; i < RECO_SECTIONS.length; i++) recoSetCat(RECO_SECTIONS[i].sec, false);
+  }
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  /* 2줄 카드: 1줄 [배지] 채널 + ▶ 보기(오른쪽 끝) / 2줄 제목 */
   function recoReviewHTML(c, cls){
     var t = esc(c.title || '');
     return '<article class="rcard' + (cls ? ' ' + cls : '') + '">'
-      + '<div class="rtop"><span class="rbadge">' + esc(c.badge || '') + '</span><span class="rchan">' + esc(c.channel || '') + '</span></div>'
-      + '<p class="rtitle">' + t + '</p>'
+      + '<div class="rtop"><span class="rbadge">' + esc(c.badge || '') + '</span><span class="rchan">' + esc(c.channel || '') + '</span>'
       + (c.url ? '<a class="rlink" href="' + esc(c.url) + '">▶ 보기</a>' : '')
+      + '</div>'
+      + '<p class="rtitle">' + t + '</p>'
       + '</article>';
   }
   function recoBookHTML(b){
     var t = esc(b.title || '');
     return '<article class="bkcard">'
-      + '<span class="bktag ' + esc(b.tagClass || 't1') + '">' + esc(b.tag || '') + '</span>'
+      + '<div class="rtop"><span class="bktag ' + esc(b.tagClass || 't1') + '">' + esc(b.tag || '') + '</span>'
+      + '<span class="bkauthor">' + esc(b.author || '') + '</span>'
+      + (b.url ? '<a class="rlink bklink" href="' + esc(b.url) + '">' + esc(b.linkText || '서점 보기') + '</a>' : '')
+      + '</div>'
       + '<p class="bktitle">' + t + '</p>'
-      + '<p class="bkauthor">' + esc(b.author || '') + '</p>'
-      + (b.url ? '<a class="rlink bklink" href="' + esc(b.url) + '">' + esc(b.linkText || '자세히 보기') + '</a>' : '')
       + '</article>';
-  }
-  function recoVcardHTML(v){
-    var day = Number(v.day) || 1;
-    return '<article class="vcard" data-day="' + day + '" data-level="' + (Number(v.level) || 3) + '" data-short="' + esc(v.short || day + '일') + '">'
-      + '<a class="vthumb" href="' + esc(v.thumbHref || v.url || '#') + '" aria-label="타임오너 Day ' + day + ' 영상 열기">'
-      + '<span class="big">' + esc(v.big || String(day)) + '</span>'
-      + '<span class="vplay" aria-hidden="true">' + PLAY + '</span>'
-      + '</a>'
-      + '<div class="vbody">'
-      + '<p class="vreal">' + esc(v.real || '') + '</p>'
-      + '</div></article>';
   }
   /* ---------- AD · 건강 · 논알콜 파트너 ----------
      contents.json 의 partners 로 관리. url이 비어 있으면 안내 시트만 연다(가짜 링크 금지). */
@@ -8580,16 +8651,8 @@ html[lang="en"] .ko-only{display:none}
       renderPartners();
     }
     if (d.series && d.series.length){
-      var box = $('#cards');
-      if (box){
-        html = '';
-        for (i = 0; i < d.series.length; i++) html += recoVcardHTML(d.series[i]);
-        box.innerHTML = html;
-        cards = $$('.vcard');
-        cardDays = cards.map(function(c){ return Number(c.getAttribute('data-day')); });
-        buildStrip();
-        renderVideos();
-      }
+      buildDaySelect(d.series);
+      renderVideos();
     }
     if (d.reviews && d.reviews.length){
       var rl = $('#recoQuitList');
@@ -8640,12 +8703,14 @@ html[lang="en"] .ko-only{display:none}
       var hit = 0;
       for (j = 0; j < items.length; j++){
         var card = items[j];
-        var ok = !q || String(card.textContent || '').toLowerCase().indexOf(q) >= 0;
+        var hay = String(card.textContent || '') + ' ' + String(card.getAttribute('data-search') || '');
+        var ok = !q || hay.toLowerCase().indexOf(q) >= 0;
         card.classList.toggle('recohide', !ok);
         if (ok) hit++;
       }
       total += hit;
       var show = !q || hit > 0;
+      if (s.sec) recoSetCat(s.sec, !!q && hit > 0);
       var head = document.getElementById(s.head);
       var note = s.note ? document.getElementById(s.note) : null;
       if (head) head.classList.toggle('recohide', !show);
@@ -8729,14 +8794,15 @@ html[lang="en"] .ko-only{display:none}
     var armed = myPickArmId === p.id;
     var t = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + title + '</a>' : title;
     return '<article class="mypick" data-kind="' + kind + '" data-mpid="' + esc(p.id) + '">'
-      + '<span class="mptag">' + (kind === 'book' ? '📚 책' : '🎬 영상') + '</span>'
-      + '<p class="mptitle">' + t + '</p>'
-      + (p.why ? '<p class="mpwhy">' + esc(p.why) + '</p>' : '')
+      + '<div class="rtop"><span class="mptag">' + (kind === 'book' ? '📚 책' : '🎬 영상') + '</span>'
       + '<div class="mpacts">'
       + (p.url ? '<a class="rlink mplink" href="' + esc(p.url) + '" target="_blank" rel="noopener">링크 열기</a>' : '')
       + '<button class="mpdel' + (armed ? ' arm' : '') + '" type="button" data-mpdel="' + esc(p.id) + '"'
       + ' aria-label="' + (armed ? '한 번 더 누르면 삭제' : '추천 삭제') + '">' + (armed ? '삭제' : '✕ 삭제') + '</button>'
-      + '</div></article>';
+      + '</div></div>'
+      + '<p class="mptitle">' + t
+      + (p.why ? ' <em class="mpwhy">· ' + esc(p.why) + '</em>' : '')
+      + '</p></article>';
   }
   function myPickRender(){
     var list = L.myPickList(store), box = $('#myPickList'), cnt = $('#myPickCount'), empty = $('#myPickEmpty');
@@ -9930,16 +9996,16 @@ html[lang="en"] .ko-only{display:none}
 
   /* ---------- SOS·도움 하위 탭 ---------- */
   function setSub(name){
-    $$('#subnav button').forEach(function(b){
+    $$('[data-sub]').forEach(function(b){
       var on = b.getAttribute('data-sub') === name;
       b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     $$('.helpers').forEach(function(el){ el.classList.toggle('on', el.id === 'sub-' + name); });
     window.scrollTo(0, 0);
   }
-  $('#subnav').addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-sub]') : null;
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub]') : null;
     if (b && b.getAttribute) setSub(b.getAttribute('data-sub'));
   });
 
@@ -10200,6 +10266,26 @@ html[lang="en"] .ko-only{display:none}
     if (t && document.getElementById('pane-' + t)) setTab(t, true);
     var s = b.getAttribute('data-subgoto');
     if (t === 'sos' && s) setSub(s);
+  });
+
+  /* ---------- 큰 버튼: 눌러서 펼치기 ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-toggle]') : null;
+    if (!b) return;
+    var sel = b.getAttribute('data-toggle');
+    var t = sel ? document.querySelector(sel) : null;
+    if (!t) return;
+    e.preventDefault();
+    var open = !!t.hidden;
+    t.hidden = !open;
+    $$('[data-toggle="' + sel + '"]').forEach(function(x){
+      x.classList.toggle('on', open);
+      x.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (open){
+      try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      if (sel === '#healthBlock') renderHealth();
+    }
   });
 
   /* ---------- settings sheet ---------- */
@@ -13942,7 +14028,7 @@ html[lang="en"] .ko-only{display:none}
     renderStamp();
     renderSlip();
     renderWindow();
-    buildStrip();
+    readDayOptions();
     renderVideos();
     initSos();
     renderRoad();
