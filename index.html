@@ -9845,8 +9845,8 @@ html[lang="en"] .ko-only{display:none}
       if (o.photos && typeof o.photos === 'object'){ for (k in o.photos){ if (Object.prototype.hasOwnProperty.call(o.photos, k)) photos++; } }
       bkPending = o;
       var when = String(o.exportedAt || '').slice(0, 10);
-      bkSetMsg(tx('백업 확인 · 기록 ' + n + '개 · 사진 ' + photos + '장' + (when ? ' · ' + when + ' 백업' : '') + '. 불러오면 지금 기록을 덮어써요.',
-        'Backup found · ' + n + ' items · ' + photos + ' photos' + (when ? ' · from ' + when : '') + '. Restoring overwrites current records.'), 'warn');
+      bkSetMsg(tx('백업 확인 · 기록 ' + n + '개 · 사진 ' + photos + '장' + (when ? ' · ' + when + ' 백업' : '') + '. 불러오면 같은 항목은 백업 내용으로 덮어쓰고, 백업에 없는 기록은 그대로 둬요.',
+        'Backup found · ' + n + ' items · ' + photos + ' photos' + (when ? ' · from ' + when : '') + '. Restoring overwrites matching items; records not in the backup stay.'), 'warn');
       var box = document.createElement('div');
       box.className = 'bkacts';
       box.innerHTML = '<button type="button" class="databtn primary" data-bk-act="import-go">' + tx('불러오기', 'Restore now') + '</button>' +
