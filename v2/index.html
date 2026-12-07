@@ -3174,6 +3174,910 @@ html[lang="en"] .ko-only{display:none}
 .hfield > span{font-size:12.5px}
 .hin input{font-size:15px}
 .blockhead{padding-bottom:11px}
+
+/* ============================================================
+   APP-FEEL 2.3 — 안쪽 화면까지 네이티브 앱처럼
+   누른 버튼 바로 아래 열리는 카드/시트 안쪽을 iOS·안드로이드 앱의
+   설정 리스트·선택 타일·스텝퍼·풀폭 CTA 로 통일한다.
+   ============================================================ */
+/* '접기' 알약과 패널 안 중복 제목은 앱에서 쓰지 않는다(위 버튼이 이미 이름을 보여 줌) */
+.foldcap{display:none!important}
+
+/* ---- 공통: 앱 카드 ---- */
+.afx{
+  border-radius:22px;background:#fff;border:0;
+  box-shadow:0 14px 34px -28px rgba(20,64,104,.55),0 1px 0 rgba(20,64,104,.04);
+  padding:18px 16px 16px;
+}
+.afx + .afx{margin-top:12px}
+.afx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px}
+.afx-k{font-size:12.5px;font-weight:800;color:#7C8DA1;letter-spacing:.02em}
+.afx-meta{font-size:12.5px;font-weight:700;color:#8C9AAB}
+.afx-sec{display:block;margin:18px 2px 9px;font-size:12.5px;font-weight:800;color:#8494A6;letter-spacing:.02em}
+.afx-sec:first-child{margin-top:0}
+.afx-note{font-size:12px;line-height:1.55;color:#8494A6;margin:10px 2px 0;word-break:keep-all}
+
+/* ---- 공통: 풀폭 버튼 ---- */
+.afx-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
+  border:0;border-radius:16px;background:#EDF2F7;color:var(--ink);
+  font-family:var(--font-body);font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+  transition:transform .12s ease,filter .12s ease;
+}
+.afx-btn:active{transform:scale(.985);filter:brightness(.97)}
+.afx-btn.primary{background:linear-gradient(180deg,#19C39A,#0E9A7C);color:#fff;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-btn.amber{background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00;box-shadow:0 14px 26px -18px rgba(240,162,46,.9)}
+.afx-btn.ghost{background:#F1F5F9;color:#41556B}
+.afx-btn[disabled]{opacity:.45;box-shadow:none}
+.afx-btn.sm{min-height:44px;font-size:14.5px;border-radius:14px}
+.afx-rowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:16px;background:#F4F8FB;text-align:left;font-family:var(--font-body);font-size:15.5px;font-weight:700;color:var(--ink-2)}
+.afx-rowbtn i{font-style:normal;font-size:18px}
+
+/* ---- 공통: 선택 칩·타일 ---- */
+.afx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.afx-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:0 16px;border:0;border-radius:14px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15px;font-weight:700;color:#41556B;
+  transition:transform .12s ease,background .12s ease;
+}
+.afx-chip:active{transform:scale(.97)}
+.afx-chip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.55)}
+.afx-chip.amber.on{background:#FFF3DC;color:var(--amber-deep);box-shadow:inset 0 0 0 1.6px rgba(240,162,46,.55)}
+.afx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.afx-tile{
+  display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border:0;border-radius:18px;
+  background:#F4F8FB;text-align:left;font-family:var(--font-body);
+  transition:transform .12s ease,background .12s ease;
+}
+.afx-tile:active{transform:scale(.98)}
+.afx-tile i{font-style:normal;font-size:22px;line-height:1}
+.afx-tile b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.afx-tile span{display:block;font-size:12px;color:#8494A6;margin-top:1px}
+.afx-tile.on{background:#E4F8F1;box-shadow:inset 0 0 0 1.7px rgba(44,184,148,.6)}
+.afx-tile.on b{color:var(--mint-2)}
+.afx-tile.amber.on{background:#FFF6E4;box-shadow:inset 0 0 0 1.7px rgba(240,162,46,.6)}
+.afx-tile.amber.on b{color:var(--amber-deep)}
+
+/* ---- 공통: 앱 입력칸 ---- */
+.afx-input, .afx textarea.afx-input{
+  width:100%;min-height:54px;padding:14px 16px;border:0;border-radius:16px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+.afx textarea.afx-input{min-height:104px;line-height:1.5;resize:none}
+.afx-input::placeholder{color:#9AA9BA;font-weight:500}
+.afx-input:focus{background:#EAF3FB;box-shadow:inset 0 0 0 1.6px rgba(91,184,236,.55)}
+
+/* ---- 공통: 스텝퍼 (엄지로 톡톡) ---- */
+.afx-step{display:flex;align-items:center;gap:6px;flex:none}
+.afx-step button{
+  width:48px;height:48px;border:0;border-radius:14px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:24px;line-height:1;font-weight:600;color:#41556B;
+  display:grid;place-items:center;
+}
+.afx-step button:active{background:#E3EBF3;transform:scale(.96)}
+.afx-step .v{min-width:96px;text-align:center;display:flex;align-items:baseline;justify-content:center;gap:3px}
+.afx-step .v b{font-family:var(--font-head);font-size:30px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.afx-step .v i{font-style:normal;font-size:12.5px;font-weight:700;color:#8494A6}
+
+/* ---- 공통: 토글 스위치 ---- */
+.afx-sw{position:relative;flex:none;width:52px;height:32px;border:0;border-radius:999px;background:#DDE5ED;transition:background .18s ease}
+.afx-sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(16,42,66,.25);transition:transform .18s ease}
+.afx-sw[aria-pressed="true"]{background:var(--mint)}
+.afx-sw[aria-pressed="true"]::after{transform:translateX(20px)}
+
+/* ---- 공통: 이모지 세그 (컨디션) ---- */
+.afx-emo{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.afx-emo button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:68px;border:0;border-radius:16px;background:#F4F8FB;padding:8px 2px;
+  transition:transform .12s ease,background .12s ease;
+}
+.afx-emo button i{font-style:normal;font-size:26px;line-height:1;filter:grayscale(.35);opacity:.8}
+.afx-emo button b{font-size:11px;font-weight:700;color:#8494A6}
+.afx-emo button.on{background:#E4F8F1;box-shadow:inset 0 0 0 1.7px rgba(44,184,148,.6)}
+.afx-emo button.on i{filter:none;opacity:1;transform:scale(1.08)}
+.afx-emo button.on b{color:var(--mint-2)}
+.afx-emo button:active{transform:scale(.96)}
+
+/* ---- 공통: 최근 기록 배지 ---- */
+.afx-badge{
+  display:flex;align-items:center;gap:8px;margin-top:12px;padding:11px 14px;border-radius:14px;
+  background:#F4F8FB;font-size:13px;font-weight:600;color:#5C6E82;line-height:1.45;word-break:keep-all;
+}
+.afx-badge .eb{font-size:15px;line-height:1}
+.afx-badge b{color:var(--ink);font-weight:800}
+.afx-badge .dl{color:var(--mint-2);font-weight:800}
+
+/* ============ 건강 기록 ============ */
+.afx-health .afx-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.afx-health .afx-hrow + .afx-hrow{border-top:1px solid #F1F5F9}
+.afx-health .hl{display:flex;align-items:center;gap:11px;min-width:0}
+.afx-health .hl .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#F4F8FB;flex:none}
+.afx-health .hl b{display:block;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.afx-health .hl span{display:block;font-size:11.5px;color:#8C9AAB;margin-top:1px}
+.afx-health .acent{margin:16px 0 10px}
+.afx-health .amsg{min-height:0;font-size:13px;font-weight:700;color:#C05B3E;margin:2px 2px 10px}
+.afx-health .amsg.ok{color:var(--mint-2)}
+
+/* ============ 금주 노트 ============ */
+.afx-note .afx-notetop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.afx-note .afx-notetop b{font-size:16px;font-weight:800;color:var(--ink)}
+.afx-note .afx-notetop span{font-size:12.5px;font-weight:700;color:#8C9AAB}
+.afx-note .moods{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 12px;border:0;background:none;overflow:visible}
+.afx-note .moods .mood{
+  display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border:0;border-radius:14px;
+  background:#F1F5F9;font-family:var(--font-body);font-size:14.5px;font-weight:700;color:#41556B;
+}
+.afx-note .moods .mood i{font-style:normal;font-size:20px;line-height:1}
+.afx-note .moods .mood.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.55)}
+.afx-note .notein{width:100%;min-height:118px;padding:16px;border:0;border-radius:18px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;resize:none;outline:none}
+.afx-note .notein::placeholder{color:#9AA9BA;font-weight:500}
+.afx-note .notein:focus{background:#EAF3FB;box-shadow:inset 0 0 0 1.6px rgba(91,184,236,.5)}
+.afx-note .nmedia{margin-top:16px}
+.afx-note .nmediahd{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}
+.afx-note .nmediahd b{font-size:12.5px;font-weight:800;color:#8494A6;letter-spacing:.02em}
+.afx-note .nattrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.afx-note .attbtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border:0;border-radius:15px;
+  background:#F1F5F9;font-size:15px;font-weight:700;color:#41556B}
+.afx-note .attbtn:active{background:#E6EDF4}
+.afx-note .attbtn.on{background:#FFF3DC;color:var(--amber-deep);box-shadow:inset 0 0 0 1.6px rgba(240,162,46,.5)}
+.afx-note .nthumbwrap{display:none;align-items:center;gap:12px;margin-top:10px;padding:10px;border-radius:16px;background:#F4F8FB}
+.afx-note .nthumbwrap.on{display:flex}
+.afx-note .nthumb{width:64px;height:64px;border-radius:14px;overflow:hidden;flex:none;background:#E6EDF4}
+.afx-note .nthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.afx-note .nthumbinfo{min-width:0;flex:1}
+.afx-note .nthumbinfo b{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.afx-note .nthumbinfo > span{display:block;font-size:11.5px;color:#8494A6;margin-top:2px}
+.afx-note .nthumbbtns{display:flex;gap:6px;margin-top:7px}
+.afx-note .nmini{min-height:34px;padding:0 11px;border:0;border-radius:10px;background:#fff;font-size:12px;font-weight:700;color:#41556B;display:inline-flex;align-items:center;justify-content:center}
+.afx-note .nmini.del{color:#C05B3E}
+.afx-note .nvfile{display:none;margin-top:10px;padding:10px;border-radius:16px;background:#F4F8FB}
+.afx-note .nvfile.on{display:block}
+.afx-note .nvfile video{width:100%;border-radius:12px;display:block}
+.afx-note .nvhint{font-size:11.5px;color:#8494A6;margin:7px 2px 0}
+.afx-note .nlinkfield{display:block;margin-top:10px}
+.afx-note .nlinkfield span{display:none}
+.afx-note .nlinkfield input{width:100%;min-height:50px;padding:0 16px;border:0;border-radius:15px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink);outline:none}
+.afx-note .nmsg{font-size:12px;color:#8494A6;margin:8px 2px 0}
+.afx-note .nmsg.on{padding:10px 13px;border-radius:12px;background:#FFF6E4;color:#8A5A12;line-height:1.5}
+.afx-note .nmsg button{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#fff;font-size:12.5px;font-weight:700;color:#8A5A12;margin-top:6px}
+.afx-note .notefoot{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.afx-note .notefoot .count{align-self:flex-end;font-size:12px;font-weight:600;color:#9AA9BA;margin:0 4px -4px}
+.afx-note .notehint{font-size:12.5px;font-weight:700;color:#8494A6;text-align:center}
+.afx-note .notehint.ok{color:var(--mint-2)}
+.afx-note .notesave{width:100%;min-height:52px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#19C39A,#0E9A7C);color:#fff;font-family:var(--font-body);font-size:16.5px;font-weight:800;
+  box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-note .notesave:active{transform:scale(.985)}
+
+/* 노트: 스토리 배너·지난 노트 */
+.afx-storyban{display:flex;align-items:center;gap:13px;width:100%;margin-top:12px;min-height:72px;padding:13px 14px;
+  border:0;border-radius:20px;background:linear-gradient(180deg,#FFF9EC,#FFF3DC);box-shadow:0 12px 28px -24px rgba(178,116,24,.6);text-align:left}
+.afx-storyban .storyban-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#fff;flex:none}
+.afx-storyban .storyban-tx{flex:1;min-width:0}
+.afx-storyban .storyban-tx b{display:block;font-size:16px;font-weight:800;color:#5A3A08;letter-spacing:-.01em}
+.afx-storyban .storyban-s{display:block;font-size:12px;color:#8A6A32;margin-top:1px;line-height:1.4}
+.afx-storyban .storyban-go{flex:none;min-height:38px;padding:0 15px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;
+  font-size:13.5px;font-weight:800;color:#8A4008}
+.afx-note .notelist{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.afx-note .nempty{font-size:13px;color:#8C9AAB;text-align:center;padding:18px 0 6px}
+.afx-note .nitem{border-radius:18px;background:#fff;padding:16px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-note .nhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.afx-note .nday b{font-size:14px;font-weight:800;color:var(--ink)}
+.afx-note .ntoday{margin-left:6px;font-size:11px;font-weight:800;color:var(--mint-2);background:#E4F8F1;border-radius:999px;padding:3px 8px}
+.afx-note .nmood{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#8494A6}
+.afx-note .nmood i{font-style:normal;font-size:16px}
+.afx-note .ntext{font-size:15.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+.afx-note .nmedia2{margin-top:10px}
+.afx-note .nph{border:0;padding:0;border-radius:14px;overflow:hidden;display:block;width:100%;max-width:160px}
+.afx-note .nph img{width:100%;display:block}
+.afx-note .nvlink2{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 13px;border-radius:12px;background:#F1F5F9;font-size:13px;font-weight:700;color:#41556B}
+.afx-note .nvlink2 svg{width:14px;height:14px}
+.afx-note .nacts{display:flex;gap:7px;margin-top:12px}
+.afx-note .nact{min-height:40px;padding:0 15px;border:0;border-radius:12px;background:#F1F5F9;font-size:13px;font-weight:700;color:#41556B}
+.afx-note .nact.del{color:#C05B3E}
+.afx-note .nconfirm{margin-top:10px;padding:12px 13px;border-radius:14px;background:#FFF1EC;font-size:13px;font-weight:600;color:#A2432A;line-height:1.5}
+.afx-note .nconfirm .nacts{margin-top:9px}
+.afx-note .nconfirm .nact.warn{background:#E06A44;color:#fff}
+
+/* ============ 오늘의 명언 ============ */
+.afx-quote{padding:22px 20px 18px;background:linear-gradient(180deg,#FFFDF7,#FFF8EA);position:relative;overflow:hidden}
+.afx-quote .qmark{position:absolute;top:-6px;left:12px;font-family:var(--font-head);font-size:64px;line-height:1.1;color:rgba(240,162,46,.18);pointer-events:none}
+.afx-quote p{position:relative;font-size:19px;line-height:1.6;font-weight:700;letter-spacing:-.015em;color:#3D3426;word-break:keep-all}
+.afx-quote .qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.afx-quote .qa{font-size:12.5px;font-weight:700;color:#A08A5E}
+.afx-quote #quoteMeta{font-size:11.5px;font-weight:800;color:#B08A4A;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 10px}
+
+/* ============ 누적 금주 기록 ============ */
+.afx-slipstat{padding:18px 16px 16px;background:linear-gradient(180deg,#FFFFFF,#F7FCFB)}
+.afx-slipstat .sliphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px}
+.afx-slipstat .slipmode{display:inline-block;flex:none;font-family:var(--font-body);font-size:12px;font-weight:800;letter-spacing:0;
+  color:var(--mint-2);background:#E4F8F1;border-radius:999px;padding:6px 12px}
+.afx-slipstat .slipgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.afx-slipstat .slipstat{background:#F4F8FB;border:0;border-radius:18px;padding:15px}
+.afx-slipstat .slipstat em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#8494A6;white-space:normal;overflow:visible}
+.afx-slipstat .slipstat b{display:flex;align-items:baseline;gap:3px;margin-top:5px;font-family:var(--font-head);font-size:34px;font-weight:400;color:var(--ink);line-height:1}
+.afx-slipstat .slipstat b i{font-style:normal;font-family:var(--font-body);font-size:13px;font-weight:800;color:#8494A6}
+.afx-slipstat .slipstat > span{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#8494A6;white-space:normal;overflow:visible}
+.afx-slipstat .slipbar{height:10px;border-radius:999px;background:#E8EFF5;overflow:hidden;margin:14px 0 10px}
+.afx-slipstat .slipbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#48C9A8,#0E9A7C)}
+.afx-slipstat .slipmsg{font-size:13.5px;font-weight:600;color:#5C6E82;margin:0 2px 14px;word-break:keep-all}
+.afx-slipstat .slipmsg span{display:block;margin-top:4px;font-size:12px;color:#8494A6}
+.afx-slipstat .slipmsg.warm{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#FFF6E4;color:#8A4008}
+.afx-slipstat .slipacts{display:flex;flex-direction:column;gap:8px}
+
+/* ============ 함께: 글쓰기 ============ */
+.afx-cmwrite{padding:16px}
+.afx-cmwrite .cmwrite-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.afx-cmwrite .cmava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(180deg,#FFC666,#F0A22E);flex:none}
+.afx-cmwrite .cmwho{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.afx-cmwrite .cmnick{min-width:0;flex:1;min-height:44px;padding:0 13px;border:0;border-radius:13px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15.5px;font-weight:700;color:var(--ink);outline:none}
+.afx-cmwrite .cmday{flex:none;font-size:12px;font-weight:800;color:var(--amber-deep);background:#FFF3DC;border-radius:999px;padding:6px 11px}
+.afx-cmwrite .cmtext{width:100%;min-height:104px;padding:15px 16px;border:0;border-radius:18px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16px;line-height:1.55;color:var(--ink);resize:none;outline:none}
+.afx-cmwrite .cmtext::placeholder{color:#9AA9BA;font-weight:500}
+.afx-cmwrite .cmtext:focus{background:#EAF3FB;box-shadow:inset 0 0 0 1.6px rgba(91,184,236,.5)}
+.afx-cmwrite .cmwrite-foot{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.afx-cmwrite .cmwrite-foot > span{align-self:flex-end;font-size:12px;font-weight:600;color:#9AA9BA;margin:0 4px -3px}
+.afx-cmwrite .cmbtn{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:16.5px;font-weight:800;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-cmwrite .cmbtn[disabled]{background:#E8EEF4;color:#A2B0BF;box-shadow:none}
+
+/* 함께: 피드 */
+.afx-feed{padding:14px 12px 12px}
+.afx-feed .cmnotice{display:flex;align-items:center;gap:8px;margin:0 2px 12px;padding:10px 13px;border:0;border-radius:14px;background:#F4F8FB}
+.afx-feed .cmnotice p{font-size:12.5px;font-weight:600;color:#8494A6;margin:0}
+.afx-feed .cmfilters{display:flex;gap:7px;overflow-x:auto;padding:0 2px 12px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.afx-feed .cmfilters::-webkit-scrollbar{display:none}
+.afx-feed .cfchip{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:13px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:14px;font-weight:700;color:#5C6E82}
+.afx-feed .cfchip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.afx-feed .cmfeed{display:flex;flex-direction:column;gap:10px}
+.afx-feed .cmcard{border:0;border-radius:20px;background:#fff;padding:16px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-feed .cmcard.mine{background:linear-gradient(180deg,#FFFCF2,#fff)}
+.afx-feed .cmhead{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.afx-feed .cmava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;flex:none}
+.afx-feed .cmname{font-size:15px;font-weight:800;color:var(--ink);min-width:0;flex:1}
+.afx-feed .cmmeta{display:flex;align-items:center;gap:6px;flex:none}
+.afx-feed .cmdaybadge{font-size:11px;font-weight:800;color:var(--amber-deep);background:#FFF3DC;border-radius:999px;padding:4px 9px}
+.afx-feed .cmtime{font-size:11px;color:#9AA9BA}
+.afx-feed .cmtag{display:inline-block;margin-bottom:7px;font-size:11px;font-weight:800;color:var(--mint-2);background:#E9F8F2;border-radius:999px;padding:4px 10px}
+.afx-feed .cmtag.crisis{color:#A2432A;background:#FFEDE6}
+.afx-feed .cmtag.vow{color:#8A4008;background:#FFF3DC}
+.afx-feed .cmbody{font-size:16px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:break-word}
+.afx-feed .cmaction{display:flex;align-items:center;gap:7px;margin-top:13px}
+.afx-feed .cmlike,.afx-feed .cmcmt{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 14px;border:0;border-radius:12px;
+  background:#F1F5F9;font-family:var(--font-body);font-size:13.5px;font-weight:700;color:#41556B}
+.afx-feed .cmlike.on{background:#FFF3DC;color:#8A4008}
+.afx-feed .cmlike b,.afx-feed .cmcmt b{font-weight:800}
+.afx-feed .cmcmt.on{background:#E4F8F1;color:var(--mint-2)}
+.afx-feed .cmdels{margin-left:auto;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;font-size:12.5px;font-weight:700;color:#B0BCC9}
+.afx-feed .cmdels.armed{background:#FFEDE6;color:#A2432A}
+.afx-feed .cmcbox{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #F1F5F9}
+.afx-feed .cmcbox.on{display:block}
+.afx-feed .cmclist{display:flex;flex-direction:column;gap:8px}
+.afx-feed .cmc{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:#5C6E82}
+.afx-feed .cmc b{font-weight:800;color:var(--ink)}
+.afx-feed .cminrow{display:flex;gap:7px;margin-top:10px}
+.afx-feed .cminrow input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink);outline:none}
+.afx-feed .cminrow button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--mint);color:#fff;
+  font-family:var(--font-body);font-size:14px;font-weight:800}
+.afx-feed .cmempty{font-size:13px;color:#8C9AAB;text-align:center;padding:20px 0}
+
+/* 함께: 약속카드 진입 */
+.afx-pactjoin{padding:16px}
+.afx-pactjoin .pactjoin-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.afx-pactjoin .pactjoin-top b{font-size:16.5px;font-weight:800;color:var(--ink)}
+.afx-pactjoin .pactjoin-btn{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:16.5px;font-weight:800;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-pactjoin .pactjoin-list{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.afx-pactjoin .pactjoin-item{display:flex;align-items:center;gap:9px;min-height:56px;padding:0 14px;border:0;border-radius:15px;background:#F4F8FB;text-align:left}
+.afx-pactjoin .pactjoin-item b{font-size:15px;font-weight:800;color:var(--ink)}
+.afx-pactjoin .pactjoin-item em{font-style:normal;font-size:12px;font-weight:700;color:#8494A6}
+.afx-pactjoin .pactjoin-item .mid{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--amber-deep)}
+
+/* 함께: SOS 풋 */
+.cmfoot{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:14px;padding:0 18px;
+  border:0;border-radius:18px;background:#FFF3DC;font-family:var(--font-body);font-size:15.5px;font-weight:800;color:#8A4008}
+
+/* ============ 로드맵: 배지 2열 그리드 ============ */
+.afx-badges .badgeroad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;border:0;background:none;border-radius:0}
+.afx-badges .brow{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:124px;
+  padding:14px;border:0;border-radius:20px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-badges .brow::before{display:none}
+.afx-badges .bnode{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:#F1F5F9;color:#8494A6;font-family:var(--font-head);font-size:19px;border:0}
+.afx-badges .btxt{min-width:0}
+.afx-badges .btxt b{display:block;font-size:15px;font-weight:800;line-height:1.3;color:var(--ink);letter-spacing:-.01em}
+.afx-badges .btxt em{display:block;font-style:normal;font-size:11.5px;color:#8C9AAB;margin-top:2px}
+.afx-badges .bstate{position:absolute;top:14px;right:14px;font-family:var(--font-body);font-size:11px;font-weight:800;
+  color:#9AA9BA;background:#F1F5F9;border-radius:999px;padding:4px 9px}
+.afx-badges .brow.is-done{background:linear-gradient(180deg,#FFFCF2,#FFF6E4)}
+.afx-badges .brow.is-done .bnode{background:linear-gradient(180deg,#FFC96B,#F0A22E);color:#4A2A00}
+.afx-badges .brow.is-done .bstate{background:#fff;color:#8A4008}
+.afx-badges .brow.is-next .bnode{background:#E4F8F1;color:var(--mint-2)}
+.afx-badges .brow.is-next .bstate{background:#E4F8F1;color:var(--mint-2)}
+
+/* 로드맵: 약속·응원 카드 */
+.afx-road2{display:flex;flex-direction:column;gap:10px}
+.afx-road2 .card{border:0;border-radius:20px;background:#fff;padding:18px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-road2 .tag{display:inline-block;margin-bottom:7px;font-size:11px;font-weight:800;color:#8494A6;letter-spacing:.03em}
+.afx-road2 h2{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin:0 0 13px}
+.afx-road2 .cta{width:100%;min-height:50px;border:0;border-radius:15px;background:#F1F5F9;font-family:var(--font-body);font-size:15.5px;font-weight:800;color:#41556B}
+.afx-road2 .card.pactroad{background:linear-gradient(180deg,#FFFCF2,#FFF7E6)}
+.afx-road2 .card.pactroad .cta{background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00}
+
+/* 로드맵: 포인트 */
+.afx-pt .ptbox{display:flex;flex-direction:column;gap:0;margin:0;padding:6px 16px;border:0;border-radius:22px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-pt .ptmini{display:flex;align-items:center;gap:11px;min-height:56px;padding:0;border:0}
+.afx-pt .ptmini + .ptmini{border-top:1px solid #F1F5F9}
+.afx-pt .ptmini .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F4F8FB;font-size:18px}
+.afx-pt .ptmini .tx{flex:1;font-size:15.5px;font-weight:700;color:var(--ink-2)}
+.afx-pt .ptmini .cost{font-size:13.5px;font-weight:800;color:var(--mint-2)}
+.afx-pt .ptopen{width:100%;min-height:52px;margin:12px 0 0;border:0;border-radius:16px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:16px;font-weight:800;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+
+/* ============ 시트 공통 ============ */
+.sheet, .ptsheet, .nysheet, .pactsheet, .storysheet, .shssheet, .cxwrap .cxsheet{
+  border-top:0!important;
+}
+.sheethead{display:flex;align-items:center;justify-content:space-between;padding:2px 0 4px;margin-bottom:10px}
+.sheethead h2{font-family:var(--font-head);font-weight:400;font-size:26px;letter-spacing:-.01em;color:var(--ink)}
+.sheethead button{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;
+  font-size:13px;font-weight:800;display:grid;place-items:center;margin:0;padding:0}
+.grab{width:40px;height:5px;border-radius:3px;background:#DCE5EE;margin:2px auto 10px}
+
+/* ============ 설정 시트 ============ */
+.afx-set{padding-bottom:6px}
+.afx-set .setcard{margin-top:14px;padding:6px 16px;border-radius:22px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-set .setcard:first-of-type{margin-top:6px}
+.afx-set .setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 0}
+.afx-set .setrow + .setrow{border-top:1px solid #F1F5F9}
+.afx-set .setrow .lb{display:flex;align-items:center;gap:11px;min-width:0}
+.afx-set .setrow .lb .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F4F8FB;font-size:18px;flex:none}
+.afx-set .setrow .lb b{display:block;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.afx-set .setrow .lb span{display:block;font-size:11.5px;color:#8C9AAB;margin-top:1px}
+.afx-set .setrow.col{flex-direction:column;align-items:stretch;gap:11px;padding:16px 0}
+.afx-set .seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.afx-set .seg2 button{min-height:50px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:15.5px;font-weight:800;color:#5C6E82}
+.afx-set .seg2 button.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.7px rgba(44,184,148,.55)}
+.afx-set .seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.afx-set .seg4 button{min-height:48px;border:0;border-radius:13px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:14.5px;font-weight:800;color:#5C6E82}
+.afx-set .seg4 button.on{background:#FFF3DC;color:var(--amber-deep);box-shadow:inset 0 0 0 1.7px rgba(240,162,46,.5)}
+.afx-set .drow{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 15px;
+  border-radius:15px;background:#F1F5F9;font-family:var(--font-body);font-size:16px;font-weight:800;color:var(--ink)}
+.afx-set .drow em{font-style:normal;font-size:12px;font-weight:700;color:#8C9AAB}
+.afx-set .drow input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px}
+.afx-set .moneyrow{display:flex;align-items:center;gap:8px;min-height:54px;padding:0 15px;border-radius:15px;background:#F1F5F9}
+.afx-set .moneyrow input{flex:1;min-width:0;border:0;background:none;outline:none;text-align:right;
+  font-family:var(--font-head);font-size:24px;font-weight:400;color:var(--ink);-webkit-appearance:none;appearance:none}
+.afx-set .moneyrow input::-webkit-outer-spin-button,.afx-set .moneyrow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.afx-set .moneyrow span{font-size:13px;font-weight:800;color:#8494A6}
+.afx-set .stepper{border:0;background:#F1F5F9;border-radius:15px;padding:3px;gap:4px}
+.afx-set .stepper button{width:44px;height:44px;border-radius:12px;background:#fff;font-size:20px;color:#41556B;box-shadow:0 2px 6px rgba(16,42,66,.06)}
+.afx-set .stepper b{font-family:var(--font-head);font-size:24px;font-weight:400;min-width:38px}
+.afx-set .stepper em{font-size:12px;font-weight:700;padding-right:10px}
+.afx-set .sheetfoot{padding:10px 4px 0;font-size:12px;color:#8C9AAB}
+.afx-set .datasec{margin-top:0;padding:16px}
+.afx-set .datasec h3{font-family:var(--font-body);font-size:13px;font-weight:800;color:#8494A6;letter-spacing:.02em}
+.afx-set .datasec > p{font-size:12px;color:#8C9AAB;margin-top:4px}
+.afx-set .databtns{gap:9px;margin-top:13px}
+.afx-set .databtn{min-height:54px;padding:0 16px;border:0;border-radius:15px;background:#F4F8FB;font-size:15px;font-weight:700;color:var(--ink-2)}
+.afx-set .databtn em{font-size:12px;color:#8C9AAB}
+.afx-set .databtn.primary{background:#E4F8F1;color:var(--mint-2)}
+.afx-set .databtn.line{background:#F4F8FB}
+.afx-set .databtn.danger{background:#FFF1EC;color:#A2432A}
+.afx-set .pushsec{margin-top:14px}
+.afx-set .pushsec-head{display:none}
+.afx-set .pushnote{display:none}
+.afx-set .pushlist{gap:0;padding:6px 16px;border-radius:22px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-set .pushcard{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.afx-set .pushcard + .pushcard{border-top:1px solid #F1F5F9}
+.afx-set .pushhead{min-height:60px;padding:10px 0;gap:11px}
+.afx-set .pushic{width:38px;height:38px;border-radius:12px;background:#F4F8FB;font-size:18px}
+.afx-set .pushtx b{font-size:16px;font-weight:800}
+.afx-set .pushtx span{font-size:11.5px;color:#8C9AAB}
+.afx-set .toggle{width:52px;height:32px;min-width:52px;border:0;border-radius:999px;background:#DDE5ED;position:relative;padding:0}
+.afx-set .toggle i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(16,42,66,.25);transition:transform .18s ease;margin:0}
+.afx-set .toggle em{display:none}
+.afx-set .toggle[aria-pressed="true"]{background:var(--mint)}
+.afx-set .toggle[aria-pressed="true"] i{transform:translateX(20px)}
+.afx-set .pushtimes{gap:7px;padding:0 0 14px}
+.afx-set .pushdate{min-height:46px;padding:0 12px;border-radius:13px;background:#F4F8FB;border:0;gap:6px;flex:1}
+.afx-set .pushdate span{font-size:11.5px;color:#8C9AAB;font-weight:700}
+.afx-set .pushdate input{border:0;background:none;font-family:var(--font-body);font-size:14.5px;font-weight:800;color:var(--ink);width:100%;outline:none}
+.afx-set .pushtilde{display:none}
+.afx-set .pushtoggle{min-height:46px;padding:0 13px;border:0;border-radius:13px;background:#F4F8FB;font-size:12.5px;font-weight:800;color:#8C9AAB}
+.afx-set .pushtoggle em{font-size:11px;margin-left:4px}
+.afx-set .pushtoggle[aria-pressed="true"]{background:#FFF3DC;color:#8A4008}
+.afx-set .done{margin-top:16px}
+.afx-sheetclose{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:16px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16.5px;font-weight:800;color:#41556B}
+
+/* ============ 음주 기록 시트 ============ */
+.afx-slipsheet .sliplead{display:none}
+.afx-slipsheet .slipfield{margin-top:16px;border:0!important;padding:0}
+.afx-slipsheet .slipfield > span{display:block;font-size:13px;font-weight:800;color:#8494A6;margin:0 2px 9px}
+.afx-slipsheet .moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0;background:none;overflow:visible}
+.afx-slipsheet .moods .mood{min-height:52px;padding:0 14px;border:0;border-radius:15px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15px;font-weight:700;color:#41556B;display:flex;align-items:center;gap:7px}
+.afx-slipsheet .moods .mood.on{background:#FFF3DC;color:#8A4008;box-shadow:inset 0 0 0 1.7px rgba(240,162,46,.5)}
+.afx-slipsheet .moods .mood i{font-style:normal;font-size:20px}
+.afx-slipsheet .slipin{width:100%;min-height:54px;padding:0 16px;border:0;border-radius:16px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16px;font-weight:600;color:var(--ink);outline:none}
+.afx-slipsheet .slipin::placeholder{color:#9AA9BA;font-weight:500}
+.afx-slipsheet .slipfoot{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.afx-slipsheet .slipgo{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:16.5px;font-weight:800;order:-1;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-slipsheet .slipcancel{width:100%;min-height:48px;border:0;border-radius:15px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:15.5px;font-weight:700;color:#5C6E82}
+.afx-slipsheet .slipundo{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:14px;background:#FFF1EC;
+  font-family:var(--font-body);font-size:14px;font-weight:700;color:#A2432A}
+.afx-slipsheet .slipnote{font-size:11.5px;color:#9AA9BA;text-align:center;margin-top:12px}
+
+/* ============ 포인트 시트 ============ */
+.afx-ptsheet .pth{display:flex;justify-content:flex-end;padding:0;margin:0 0 2px}
+.afx-ptsheet .pth button{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px;display:grid;place-items:center}
+.afx-ptsheet h2{font-size:15px;font-weight:800;color:#8494A6;letter-spacing:.02em;margin:0}
+.afx-ptsheet .ptbal{display:flex;align-items:baseline;gap:5px;margin:6px 0 16px}
+.afx-ptsheet .ptbal b{font-family:var(--font-head);font-size:52px;font-weight:400;color:var(--amber-2);line-height:1}
+.afx-ptsheet .ptbal span{font-size:16px;font-weight:800;color:#B08A4A}
+.afx-ptsheet .ptbal em{font-style:normal;font-size:12.5px;color:#8C9AAB;margin-left:auto}
+.afx-ptsheet .ptrules{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0 0 12px;padding:0}
+.afx-ptsheet .ptrules li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0 14px;
+  border-radius:14px;background:#F4F8FB;font-size:13px;font-weight:700;color:#5C6E82}
+.afx-ptsheet .ptrules b{font-size:13px;font-weight:800;color:var(--mint-2)}
+.afx-ptsheet .ptlaw{border:0;border-radius:14px;background:#F4F8FB;padding:12px 14px;margin-bottom:18px}
+.afx-ptsheet h3{font-size:13px;font-weight:800;color:#8494A6;letter-spacing:.02em;margin:18px 0 9px}
+.afx-ptsheet .ptlist{display:flex;flex-direction:column;gap:8px}
+.afx-ptsheet .ptitem{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 24px -22px rgba(20,64,104,.6)}
+.afx-ptsheet .ptitem .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#F4F8FB;font-size:20px;flex:none}
+.afx-ptsheet .ptitem .tx{flex:1 1 auto;min-width:0}
+.afx-ptsheet .ptitem .tx b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.afx-ptsheet .ptitem .tx span{display:block;font-size:11.5px;color:#8C9AAB;margin-top:2px;line-height:1.4}
+.afx-ptsheet .ptitem .rt{flex:none;text-align:right}
+.afx-ptsheet .ptbtn{min-height:42px;padding:0 14px;border:0;border-radius:12px;background:#E4F8F1;
+  font-family:var(--font-body);font-size:13px;font-weight:800;color:var(--mint-2);white-space:nowrap}
+.afx-ptsheet .ptbtn[disabled]{background:#F1F5F9;color:#A2B0BF}
+.afx-ptsheet .ptbtn:not([disabled]){background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00}
+.afx-ptsheet .ptown{font-size:12px;font-weight:800;color:var(--mint-2)}
+.afx-ptsheet .ptcount{font-size:11px;color:#8C9AAB;margin-top:3px}
+.afx-ptsheet .ptv{min-height:48px;padding:0 14px;border:0;border-radius:14px;background:#F4F8FB;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.afx-ptsheet .ptv .code{font-family:var(--font-body);font-size:15px;color:var(--amber-deep)}
+.afx-ptsheet .ptv .dt{font-size:12px;color:#8C9AAB}
+.afx-ptsheet .ptempty{font-size:13px;color:#8C9AAB;padding:10px 2px}
+.afx-ptsheet .ptrules li{background:#F4F8FB;border:0}
+.afx-ptsheet .ptlaw{background:#F4F8FB;border:0}
+.afx-ptsheet button.ptclose{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:16px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:16.5px;font-weight:800;color:#41556B}
+
+/* ============ 새해 챌린지 시트 ============ */
+.afx-ny .nyhead{display:flex;justify-content:flex-end}
+.afx-ny .nyhead button{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px;display:grid;place-items:center}
+.afx-ny h2#nyTitle{font-family:var(--font-head);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:2px 0 6px}
+.afx-ny .nylead{font-size:13.5px;font-weight:600;color:#8C9AAB}
+.afx-ny .nyres{margin-top:14px;padding:18px;border:0;border-radius:22px;background:linear-gradient(180deg,#EAFBF5,#FFFFFF);
+  box-shadow:0 14px 34px -28px rgba(20,104,84,.6)}
+.afx-ny .nyres-k{font-size:12.5px;font-weight:800;color:var(--mint-2)}
+.afx-ny .nyres-main b{font-family:var(--font-head);font-weight:400;font-size:44px;color:var(--ink);line-height:1.05}
+.afx-ny .nyres-main span{font-size:12.5px;font-weight:600;color:#8C9AAB}
+.afx-ny .nyres-acts{margin-top:14px}
+.afx-ny .nyres-acts button{width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:16px;font-weight:800;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-ny .nycal{margin-top:16px;padding:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.afx-ny .nycal-head b{font-size:15.5px;font-weight:800;color:var(--ink)}
+.afx-ny .nycal-head span{font-size:13px;font-weight:800;color:var(--mint-2)}
+.afx-ny .nygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}
+.afx-ny .nycell{min-height:44px;border:0;border-radius:12px;background:#F4F8FB;font-family:var(--font-body);
+  font-size:13.5px;font-weight:700;color:#9AA9BA}
+.afx-ny .nycell.done{background:linear-gradient(180deg,#FFC96B,#F0A22E);color:#4A2A00;font-weight:800;border:0}
+.afx-ny .nycell.done::after{color:#7A4A00}
+.afx-ny .nycell.pv{border:1.6px dashed rgba(44,184,148,.5)}
+.afx-ny .nycell.today{box-shadow:inset 0 0 0 1.8px rgba(240,162,46,.8)}
+.afx-ny .nybar{height:8px;border-radius:999px;background:#EDF2F7;overflow:hidden}
+.afx-ny .nybar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#48C9A8,#0E9A7C)}
+.afx-ny .nycal-foot{margin-top:11px;display:flex;flex-direction:column;gap:10px}
+.afx-ny .nycal-foot span{font-size:12px;color:#8C9AAB;font-weight:600}
+.afx-ny .nyprev{min-height:46px;padding:0 14px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:13.5px;font-weight:800;color:#41556B}
+.afx-ny .nyhint{font-size:11.5px;color:#9AA9BA;text-align:center;margin-top:10px}
+.afx-ny .nylocked{margin-top:14px;padding:16px;border:0;border-radius:20px;background:#F4F8FB}
+.afx-ny .nylocked b{display:block;font-size:15px;font-weight:800;color:var(--ink-2)}
+.afx-ny .nylocked p{font-size:12.5px;color:#8C9AAB;margin-top:4px}
+.afx-ny .nycert{margin-top:14px}
+.afx-ny .nycert-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#8494A6}
+.afx-ny .nycert-card{margin-top:10px;padding:20px;border:0;border-radius:22px;background:linear-gradient(160deg,#FFF9EC,#FFF1D8)}
+.afx-ny .nycert-row{display:flex;justify-content:space-between;font-size:13.5px;color:#8A6A32;margin-top:8px}
+.afx-ny .nybtn{width:100%;min-height:50px;margin-top:9px;border:0;border-radius:15px;font-family:var(--font-body);font-size:15px;font-weight:800}
+.afx-ny .nybtn.amber{background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00}
+.afx-ny .nybtn.line{background:#F1F5F9;color:#41556B}
+.afx-ny .nybtn.solid{background:linear-gradient(180deg,#19C39A,#0E9A7C);color:#fff}
+.afx-ny .nygoods{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.afx-ny .nyg-row{display:flex;flex-direction:column;gap:5px}
+.afx-ny .nyg-row label{font-size:12px;font-weight:800;color:#8C9AAB;margin-left:3px}
+.afx-ny .nyg-row input,.afx-ny .nyg-row select{min-height:50px;padding:0 15px;border:0;border-radius:14px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15.5px;font-weight:600;color:var(--ink);outline:none}
+
+/* ============ 스토리·공유 시트 ============ */
+.afx-story .storyhead{display:flex;align-items:center;justify-content:space-between}
+.afx-story .storyhead .eb{font-size:12px;font-weight:800;color:#8494A6;letter-spacing:.04em}
+.afx-story .storyhead button{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px}
+.afx-story h2#storyTitle{font-family:var(--font-head);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:2px 0 4px}
+.afx-story .storylead{font-size:13px;font-weight:600;color:#8C9AAB}
+.afx-story .storyseg{display:grid;grid-template-columns:1fr 1fr;gap:7px;border:0;background:none;padding:0}
+.afx-story .storyseg button{min-height:48px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:14.5px;font-weight:800;color:#5C6E82}
+.afx-story .storyseg button.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.afx-story .storyorder{min-height:44px;border:0;border-radius:13px;background:#F1F5F9;font-size:13px;font-weight:800;color:#5C6E82}
+.afx-story .storynav button,.afx-story .storyplay button{min-height:46px;border:0;border-radius:13px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:14px;font-weight:800;color:#41556B}
+.afx-story .storybtn{width:100%;min-height:52px;border:0;border-radius:16px;font-family:var(--font-body);font-size:16px;font-weight:800;margin-top:8px}
+.afx-story .storybtn.coral{background:linear-gradient(180deg,#FF9E7E,#E06A44);color:#fff}
+.afx-story .storybtn.ghost{background:#F1F5F9;color:#41556B}
+.afx-story .deco{border:0;background:#F4F8FB;border-radius:18px;padding:13px 14px;margin-top:12px}
+.afx-story .dechips .dchip{min-height:42px;border:0;border-radius:12px;background:#fff;font-size:13px;font-weight:700;color:#5C6E82}
+.afx-story .dechips .dchip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+
+/* ============ 금주 약속카드 — 5단계 위저드 ============ */
+.pactsheet{padding:0!important;max-height:94vh!important;overflow:hidden!important;display:flex;flex-direction:column}
+.afx-pact{display:flex;flex-direction:column;height:100%;min-height:0}
+.afx-pact .pw-head{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+.afx-pact .pw-head .back{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#41556B;font-size:18px;display:grid;place-items:center;flex:none}
+.afx-pact .pw-head .close{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px;display:grid;place-items:center;flex:none;margin-left:auto}
+.afx-pact .pw-bar{flex:1;height:6px;border-radius:999px;background:#EDF2F7;overflow:hidden}
+.afx-pact .pw-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFC666,#F0A22E);transition:width .25s ease}
+.afx-pact .pw-count{flex:none;font-size:12px;font-weight:800;color:#8C9AAB;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.afx-pact .pw-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 20px 16px;-webkit-overflow-scrolling:touch}
+.afx-pact .pw-step{display:none}
+.afx-pact .pw-step.on{display:block;animation:pwIn .22s ease}
+@keyframes pwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.afx-pact .pw-k{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--amber-deep);
+  background:#FFF3DC;border-radius:999px;padding:6px 11px;margin-bottom:12px}
+.afx-pact .pw-q{font-family:var(--font-head);font-weight:400;font-size:27px;line-height:1.28;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;margin:0 0 6px}
+.afx-pact .pw-d{font-size:13.5px;line-height:1.5;color:#8C9AAB;font-weight:600;margin:0 0 18px;word-break:keep-all}
+.afx-pact .pw-input{width:100%;min-height:58px;padding:0 18px;border:0;border-radius:18px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:19px;font-weight:800;color:var(--ink);outline:none;letter-spacing:-.01em}
+.afx-pact .pw-input::placeholder{color:#A6B4C2;font-weight:600;font-size:16.5px}
+.afx-pact .pw-input:focus{background:#EAF3FB;box-shadow:inset 0 0 0 1.8px rgba(91,184,236,.55)}
+.afx-pact .pw-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.afx-pact .pw-tile{min-height:64px;padding:0 15px;border:0;border-radius:18px;background:#F4F8FB;text-align:left;
+  font-family:var(--font-body);display:flex;align-items:center;gap:9px;transition:transform .12s ease,background .12s ease}
+.afx-pact .pw-tile:active{transform:scale(.98)}
+.afx-pact .pw-tile i{font-style:normal;font-size:21px;line-height:1}
+.afx-pact .pw-tile b{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.afx-pact .pw-tile.on{background:#E4F8F1;box-shadow:inset 0 0 0 1.8px rgba(44,184,148,.6)}
+.afx-pact .pw-tile.on b{color:var(--mint-2)}
+.afx-pact .pw-tile.amber.on{background:#FFF6E4;box-shadow:inset 0 0 0 1.8px rgba(240,162,46,.6)}
+.afx-pact .pw-tile.amber.on b{color:var(--amber-deep)}
+.afx-pact .pw-ask{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.afx-pact .pw-ask span{font-size:12.5px;font-weight:800;color:#8494A6;margin-left:3px}
+.afx-pact .pw-period{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border-radius:16px;background:#F4F8FB}
+.afx-pact .pw-period em{font-style:normal;font-size:12.5px;font-weight:700;color:#8C9AAB}
+.afx-pact .pw-period b{font-size:14px;font-weight:800;color:var(--ink);text-align:right}
+.afx-pact .pw-foot{flex:none;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #F1F5F9}
+.afx-pact .pw-next{width:100%;min-height:54px;border:0;border-radius:17px;background:linear-gradient(180deg,#19C39A,#0E9A7C);
+  color:#fff;font-family:var(--font-body);font-size:17px;font-weight:800;box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-pact .pw-next:active{transform:scale(.99)}
+.afx-pact .pw-next.amber{background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00;box-shadow:0 14px 26px -18px rgba(240,162,46,.9)}
+.afx-pact .pw-msg{min-height:18px;font-size:12.5px;font-weight:700;color:#C05B3E;text-align:center;margin:0 0 8px}
+.afx-pact .pw-msg.ok{color:var(--mint-2)}
+/* 완성 화면 */
+.afx-pact .pw-done{display:none;flex-direction:column;min-height:0;flex:1 1 auto;overflow-y:auto;padding:4px 20px 16px}
+.afx-pact .pw-done.on{display:flex}
+.afx-pact .pw-done .pactprev{margin:0;padding:0}
+.afx-pact .pw-done .pcard{transform-origin:top center;box-shadow:0 22px 50px -30px rgba(120,70,20,.55);border-radius:22px;overflow:hidden}
+.afx-pact .pw-done .pw-deco{margin-top:12px}
+.afx-pact .pw-done .pactacts{margin-top:12px}
+.afx-pact .pw-done .pactbtn.solid{width:100%;min-height:54px;border:0;border-radius:17px;background:linear-gradient(180deg,#FFC666,#F0A22E);
+  color:#4A2A00;font-family:var(--font-body);font-size:17px;font-weight:800}
+.afx-pact .pw-done .pactbtn.ghost{width:100%;min-height:50px;margin-top:8px;border:0;border-radius:16px;background:#F1F5F9;
+  color:#41556B;font-family:var(--font-body);font-size:15.5px;font-weight:800}
+.afx-pact .pw-done .pactrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.afx-pact .pw-done .pactrow .pactbtn.ghost{margin-top:0;font-size:14px;min-height:48px}
+.afx-pact .pw-done .pactmsg{font-size:12.5px;font-weight:700;text-align:center;color:var(--mint-2);min-height:16px;margin:10px 0 0}
+.afx-pact .pw-done .pacthint{display:none}
+.afx-pact .pw-done .pactcopy{margin-top:10px}
+.afx-pact .pw-done .pactcopy textarea{width:100%;min-height:120px;padding:12px;border:0;border-radius:14px;background:#F4F8FB;
+  font-family:var(--font-body);font-size:13px;line-height:1.5;color:var(--ink-2)}
+/* 내 카드 목록 화면 */
+.afx-pact .pw-list{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 20px 20px}
+.afx-pact .pw-list.on{display:block}
+.afx-pact .pw-list h3{font-family:var(--font-head);font-weight:400;font-size:26px;margin:0 0 4px}
+.afx-pact .pw-list .pw-d{font-size:13px;color:#8C9AAB;font-weight:600;margin:0 0 14px}
+.afx-pact .pw-mine{display:flex;flex-direction:column;gap:9px}
+.afx-pact .pactmine-row{display:flex;gap:7px}
+.afx-pact .pactmine-item{flex:1;min-height:64px;padding:10px 14px;border:0;border-radius:16px;background:#F4F8FB;text-align:left}
+.afx-pact .pactmine-item .mi-w{display:block;font-size:15.5px;font-weight:800;color:var(--ink)}
+.afx-pact .pactmine-item .mi-s{display:block;font-size:11.5px;color:#8C9AAB;margin-top:2px}
+.afx-pact .mi-d{font-size:12.5px;font-weight:800;color:var(--amber-deep)}
+.afx-pact .pactmine-del{width:48px;border:0;border-radius:16px;background:#F4F8FB;font-size:14px;color:#A2B0BF}
+.afx-pact .pactmine-del.arm{background:#FFEDE6;color:#A2432A;font-size:12.5px;font-weight:800}
+.afx-pact .pactempty{font-size:13.5px;color:#8C9AAB;text-align:center;padding:26px 0;line-height:1.6}
+.afx-pact .pw-new{margin-top:12px}
+
+/* ============ 모달·시트 안쪽 공통 마감 ============ */
+.ptsheet,.nysheet,.storysheet,.shssheet{padding-left:20px;padding-right:20px}
+.cxwrap .cxsheet{border-radius:26px 26px 0 0}
+.deco{border:0}
+.pactwrap .pactsheet{border-radius:28px 28px 0 0}
+
+/* ---- 금주 노트: 줄노트 배경·왼쪽 띠는 웹 느낌이라 걷어낸다 ---- */
+.afx-note .note{background:none;border:0;border-radius:0;padding:0;overflow:visible}
+.afx-note .note::before{display:none}
+.afx-note .note-date{padding:0;margin:0 2px 9px;justify-content:flex-start}
+.afx-note .note-date b{display:none}
+.afx-note .note-date span{font-family:var(--font-body);font-size:12.5px;font-weight:800;color:var(--amber-deep);
+  background:#FFF3DC;border-radius:999px;padding:5px 11px;letter-spacing:0}
+.afx-note .filein{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.afx-note .nattrow label{position:relative}
+
+/* ---- 로드맵 카드 안 중복 제목 정리 ---- */
+.afx-pt .blockhead{display:none}
+.afx-health .hl > span:last-child{white-space:nowrap}
+.afx-health .afx-hrow{padding:14px 0}
+.afx-health .afx-hrow + .afx-hrow{padding-top:14px}
+
+/* ---- 노트: 점선 구분·겹 테두리 걷어내기 ---- */
+.afx-note .nmedia{margin-top:16px;border:0;padding:0;background:none}
+.afx-note .nmediahd b{font-size:12.5px;font-weight:800;color:#8494A6;letter-spacing:.02em;font-family:var(--font-body)}
+.afx-note .nlinkfield{display:block;border:0;background:none;padding:0;margin-top:10px}
+.afx-note .nlinkfield span{display:none}
+.afx-note .nlinkfield input{border:0;background:#F1F5F9;border-radius:15px;min-height:50px;padding:0 16px;font-size:15px}
+.afx-note .storyban{border:0;box-shadow:0 12px 28px -24px rgba(178,116,24,.6);background:linear-gradient(180deg,#FFF9EC,#FFF3DC)}
+.afx-note .storyban::after{display:none}
+.afx-note .storyban-ic{width:44px;height:44px;border:0;border-radius:14px;background:#fff;box-shadow:none;font-size:22px}
+.afx-note .storyban-tx b{font-family:var(--font-body);font-size:16px;font-weight:800;color:#5A3A08}
+.afx-note .storyban-s{font-size:12px;color:#8A6A32}
+
+/* ---- 함께 피드: 머리카락 구분선·작은 글씨 정리 ---- */
+.afx-feed .cmaction{padding-top:0;border-top:0;margin-top:14px}
+.afx-feed .cmbody{margin-top:0;font-size:16px;line-height:1.55}
+.afx-feed .cmfeed{margin-top:0}
+.afx-feed .cmfilters{padding-left:0;padding-right:0}
+.afx-feed .cmnotice{margin-bottom:12px}
+
+/* ---- 배지: 점선 테두리 제거 · 잠긴 배지는 흐리게 ---- */
+.afx-badges .brow.is-next .bnode,.afx-badges .brow.is-done .bnode{border:0}
+.afx-badges .brow:not(.is-done) .bnode span{filter:grayscale(1);opacity:.38}
+.afx-badges .brow.is-next .bnode span{filter:none;opacity:.9}
+.afx-badges .brow.is-done .bnode span{filter:none;opacity:1}
+.afx-badges .bnode span{font-size:20px;line-height:1}
+
+/* ---- 설정: 라벨이 눌리지 않게 스텝퍼 폭을 줄인다 ---- */
+.afx-set .setrow .lb{flex:1 1 auto;min-width:0}
+.afx-set .setrow .lb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afx-set .setrow .lb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afx-set .stepper{flex:none;gap:2px}
+.afx-set .stepper button{width:40px;height:40px;font-size:19px}
+.afx-set .stepper b{font-size:22px;min-width:26px}
+.afx-set .stepper em{font-size:11px;padding-right:8px}
+.afx-set .moneyrow{flex:none;width:172px;min-height:52px;padding:0 13px}
+.afx-set .moneyrow input{font-size:22px}
+
+/* ---- 설정: 알림 시간은 24시간 스텝퍼로 ---- */
+.afx-set .pushsec{margin-top:0;padding-top:0;border-top:0}
+.afx-set .pushlist{margin-top:0}
+.afx-set .pushtimes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.afx-set .pushtime{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 8px;border-radius:15px;background:#F4F8FB}
+.afx-set .pushtime > span{font-size:11.5px;font-weight:800;color:#8C9AAB}
+.afx-set .tstep{display:flex;align-items:center;gap:2px}
+.afx-set .tstep button{width:34px;height:34px;border:0;border-radius:10px;background:#fff;font-size:17px;line-height:1;color:#41556B}
+.afx-set .tstep b{min-width:58px;text-align:center;font-family:var(--font-body);font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.afx-set .hiddentime{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.afx-set .pushtoggle{grid-column:1 / -1;min-height:46px;border:0;border-radius:14px;background:#F4F8FB;font-size:13.5px;font-weight:800;color:#8C9AAB}
+.afx-set .pushtoggle[aria-pressed="true"]{background:#FFF3DC;color:#8A4008}
+.afx-set .datasec{border-top:0}
+
+/* 위저드 타일: 글자만 있는 칩도 타일처럼 */
+.afx-pact .pw-tile{justify-content:flex-start}
+.afx-pact .pw-tile b{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
+.afx-pact .pw-tile.on b{color:var(--mint-2)}
+.afx-pact .pw-minebtn em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--amber-deep)}
+.afx-pact .pw-minebtn span{font-size:15.5px;font-weight:800;color:var(--ink)}
+
+/* ---- 약속카드 시트: 높이를 잡아 위저드가 화면을 채우게 ---- */
+.pactsheet{height:min(90vh,720px)}
+.afx-pact{height:100%}
+.afx-pact .pw-body{flex:1 1 auto}
+/* 카드 꾸미기(테마·스티커)도 앱 칩처럼 */
+.afx-pact .deco{padding:14px;border-radius:18px;background:#F4F8FB;border:0;margin-top:12px}
+.afx-pact .decrow{display:flex;flex-direction:column;gap:8px}
+.afx-pact .decrow + .decrow{margin-top:12px}
+.afx-pact .deck{font-size:12px;font-weight:800;color:#8C9AAB}
+.afx-pact .dechips{display:flex;gap:7px;flex-wrap:wrap}
+.afx-pact .dechips .dchip{min-height:44px;padding:0 14px;border:0;border-radius:13px;background:#fff;
+  font-family:var(--font-body);font-size:13.5px;font-weight:700;color:#5C6E82;display:inline-flex;align-items:center;gap:5px}
+.afx-pact .dechips .dchip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.afx-pact .decmsg{font-size:12px;color:#8C9AAB;margin-top:8px}
+
+/* ============ 금주 스토리 시트 ============ */
+.afx-story .storysum{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+.afx-story .ssstat{border:0;border-radius:16px;background:#F4F8FB;padding:12px 3px 11px}
+.afx-story .ssstat span{font-size:11px;font-weight:700;color:#8C9AAB}
+.afx-story .ssstat b{font-family:var(--font-head);font-size:22px;color:var(--ink);margin-top:4px}
+.afx-story .ssstat b em{font-size:10.5px;font-weight:700;color:#8C9AAB}
+.afx-story .storytools{margin-top:14px}
+.afx-story .storyseg{background:#F1F5F9;border-radius:14px;padding:3px}
+.afx-story .storyseg button{border-radius:11px;min-height:42px;font-size:14px}
+.afx-story .storyseg button.on{background:#fff;color:var(--mint-2);box-shadow:0 4px 10px -8px rgba(16,66,52,.5)}
+.afx-story .storyorder{border:0;background:#F1F5F9;min-height:48px;border-radius:14px;font-size:13px}
+.afx-story .storyprog i{height:5px;border-radius:3px;background:#E8EFF5}
+.afx-story .storyprog i.done{background:#FFD79A}
+.afx-story .storyprog i.on{background:linear-gradient(90deg,#FFC666,#F0A22E)}
+.afx-story .storystage{border-radius:22px;border:0}
+.afx-story .storynav button,.afx-story .storyplay button{border:0;background:#F1F5F9;border-radius:14px;min-height:46px;font-size:14px}
+.afx-story .storyplay button{border:0;background:#FFF6E4;color:#8A4008}
+.afx-story .storyplay button[aria-pressed="true"]{background:linear-gradient(180deg,#FFD79A,#FFC05C);color:#5A2E00}
+.afx-story .storyempty{border:0;background:#F4F8FB;border-radius:20px}
+.afx-story .sssample{min-height:48px;border-radius:14px;background:#fff;font-size:14px;font-weight:800;color:#8A4008}
+.afx-story .storymsg{font-size:12.5px;color:var(--mint-2);font-weight:700}
+.afx-story .storyhint{display:none}
+.afx-story .deco{border:0;background:#F4F8FB;border-radius:18px;padding:13px 14px;margin-top:12px}
+.afx-story .dechips .dchip{min-height:44px;border:0;border-radius:13px;background:#fff;font-size:13.5px;font-weight:700;color:#5C6E82}
+.afx-story .dechips .dchip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.afx-story .deck{font-size:12px;font-weight:800;color:#8C9AAB;letter-spacing:0;font-family:var(--font-body)}
+
+/* ============ 공유(SNS) 시트 ============ */
+.afx-sns .shshead{display:flex;align-items:center;justify-content:space-between}
+.afx-sns .shshead .eb{font-size:12px;font-weight:800;color:#8494A6;letter-spacing:.04em}
+.afx-sns .shshead button{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px}
+.afx-sns h2#snsTitle{font-family:var(--font-head);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:2px 0 4px}
+.afx-sns .shslead{font-size:13px;font-weight:600;color:#8C9AAB}
+.afx-sns .shsgrid{grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.afx-sns .shsbtn{border:0;border-radius:18px;background:#F4F8FB;padding:14px;min-height:96px;align-items:flex-start}
+.afx-sns .shsbtn i{font-size:24px}
+.afx-sns .shsbtn b{font-size:15.5px;font-weight:800}
+.afx-sns .shsbtn span{font-size:11.5px;color:#8C9AAB}
+.afx-sns .shsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.afx-sns .shsrow button{min-height:64px;border:0;border-radius:16px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:13.5px;font-weight:800;color:#41556B}
+.afx-sns .shsmsg{font-size:12.5px;font-weight:700;color:var(--mint-2);text-align:center}
+.afx-sns .shshint{font-size:11.5px;color:#9AA9BA;text-align:center}
+.afx-sns .shscopy textarea{width:100%;min-height:140px;padding:13px;border:0;border-radius:16px;background:#F4F8FB;
+  font-family:var(--font-body);font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+
+/* ============ AI 코칭 시트 ============ */
+.afx-cx .cxhead{border:0}
+.afx-cx .cxclose{width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#5C6E82;font-size:15px}
+.afx-cx .cxh2{font-family:var(--font-head);font-weight:400;font-size:27px;line-height:1.28;letter-spacing:-.01em}
+.afx-cx .cxgrp{margin-top:16px}
+.afx-cx .cxgl{font-size:12.5px;font-weight:800;color:#8494A6;letter-spacing:0}
+.afx-cx .cxchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.afx-cx .cxchips button,.afx-cx .cxchip{min-height:52px;padding:0 14px;border:0;border-radius:15px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:14.5px;font-weight:700;color:#41556B;text-align:left}
+.afx-cx .cxchips button.on,.afx-cx .cxchip.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.55)}
+.afx-cx .cxprimary{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:17px;
+  background:linear-gradient(180deg,#19C39A,#0E9A7C);color:#fff;font-family:var(--font-body);font-size:16.5px;font-weight:800;
+  box-shadow:0 14px 26px -18px rgba(14,154,124,.9)}
+.afx-cx .cxprimary[disabled]{background:#E8EEF4;color:#A2B0BF;box-shadow:none}
+.afx-cx .cxdis{border:0;border-radius:14px;background:#F4F8FB;padding:12px 14px}
+.afx-cx .cxinline{min-height:38px;border:0;border-radius:11px;background:#F1F5F9;font-size:12.5px;font-weight:800;color:#5C6E82;padding:0 12px}
+.afx-cx .cx-ghost{width:100%;min-height:48px;border:0;border-radius:15px;background:#F1F5F9;font-size:14.5px;font-weight:800;color:#41556B}
+.afx-cx .cxqs{display:flex;flex-wrap:wrap;gap:7px}
+.afx-cx .cxq{min-height:42px;border:0;border-radius:13px;background:#F4F8FB;font-size:13px;font-weight:700;color:#5C6E82;padding:0 13px}
+.afx-cx .cxinrow{display:flex;gap:7px;margin-top:8px}
+.afx-cx .cxinput{flex:1;min-height:48px;border:0;border-radius:15px;background:#F1F5F9;padding:12px 15px;
+  font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink);resize:none;outline:none}
+.afx-cx .cxsend{width:48px;height:48px;border:0;border-radius:15px;background:var(--mint);color:#fff;font-size:18px;font-weight:800}
+
+/* SNS 타일: 플랫폼 색은 아이콘에만, 글자는 진하게 */
+.afx-sns .shsbtn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:92px;padding:14px}
+.afx-sns .shsbtn i{font-size:22px;line-height:1}
+.afx-sns .shsbtn b{font-size:15.5px;font-weight:800;color:var(--ink)!important}
+.afx-sns .shsbtn span{font-size:11.5px;font-weight:600;color:#8C9AAB!important;line-height:1.35}
+.afx-sns .shsbtn:nth-child(5){grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:64px}
+.afx-sns .shsrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;line-height:1.3}
+/* 카드 꾸미기 칩은 2열 그리드로 */
+.afx-story .dechips,.afx-pact .dechips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.afx-story .dechips .dchip,.afx-pact .dechips .dchip{justify-content:flex-start}
+
+/* AI 코칭: 남색 테두리 카드·세로 막대 장식 정리 */
+.afx-cx .cx-scorebox{border:0;border-radius:18px;background:#F4F8FB;padding:16px}
+.afx-cx .cx-scorebox .k{font-family:var(--font-body);font-size:11.5px;font-weight:800;color:#8C9AAB;letter-spacing:.02em}
+.afx-cx .cxgl{display:flex;align-items:center;gap:7px}
+.afx-cx .cxgl::before{content:'';width:4px;height:13px;border-radius:2px;background:var(--mint);display:inline-block}
+
+/* ============ SOS·도움 안쪽 ============ */
+.sosback{min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#fff;font-size:14px;font-weight:800;color:#41556B;
+  box-shadow:0 10px 24px -22px rgba(20,64,104,.6)}
+.sosback:active{background:#F1F5F9}
+.cxcta{border:0;border-radius:20px;background:linear-gradient(120deg,#EAF7FF,#E9FBF3);padding:16px;min-height:76px;
+  box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.cxcta .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:22px}
+.cxcta .tx b{font-size:16px;font-weight:800;color:var(--ink)}
+.cxcta .tx em{font-size:12px;color:#8494A6;font-style:normal}
+.cxcta .go{min-height:38px;padding:0 12px;border-radius:12px;background:#fff;font-size:12.5px;font-weight:800;color:var(--mint-2);display:inline-flex;align-items:center}
+.auditgender{border:0;background:#fff;border-radius:18px;padding:12px 14px;min-height:64px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.auditgender > span{font-size:13px;font-weight:800;color:#8494A6}
+#auditGender{border:0;background:#F1F5F9;border-radius:13px;padding:3px}
+#auditGender button{min-height:40px;border-radius:10px;font-family:var(--font-body);font-size:14px;font-weight:800;color:#5C6E82}
+#auditGender button.on{background:#fff;color:var(--mint-2);box-shadow:0 3px 8px -6px rgba(16,66,52,.6)}
+.apbar{height:8px;border-radius:999px;background:#E8EFF5}
+.apbar i{border-radius:999px;background:linear-gradient(90deg,#48C9A8,#0E9A7C)}
+.auditbar span{font-size:12.5px;font-weight:700;color:#8C9AAB}
+.auditbar button{min-height:38px;padding:0 12px;border:0;border-radius:11px;background:#F1F5F9;font-size:12.5px;font-weight:800;color:#5C6E82}
+#auditForm .aq{background:#fff;border:0;border-radius:20px;padding:18px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+#auditForm .aq .qn{font-size:12px;font-weight:800;color:var(--mint-2)}
+#auditForm .aq .qt{font-size:18px;font-weight:800;letter-spacing:-.01em}
+#auditForm .aopt{min-height:52px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);
+  font-size:14.5px;font-weight:700;color:#41556B}
+#auditForm .aopt.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.auditres{border:0;border-radius:20px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.helphead h2{font-family:var(--font-head);font-weight:400}
+.rlink.auditgoto{min-height:50px;border:0;border-radius:15px;background:#F1F5F9;font-size:14px;font-weight:800;color:#41556B;display:flex;align-items:center;justify-content:center}
+
+/* 뒤로 가기: iOS식 텍스트 버튼 (흰 알약 제거) */
+.sosback{background:transparent;box-shadow:none;border:0;padding:0 4px;min-height:40px;color:#4A5F73;font-size:14.5px}
+.sosback:active{background:transparent;opacity:.6}
+.cxcta .ic{border:0;box-shadow:none}
+
+/* 내 추천·추천영상 안쪽 앱화 */
+.mypickbox{border:0;background:transparent;padding:0}
+.mpbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.mpcount{font-size:13px;font-weight:700;color:#8494A6}
+.mpopen{min-height:46px;padding:0 16px;border:0;border-radius:14px;background:#E4F8F1;font-family:var(--font-body);
+  font-size:14px;font-weight:800;color:var(--mint-2)}
+.mpform{border:0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.mpkinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;background:none;padding:0;margin-bottom:12px}
+.mpkind{min-height:48px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);font-size:14.5px;font-weight:800;color:#5C6E82}
+.mpkind.on{background:#E4F8F1;color:var(--mint-2);box-shadow:inset 0 0 0 1.6px rgba(44,184,148,.5)}
+.mpfield{display:block;margin-top:12px}
+.mpfield span{display:block;font-size:12.5px;font-weight:800;color:#8494A6;margin:0 2px 7px}
+.mpfield span em{font-style:normal;font-weight:700;color:#A2B0BF}
+.mpfield input{width:100%;min-height:52px;padding:0 15px;border:0;border-radius:15px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:15.5px;font-weight:600;color:var(--ink);outline:none}
+.mpformacts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.mpbtn{width:100%;min-height:52px;border:0;border-radius:16px;font-family:var(--font-body);font-size:16px;font-weight:800}
+.mpbtn.solid{background:linear-gradient(180deg,#19C39A,#0E9A7C);color:#fff}
+.mpbtn.ghost{background:#F1F5F9;color:#5C6E82}
+.mypicklist{display:flex;flex-direction:column;gap:9px}
+.mpitem{border:0;border-radius:18px;background:#fff;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.mpempty{border:0;border-radius:18px;background:#F4F8FB;padding:22px 0;text-align:center;font-size:13.5px;font-weight:600;color:#8C9AAB}
+.sharebox{border:0;background:transparent;padding:0;display:flex;flex-direction:column;gap:8px}
+.sharebtn{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#FFC666,#F0A22E);color:#4A2A00;font-family:var(--font-body);font-size:16px;font-weight:800}
+.sharealt{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:16px;
+  background:#F1F5F9;color:#41556B;font-family:var(--font-body);font-size:15px;font-weight:800}
+.shareprep{border:0;border-radius:18px;background:#fff;padding:16px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.shareprep textarea{width:100%;min-height:120px;padding:12px;border:0;border-radius:14px;background:#F4F8FB;
+  font-family:var(--font-body);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.shareprepacts{display:flex;gap:8px;margin-top:10px}
+.shareprepacts .mpbtn{min-height:46px;font-size:14px}
+.recoempty{border:0;border-radius:18px;background:#F4F8FB;padding:22px 0;text-align:center;font-size:13.5px;font-weight:600;color:#8C9AAB}
+.sharebox{background:#fff;border-radius:20px;padding:14px;box-shadow:0 12px 30px -26px rgba(20,64,104,.55)}
+.recoempty{margin-top:10px;padding:18px 0}
+
+/* 설정: 긴 영어 라벨은 두 줄까지 허용 */
+.afx-set .setrow .lb b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.afx-set .setrow .lb span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.afx-set .moneyrow{width:150px}
+.afx-set .moneyrow input{font-size:20px}
+
+/* 꾸미기 칩: 2열에서 가격까지 한 줄에 들어오게 */
+.afx-pact .dechips .dchip,.afx-story .dechips .dchip{min-width:0;padding:0 10px;font-size:12.5px;gap:4px;white-space:nowrap;overflow:hidden}
+.afx-pact .dechips .dchip i,.afx-story .dechips .dchip i{font-style:normal;font-size:15px;flex:none;line-height:1}
+.afx-pact .dechips .dchip em,.afx-story .dechips .dchip em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;color:#B08A4A;flex:none}
+.afx-pact .dechips .dchip.on em{color:#0A7A61}
+
+/* 꾸미기 칩: 이름만 줄여서 가격은 항상 보이게 */
+.afx-pact .dechips .dchip .dn,.afx-story .dechips .dchip .dn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto}
+.afx-pact .dechips .dchip,.afx-story .dechips .dchip{display:flex;align-items:center}
+
+/* 꾸미기 칩: 이름은 첫 줄, 가격은 둘째 줄 (2열에서도 이름이 잘리지 않게) */
+.afx-pact .dechips .dchip,.afx-story .dechips .dchip{
+  display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:2px 5px;
+  padding:8px 10px;min-height:58px;white-space:normal}
+.afx-pact .dechips .dchip .dn,.afx-story .dechips .dchip .dn{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afx-pact .dechips .dchip em,.afx-story .dechips .dchip em{flex:0 0 100%;margin:1px 0 0 20px;font-size:10.5px;font-weight:800;color:#B08A4A;text-align:left}
+
 </style>
 </head>
 <body>
@@ -3319,22 +4223,19 @@ html[lang="en"] .ko-only{display:none}
         </button>
       </div>
 
-      <section class="block" id="sec-quote" hidden>
-        <div class="blockhead">
-          <h2>오늘의 한 줄</h2>
-          <span class="meta" id="quoteMeta">D+1</span>
-        </div>
-        <div class="quote">
-          <span class="qmark" aria-hidden="true">“</span>
-          <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
+      <section class="block afx afx-quote" id="sec-quote" hidden>
+        <span class="qmark" aria-hidden="true">“</span>
+        <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
+        <div class="qfoot">
           <span class="qa" id="quoteAuthor">— 술뚝</span>
+          <span id="quoteMeta">D+1</span>
         </div>
       </section>
 
       <section class="foldsec" id="sec-slip" hidden>
-        <div class="foldcap"><b>📊 누적 금주 기록</b><button class="foldx" type="button" data-toggle="#sec-slip">접기</button></div>
-        <div class="slipcard" id="slipCard">
+        <div class="slipcard afx afx-slipstat" id="slipCard">
           <div class="sliphead">
+            <span class="afx-k">누적 금주</span>
             <span class="slipmode" id="slipModeTag">완전 금주</span>
           </div>
           <div class="slipgrid">
@@ -3352,52 +4253,58 @@ html[lang="en"] .ko-only{display:none}
           <div class="slipbar" aria-hidden="true"><i id="rate30Bar" style="width:100%"></i></div>
           <p class="slipmsg" id="slipMsg">오늘 한 번 더 도장 찍을까요?</p>
           <div class="slipacts">
-            <button type="button" class="slipbtn" id="slipOpen">오늘 술 마셨다면 · 기록하기</button>
-            <button type="button" class="slipbtn line" id="slipUndo" hidden>오늘 기록 취소</button>
+            <button type="button" class="afx-btn amber" id="slipOpen">오늘 술 마셨다면 · 기록하기</button>
+            <button type="button" class="afx-btn ghost" id="slipUndo" hidden>오늘 기록 취소</button>
           </div>
         </div>
       </section>
 
-      <section class="block" id="healthBlock" hidden>
-        <div class="blockhead">
-          <h2>건강 기록</h2>
-          <span class="meta" id="healthCount">0일 기록</span>
+      <section class="block afx afx-health" id="healthBlock" hidden>
+        <div class="afx-head">
+          <span class="afx-k">오늘의 몸</span>
+          <span class="afx-meta" id="healthCount">0일 기록</span>
         </div>
 
-        <div class="hform">
-          <div class="hgrid">
-            <label class="hfield hfield-w">
-              <span>체중</span>
-              <span class="hin"><input type="number" id="hWeight" step="0.1" min="0" max="300" inputmode="decimal" placeholder="74.2" aria-label="체중 kg"><em>kg</em></span>
-            </label>
-            <label class="hfield">
-              <span>수면</span>
-              <span class="hin"><input type="number" id="hSleep" step="0.5" min="0" max="24" inputmode="decimal" placeholder="7.5" aria-label="수면 시간"><em>시간</em></span>
-            </label>
-            <div class="hfield hcond">
-              <span>컨디션</span>
-              <div class="hcondchips" id="hCond" role="group" aria-label="컨디션 1~5점"></div>
-            </div>
-          </div>
-
-          <div class="hfoot">
-            <span class="hmsg" id="healthMsg"></span>
-            <button class="notesave" id="healthSave">저장</button>
+        <div class="afx-hrow">
+          <span class="hl">
+            <span class="ic" aria-hidden="true">⚖️</span>
+            <span><b>체중</b><span>0.1kg 단위</span></span>
+          </span>
+          <div class="afx-step">
+            <button type="button" id="hWeightMinus" aria-label="체중 0.1kg 줄이기">−</button>
+            <span class="v"><b id="hWeightVal">—</b><i>kg</i></span>
+            <button type="button" id="hWeightPlus" aria-label="체중 0.1kg 늘리기">+</button>
           </div>
         </div>
 
-        <p class="hlast" id="healthLast">아직 기록이 없어요</p>
+        <div class="afx-hrow">
+          <span class="hl">
+            <span class="ic" aria-hidden="true">🌙</span>
+            <span><b>수면</b><span>30분 단위</span></span>
+          </span>
+          <div class="afx-step">
+            <button type="button" id="hSleepMinus" aria-label="수면 30분 줄이기">−</button>
+            <span class="v"><b id="hSleepVal">—</b><i>시간</i></span>
+            <button type="button" id="hSleepPlus" aria-label="수면 30분 늘리기">+</button>
+          </div>
+        </div>
+
+        <span class="afx-sec acent">오늘 컨디션</span>
+        <div class="afx-emo" id="hCond" role="group" aria-label="오늘 컨디션 1~5점"></div>
+
+        <p class="amsg" id="healthMsg"></p>
+        <button class="afx-btn primary" id="healthSave">기록 저장</button>
+        <p class="afx-badge" id="healthLast" hidden></p>
       </section>
 
-      <section class="block" id="noteBlock" hidden>
-        <div class="blockhead">
-          <h2>금주 노트</h2>
-          <span class="meta" id="noteCount">0편</span>
+      <section class="block afx afx-note" id="noteBlock" hidden>
+        <div class="afx-notetop">
+          <b>오늘의 기록</b>
+          <span id="noteCount">0편</span>
         </div>
 
         <div class="note">
           <div class="note-date">
-            <b>오늘의 기록</b>
             <span id="noteTodayLabel">Day 1 · 2026-12-05</span>
           </div>
           <div class="moods" id="noteMoods" role="group" aria-label="오늘의 컨디션 고르기"></div>
@@ -3410,7 +4317,7 @@ html[lang="en"] .ko-only{display:none}
               <b>사진 · 영상</b>
             </div>
             <div class="nattrow">
-              <label class="attbtn" for="notePhotoInput" id="notePhotoBtn">📷 사진 첨부</label>
+              <label class="attbtn" for="notePhotoInput" id="notePhotoBtn">📷 사진</label>
               <input class="filein" type="file" id="notePhotoInput" accept="image/*">
               <label class="attbtn" for="noteVideoInput">🎬 영상</label>
               <input class="filein" type="file" id="noteVideoInput" accept="video/*">
@@ -3438,20 +4345,20 @@ html[lang="en"] .ko-only{display:none}
             <label class="nlinkfield" for="noteVideoUrl">
               <span>영상 링크</span>
               <input type="url" id="noteVideoUrl" inputmode="url" autocomplete="off"
-                placeholder="유튜브·쇼츠·인스타 링크 (선택)" aria-label="영상 링크">
+                placeholder="🔗 유튜브·쇼츠·인스타 링크 (선택)" aria-label="영상 링크">
             </label>
 
             <div class="nmsg" id="noteMediaMsg" role="status" aria-live="polite"></div>
           </div>
 
           <div class="notefoot">
-            <span class="notehint" id="noteHint"></span>
             <span class="count" id="noteChars">0/500</span>
-            <button class="notesave" id="noteSave">저장</button>
+            <span class="notehint" id="noteHint"></span>
+            <button class="notesave" id="noteSave">금주 노트 저장</button>
           </div>
         </div>
 
-        <button class="storyban" id="storyBan" type="button" aria-label="금주 스토리 만들기">
+        <button class="storyban afx-storyban" id="storyBan" type="button" aria-label="금주 스토리 만들기">
           <span class="storyban-ic" aria-hidden="true">🎬</span>
           <span class="storyban-tx">
             <b>금주 스토리</b>
@@ -3783,8 +4690,7 @@ html[lang="en"] .ko-only{display:none}
       </div>
 
       <section class="foldsec" id="sec-cmwrite" hidden>
-        <div class="foldcap"><b>✍️ 오늘 한 줄</b><button class="foldx" type="button" data-toggle="#sec-cmwrite">접기</button></div>
-      <div class="cmwrite" id="cmWrite">
+      <div class="cmwrite afx afx-cmwrite" id="cmWrite">
         <div class="cmwrite-head">
           <span class="cmava" id="cmMyAva" aria-hidden="true">오</span>
           <div class="cmwho">
@@ -3802,7 +4708,7 @@ html[lang="en"] .ko-only{display:none}
       </section>
 
       <section class="foldsec" id="sec-cmfeed" hidden>
-        <div class="foldcap"><b>💬 응원 글</b><button class="foldx" type="button" data-toggle="#sec-cmfeed">접기</button></div>
+      <div class="afx afx-feed">
       <div class="cmnotice" role="note" id="cmNotice">
         <span class="ic" aria-hidden="true">🕊️</span>
         <p>예시 글 포함 · 시제품</p>
@@ -3816,11 +4722,11 @@ html[lang="en"] .ko-only{display:none}
       </div>
 
       <div class="cmfeed" id="cmFeed" aria-live="polite"></div>
+      </div>
       </section>
 
       <section class="foldsec" id="sec-pactjoin" hidden>
-        <div class="foldcap"><b>🤝 약속카드</b><button class="foldx" type="button" data-toggle="#sec-pactjoin">접기</button></div>
-      <div class="pactjoin" id="pactJoin">
+      <div class="pactjoin afx afx-pactjoin" id="pactJoin">
         <div class="pactjoin-top">
           <b>🤝 금주 약속카드</b>
         </div>
@@ -4207,45 +5113,43 @@ html[lang="en"] .ko-only{display:none}
         </button>
       </div>
 
-      <section class="foldsec" id="sec-badges" hidden>
-        <div class="foldcap"><b>🏅 내 배지</b><button class="foldx" type="button" data-toggle="#sec-badges">접기</button></div>
+      <section class="foldsec afx-badges" id="sec-badges" hidden>
         <div class="badgeroad" id="badgeroad">
           <div class="brow" data-day="3">
-            <div class="bnode"><span>3</span></div>
-            <div class="btxt"><b>3일차 · 첫 배지</b></div>
+            <div class="bnode"><span aria-hidden="true">🥉</span></div>
+            <div class="btxt"><b>첫 배지</b><em>3일차</em></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="7">
-            <div class="bnode"><span>7</span></div>
-            <div class="btxt"><b>7일차 · 첫 주</b></div>
+            <div class="bnode"><span aria-hidden="true">🥈</span></div>
+            <div class="btxt"><b>첫 주</b><em>7일차</em></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="14">
-            <div class="bnode"><span>14</span></div>
-            <div class="btxt"><b>14일차 · 2주</b></div>
+            <div class="bnode"><span aria-hidden="true">🎖️</span></div>
+            <div class="btxt"><b>2주</b><em>14일차</em></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="30">
-            <div class="bnode"><span>30</span></div>
-            <div class="btxt"><b>30일차 · 한 달</b></div>
+            <div class="bnode"><span aria-hidden="true">🏅</span></div>
+            <div class="btxt"><b>한 달</b><em>30일차</em></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="100">
-            <div class="bnode"><span>100</span></div>
-            <div class="btxt"><b>100일차 · 백일</b></div>
+            <div class="bnode"><span aria-hidden="true">💯</span></div>
+            <div class="btxt"><b>백일</b><em>100일차</em></div>
             <div class="bstate">잠김</div>
           </div>
           <div class="brow" data-day="365">
-            <div class="bnode"><span>365</span></div>
-            <div class="btxt"><b>365일차 · 1년</b></div>
+            <div class="bnode"><span aria-hidden="true">👑</span></div>
+            <div class="btxt"><b>1년</b><em>365일차</em></div>
             <div class="bstate">잠김</div>
           </div>
         </div>
       </section>
 
       <section class="foldsec" id="sec-pactcomm" hidden>
-        <div class="foldcap"><b>🤝 약속 · 응원</b><button class="foldx" type="button" data-toggle="#sec-pactcomm">접기</button></div>
-        <div>
+        <div class="afx afx-road2">
           <div class="card pactroad" id="roadPactCard">
             <span class="tag">약속카드</span>
             <h2>🤝 금주 약속카드</h2>
@@ -4261,12 +5165,10 @@ html[lang="en"] .ko-only{display:none}
       
       </section>
 
-      <section class="foldsec" id="sec-points" hidden>
-        <div class="foldcap"><b>🎁 포인트</b><button class="foldx" type="button" data-toggle="#sec-points">접기</button></div>
-
-        <div class="blockhead">
-          <h2>포인트 &amp; 리워드</h2>
-          <span class="meta" id="ptRoadBal">0P</span>
+      <section class="foldsec afx-pt" id="sec-points" hidden>
+        <div class="afx-head">
+          <span class="afx-k">보유 포인트</span>
+          <span class="afx-meta" id="ptRoadBal">0P</span>
         </div>
         <div class="ptbox">
           <div class="ptmini"><span class="ic">🏅</span><span class="tx">칭호 배지</span><span class="cost">100P~</span></div>
@@ -4301,7 +5203,7 @@ html[lang="en"] .ko-only{display:none}
 </div>
 
 <div class="ptwrap" id="ptWrap" aria-hidden="true">
-  <div class="ptsheet" role="dialog" aria-modal="true" aria-labelledby="ptTitle">
+  <div class="ptsheet afx-ptsheet" role="dialog" aria-modal="true" aria-labelledby="ptTitle">
     <div class="pth">
       <button id="ptClose" aria-label="포인트함 닫기">✕</button>
     </div>
@@ -4330,7 +5232,7 @@ html[lang="en"] .ko-only{display:none}
 </div>
 
 <div class="nywrap" id="nyWrap" aria-hidden="true">
-  <div class="nysheet" role="dialog" aria-modal="true" aria-labelledby="nyTitle">
+  <div class="nysheet afx-ny" role="dialog" aria-modal="true" aria-labelledby="nyTitle">
     <div class="nyhead">
       <button id="nyClose" type="button" aria-label="닫기">✕</button>
     </div>
@@ -4410,106 +5312,140 @@ html[lang="en"] .ko-only{display:none}
 </div>
 
 <div class="pactwrap" id="pactWrap" aria-hidden="true">
-  <div class="pactsheet" role="dialog" aria-modal="true" aria-labelledby="pactTitle">
-    <div class="pacthead">
-      <span class="eb">💌 가족·친구에게 보내는 약속</span>
-      <button id="pactClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <h2 id="pactTitle">🤝 금주 약속카드</h2>
-    <p class="pactlead">10초 · <b>카톡 전송·이미지 저장</b></p>
-
-    <div class="pactform">
-      <label class="pfield">
-        <span class="pk">1 · 도전자</span>
-        <input id="pactName" type="text" maxlength="12" autocomplete="nickname" placeholder="내 이름 또는 닉네임 (예: 현영)">
-      </label>
-
-      <div class="pfield">
-        <span class="pk">2 · 증인</span>
-        <input id="pactWitness" type="text" maxlength="12" autocomplete="off" placeholder="약속을 받을 사람 (예: 와이프)">
-        <div class="pchips" id="pactWitnessChips" role="group" aria-label="증인 추천"></div>
+  <div class="pactsheet" role="dialog" aria-modal="true" aria-label="금주 약속카드 만들기">
+    <div class="afx-pact">
+      <div class="pw-head">
+        <button class="back" id="pactBack" type="button" aria-label="이전 단계">‹</button>
+        <div class="pw-bar" aria-hidden="true"><i id="pactBar" style="width:20%"></i></div>
+        <span class="pw-count" id="pactCount">1/5</span>
+        <button class="close" id="pactClose" type="button" aria-label="닫기">✕</button>
       </div>
 
-      <div class="pfield">
-        <span class="pk">3 · 기간</span>
-        <div class="pchips" id="pactDaysChips" role="group" aria-label="도전 기간 선택"></div>
-        <p class="pnote" id="pactPeriodNote">오늘부터 7일</p>
-      </div>
+      <div class="pw-body" id="pactBody">
 
-      <div class="pfield">
-        <span class="pk">4 · 벌칙</span>
-        <div class="pchips" id="pactForfeitChips" role="group" aria-label="벌칙 추천"></div>
-        <input id="pactForfeit" type="text" maxlength="20" autocomplete="off" placeholder="직접 입력 (예: 치킨, 커피 10잔)">
-      </div>
+        <section class="pw-step on" data-step="1">
+          <span class="pw-k">STEP 1 · 도전자</span>
+          <h2 class="pw-q">누가 도전하나요?</h2>
+          <p class="pw-d">카드에 새겨질 이름이에요. 닉네임도 좋아요.</p>
+          <input class="pw-input" id="pactName" type="text" maxlength="12" autocomplete="nickname" placeholder="내 이름 또는 닉네임 (예: 현영)">
+          <button class="afx-rowbtn pw-minebtn" type="button" id="pactMineOpen" style="margin-top:16px">
+            <i aria-hidden="true">🤝</i><span>내 약속카드</span><em id="pactMineCount">0장</em>
+          </button>
+        </section>
 
-      <div class="pfield">
-        <span class="pk">5 · 각오</span>
-        <div class="pchips" id="pactVowChips" role="group" aria-label="각오 추천"></div>
-        <input id="pactVow" type="text" maxlength="40" autocomplete="off" placeholder="나만의 각오 한마디">
-      </div>
-    </div>
-
-    <div class="pactprev">
-      <div class="pcard" id="pactCard">
-        <div class="pc-poster">
-          <span class="pc-blob c1" aria-hidden="true"></span>
-          <span class="pc-blob c2" aria-hidden="true"></span>
-          <span class="pc-blob c3" aria-hidden="true"></span>
-          <span class="pc-spk s1" aria-hidden="true"></span>
-          <span class="pc-spk s2" aria-hidden="true"></span>
-          <span class="pc-spk s3" aria-hidden="true"></span>
-          <div class="pc-top">
-            <span class="pc-eb">⚡ 술뚝</span>
-            <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
+        <section class="pw-step" data-step="2">
+          <span class="pw-k">STEP 2 · 증인</span>
+          <h2 class="pw-q">누구에게 약속할까요?</h2>
+          <p class="pw-d">한 사람을 떠올리면 지키기 쉬워져요.</p>
+          <div class="pw-tiles" id="pactWitnessChips" role="group" aria-label="증인 추천"></div>
+          <div class="pw-ask">
+            <span>직접 입력</span>
+            <input class="pw-input" id="pactWitness" type="text" maxlength="12" autocomplete="off" placeholder="예: 와이프, 단짝 지수">
           </div>
-          <div class="pcard-stamp st-day" id="pactStamp" aria-label="오늘부터 1일 미니 달력 스티커"><span class="pcs-deco" id="pactStampDeco" aria-hidden="true">🗓</span><i class="pcs-ring rc-l" aria-hidden="true"></i><i class="pcs-ring rc-r" aria-hidden="true"></i><span class="pcs-bar">DAY 1</span><span class="pcs-day"><b>오늘부터</b><em>1일!</em></span></div>
-          <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
-          <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
-          <div class="pcard-bub">
-            <span class="pcard-bubtag">😵 실패하면</span>
-            <p class="pcard-clause" id="pactCardClause">한 잔이라도 마시면 <b>와이프</b> 님께 <b>치킨</b> 쏩니다</p>
-            <span class="pcard-bubemo" id="pactCardEmo" aria-hidden="true">🍗</span>
+        </section>
+
+        <section class="pw-step" data-step="3">
+          <span class="pw-k">STEP 3 · 기간</span>
+          <h2 class="pw-q">며칠 동안 도전할까요?</h2>
+          <p class="pw-d">짧게 시작해도 좋아요. 이어가면 배지가 쌓여요.</p>
+          <div class="pw-tiles" id="pactDaysChips" role="group" aria-label="도전 기간 선택"></div>
+          <div class="pw-period"><em>약속 기간</em><b id="pactPeriodNote">오늘부터 7일</b></div>
+        </section>
+
+        <section class="pw-step" data-step="4">
+          <span class="pw-k">STEP 4 · 벌칙</span>
+          <h2 class="pw-q">실패하면 무엇을 쏠까요?</h2>
+          <p class="pw-d">가볍고 웃을 수 있는 벌칙이 오래가요.</p>
+          <div class="pw-tiles" id="pactForfeitChips" role="group" aria-label="벌칙 추천"></div>
+          <div class="pw-ask">
+            <span>직접 입력</span>
+            <input class="pw-input" id="pactForfeit" type="text" maxlength="20" autocomplete="off" placeholder="예: 치킨, 커피 10잔">
           </div>
-          <div class="pcard-body">
-            <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
+        </section>
+
+        <section class="pw-step" data-step="5">
+          <span class="pw-k">STEP 5 · 각오</span>
+          <h2 class="pw-q">마지막 한마디 각오!</h2>
+          <p class="pw-d">흔들리는 밤에 꺼내 볼 한 줄이에요.</p>
+          <div class="pw-tiles" id="pactVowChips" role="group" aria-label="각오 추천"></div>
+          <div class="pw-ask">
+            <span>직접 입력</span>
+            <input class="pw-input" id="pactVow" type="text" maxlength="40" autocomplete="off" placeholder="나만의 각오 한마디">
           </div>
-        </div>
-        <div class="pc-foot">
-          <span class="pc-cap"><em>술뚝</em> · sultuk-app.github.io</span>
-          <span class="pcard-cert" id="pactCardCert">NO. TO-000000-0000</span>
-        </div>
-        <span class="pcard-issue" id="pactCardIssued">2026.12.06 발급</span>
+        </section>
+
+        <section class="pw-done" id="pactDone">
+          <div class="pactprev">
+            <div class="pcard" id="pactCard">
+              <div class="pc-poster">
+                <span class="pc-blob c1" aria-hidden="true"></span>
+                <span class="pc-blob c2" aria-hidden="true"></span>
+                <span class="pc-blob c3" aria-hidden="true"></span>
+                <span class="pc-spk s1" aria-hidden="true"></span>
+                <span class="pc-spk s2" aria-hidden="true"></span>
+                <span class="pc-spk s3" aria-hidden="true"></span>
+                <div class="pc-top">
+                  <span class="pc-eb">⚡ 술뚝</span>
+                  <span class="pc-chal" id="pactCardChal">🎉 7일 금주 챌린지</span>
+                </div>
+                <div class="pcard-stamp st-day" id="pactStamp" aria-label="오늘부터 1일 미니 달력 스티커"><span class="pcs-deco" id="pactStampDeco" aria-hidden="true">🗓</span><i class="pcs-ring rc-l" aria-hidden="true"></i><i class="pcs-ring rc-r" aria-hidden="true"></i><span class="pcs-bar">DAY 1</span><span class="pcs-day"><b>오늘부터</b><em>1일!</em></span></div>
+                <div class="pc-title"><i aria-hidden="true">🤝</i>금주 약속카드</div>
+                <p class="pcard-decl" id="pactCardDecl"><span class="pname">○○</span> <span class="pnm">님은</span><span class="pdts">2026.12.06 – 2026.12.12 <em>(7일)</em></span><b>금주합니다!</b></p>
+                <div class="pcard-bub">
+                  <span class="pcard-bubtag">😵 실패하면</span>
+                  <p class="pcard-clause" id="pactCardClause">한 잔이라도 마시면 <b>와이프</b> 님께 <b>치킨</b> 쏩니다</p>
+                  <span class="pcard-bubemo" id="pactCardEmo" aria-hidden="true">🍗</span>
+                </div>
+                <div class="pcard-body">
+                  <p class="pcard-vow" id="pactCardVow">오늘의 한 잔보다 내일의 나를 택한다.</p>
+                </div>
+              </div>
+              <div class="pc-foot">
+                <span class="pc-cap"><em>술뚝</em> · sultuk-app.github.io</span>
+                <span class="pcard-cert" id="pactCardCert">NO. TO-000000-0000</span>
+              </div>
+              <span class="pcard-issue" id="pactCardIssued">2026.12.06 발급</span>
+            </div>
+          </div>
+
+          <div class="deco pw-deco" id="pactDeco">
+            <div class="decrow"><span class="deck">테마</span><div class="dechips" id="pactThemeChips"></div></div>
+            <div class="decrow"><span class="deck">스티커</span><div class="dechips" id="pactStickerChips"></div></div>
+            <p class="decmsg" id="pactDecoMsg"></p>
+          </div>
+
+          <div class="pactacts">
+            <button class="pactbtn solid" id="pactShare" type="button">💬 카톡으로 보내기</button>
+            <div class="pactrow">
+              <button class="pactbtn ghost" id="pactPng" type="button">🖼️ 이미지 저장</button>
+              <button class="pactbtn ghost" id="pactCopy" type="button">📋 문구 복사</button>
+            </div>
+            <button class="pactbtn ghost" id="pactAgain" type="button">✏️ 다시 고치기</button>
+            <button class="pactbtn ghost" id="pactListOpen" type="button">🤝 내 약속카드 보기</button>
+          </div>
+          <p class="pactmsg" id="pactMsg"></p>
+
+          <div class="pactcopy" id="pactCopyOut">
+            <textarea id="pactCopyText" rows="5" readonly aria-label="복사할 약속 문구"></textarea>
+            <span>복사 버튼이 막히는 화면에서는 위 글을 길게 눌러 복사해 주세요.</span>
+          </div>
+          <p class="pacthint">카톡에는 <b>카드 이미지</b>로</p>
+        </section>
+
+        <section class="pw-list" id="pactList">
+          <h3>내 약속카드</h3>
+          <p class="pw-d">이 기기에 저장된 약속이에요.</p>
+          <div class="pactmine-list pw-mine" id="pactMineList"></div>
+          <button class="pw-next pw-new" id="pactNew" type="button">＋ 새 약속카드 만들기</button>
+        </section>
+
+      </div>
+
+      <div class="pw-foot" id="pactFoot">
+        <p class="pw-msg" id="pactStepMsg"></p>
+        <button class="pw-next" id="pactNext" type="button">다음</button>
       </div>
     </div>
-
-    <div class="deco" id="pactDeco">
-      <div class="decrow"><span class="deck">테마</span><div class="dechips" id="pactThemeChips"></div></div>
-      <div class="decrow"><span class="deck">스티커</span><div class="dechips" id="pactStickerChips"></div></div>
-      <p class="decmsg" id="pactDecoMsg"></p>
-    </div>
-
-    <div class="pactacts">
-      <button class="pactbtn solid" id="pactSave" type="button">약속카드 저장하기</button>
-      <button class="pactbtn amber" id="pactShare" type="button">💬 카톡으로 약속 보내기</button>
-      <div class="pactrow">
-        <button class="pactbtn ghost" id="pactCopy" type="button">📋 문구 복사하기</button>
-        <button class="pactbtn ghost" id="pactPng" type="button">🖼️ 카드 이미지(PNG) 저장</button>
-      </div>
-      <p class="pactmsg" id="pactMsg"></p>
-      <p class="pacthint">카톡에는 <b>카드 이미지</b>로</p>
-    </div>
-
-    <div class="pactcopy" id="pactCopyOut">
-      <textarea id="pactCopyText" rows="7" readonly aria-label="복사할 약속 문구"></textarea>
-      <span>복사 버튼이 막히는 화면에서는 위 글을 길게 눌러 복사해 주세요.</span>
-    </div>
-
-    <div class="pactmine">
-      <div class="pactmine-head"><b>내 약속카드</b><span class="pactmine-r"><span id="pactMineCount">0장</span><button id="pactNew" type="button">＋ 새 카드</button></span></div>
-      <div class="pactmine-list" id="pactMineList"></div>
-    </div>
-
-    <p class="pacthint" style="margin-top:12px">이 기기에만 저장</p>
   </div>
 </div>
 
@@ -4525,7 +5461,7 @@ html[lang="en"] .ko-only{display:none}
 </div>
 
 <div class="storywrap" id="storyWrap" aria-hidden="true">
-  <div class="storysheet" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+  <div class="storysheet afx-story" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
     <div class="storyhead">
       <span class="eb">🎬 내 기록 한 편</span>
       <button id="storyClose" type="button" aria-label="스토리 닫기">✕</button>
@@ -4583,7 +5519,7 @@ html[lang="en"] .ko-only{display:none}
 </div>
 
 <div class="shswrap" id="snsWrap" aria-hidden="true">
-  <div class="shssheet" role="dialog" aria-modal="true" aria-labelledby="snsTitle">
+  <div class="shssheet afx-sns" role="dialog" aria-modal="true" aria-labelledby="snsTitle">
     <div class="shshead">
       <span class="eb">📣 SHARE · 자랑하기</span>
       <button id="snsClose" type="button" aria-label="공유 시트 닫기">✕</button>
@@ -4651,7 +5587,7 @@ html[lang="en"] .ko-only{display:none}
 </nav>
 
 <div class="cxwrap" id="cxWrap" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI 금주 컨설팅">
-  <div class="cxsheet">
+  <div class="cxsheet afx-cx">
     <div class="cxhead">
       <button class="cxclose" id="cxClose" type="button" aria-label="닫기">✕</button>
       <div class="tt"><b>AI 금주 컨설팅</b></div>
@@ -4733,119 +5669,141 @@ html[lang="en"] .ko-only{display:none}
 
 <div class="sheetwrap" id="sheetWrap" aria-hidden="true">
   <div class="sheetback" id="sheetBack"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="내 기록 설정">
+  <div class="sheet afx-set" role="dialog" aria-modal="true" aria-label="내 기록 설정">
     <div class="grab"></div>
-    <div class="sheethead"><h2>내 기록 설정</h2><button id="sheetClose">닫기</button></div>
+    <div class="sheethead"><h2>내 기록 설정</h2><button id="sheetClose" aria-label="설정 닫기">✕</button></div>
 
-    <div class="field">
-      <span>목표</span>
-      <div class="seg" id="segGoal" role="group" aria-label="금주 목표 고르기">
-        <button type="button" data-goal="abstain">완전 금주</button>
-        <button type="button" data-goal="moderate">절주</button>
-      </div>
-    </div>
-    <p class="sheetfoot" id="goalNote" style="padding-top:6px;margin-top:-4px">완전 금주 · 절주</p>
-
-    <label class="field">
-      <span>금주 시작일</span>
-      <input type="date" id="inStart">
-    </label>
-
-    <div class="field">
-      <span>주 1회 술자리</span>
-      <div class="stepper">
-        <button id="wkMinus" aria-label="줄이기">−</button>
-        <b id="wkVal">4</b><em>회</em>
-        <button id="wkPlus" aria-label="늘리기">+</button>
-      </div>
-    </div>
-
-    <label class="field">
-      <span>회당 술값</span>
-      <div class="moneyin">
-        <input type="number" id="inCost" inputmode="numeric" step="1000" min="0" max="500000">
-        <span>원</span>
-      </div>
-    </label>
-
-    <div class="field">
-      <span>회당 아끼는 시간</span>
-      <div class="seg" id="segHours">
-        <button data-h="2">2시간</button>
-        <button data-h="3">3시간</button>
-        <button data-h="4">4시간</button>
-        <button data-h="5">5시간</button>
-      </div>
-    </div>
-
-    <p class="sheetfoot">시간·술값 계산에만</p>
-
-    <div class="datasec" id="dataSec">
-      <h3>내 기록 백업</h3>
-      <p>JSON 하나로 · 폰을 바꾸기 전에</p>
-      <div class="databtns">
-        <button type="button" class="databtn primary" id="bkExport"><span>내 기록 백업 (JSON 내려받기)</span><em id="bkCount">—</em></button>
-        <label class="databtn line" for="bkImportFile"><span>백업 불러오기 (JSON)</span><em>고르기</em></label>
-        <input class="datafile" type="file" id="bkImportFile" accept="application/json,.json">
-        <button type="button" class="databtn danger" id="bkReset"><span>전체 초기화</span><em>2단계 확인</em></button>
-      </div>
-      <p class="datamsg" id="bkMsg"></p>
-    </div>
-
-    <div class="pushsec">
-      <div class="pushsec-head">
-        <h3>스마트 알림</h3>
-      </div>
-      <p class="pushnote">원하는 알림만 · 실제 발송 없음</p>
-
-      <div class="pushlist">
-        <div class="pushcard" data-pushcard="morning">
-          <div class="pushhead">
-            <span class="pushic" aria-hidden="true">🌅</span>
-            <div class="pushtx"><b>아침 8시</b><span>오늘의 다짐 · 몸무게</span></div>
-            <button type="button" class="toggle" data-push="morning" aria-pressed="true"><i></i><em>ON</em></button>
-          </div>
+    <div class="setcard">
+      <div class="setrow col">
+        <span class="lb"><span class="ic" aria-hidden="true">🎯</span><span><b>금주 목표</b><span id="goalNote">완전 금주 · 절주</span></span></span>
+        <div class="seg2" id="segGoal" role="group" aria-label="금주 목표 고르기">
+          <button type="button" data-goal="abstain">완전 금주</button>
+          <button type="button" data-goal="moderate">절주</button>
         </div>
+      </div>
+      <div class="setrow col">
+        <span class="lb"><span class="ic" aria-hidden="true">📅</span><span><b>금주 시작일</b><span>이날부터 일차를 셉니다</span></span></span>
+        <label class="drow" for="inStart">
+          <span id="inStartLabel">—</span>
+          <em>변경</em>
+          <input type="date" id="inStart" aria-label="금주 시작일">
+        </label>
+      </div>
+    </div>
 
-        <div class="pushcard" data-pushcard="evening">
-          <div class="pushhead">
-            <span class="pushic" aria-hidden="true">🌆</span>
-            <div class="pushtx"><b>저녁 알림</b><span>10분 SOS 버티기 제안</span></div>
-            <button type="button" class="toggle" data-push="evening" aria-pressed="true"><i></i><em>ON</em></button>
-          </div>
-          <div class="pushtimes">
-            <label class="pushdate"><span>시작</span><input type="time" id="pushStart" value="20:00" aria-label="알림 시작 시각"></label>
-            <span class="pushtilde">~</span>
-            <label class="pushdate"><span>끝</span><input type="time" id="pushEnd" value="22:00" aria-label="알림 끝 시각"></label>
-            <button type="button" class="pushtoggle" data-push="friSat" aria-pressed="false">금·토 강조 <em>OFF</em></button>
-          </div>
+    <div class="setcard">
+      <div class="setrow">
+        <span class="lb"><span class="ic" aria-hidden="true">🍶</span><span><b>주 1회 술자리</b><span>되찾은 시간 계산에 사용</span></span></span>
+        <div class="stepper">
+          <button id="wkMinus" type="button" aria-label="줄이기">−</button>
+          <b id="wkVal">4</b><em>회</em>
+          <button id="wkPlus" type="button" aria-label="늘리기">+</button>
         </div>
-
-        <div class="pushcard" data-pushcard="night">
-          <div class="pushhead">
-            <span class="pushic" aria-hidden="true">🌙</span>
-            <div class="pushtx"><b>밤 10시 30분</b><span>오늘 도장 챙기기</span></div>
-            <button type="button" class="toggle" data-push="night" aria-pressed="true"><i></i><em>ON</em></button>
-          </div>
+      </div>
+      <div class="setrow">
+        <span class="lb"><span class="ic" aria-hidden="true">💸</span><span><b>회당 술값</b><span>아낀 술값 계산에 사용</span></span></span>
+        <div class="moneyrow">
+          <input type="number" id="inCost" inputmode="numeric" step="1000" min="0" max="500000" aria-label="회당 술값">
+          <span>원</span>
         </div>
-
-        <div class="pushcard" data-pushcard="milestone">
-          <div class="pushhead">
-            <span class="pushic" aria-hidden="true">🎖️</span>
-            <div class="pushtx"><b>배지 달성 축하</b><span>3 · 7 · 14 · 30 · 100 · 365일</span></div>
-            <button type="button" class="toggle" data-push="milestone" aria-pressed="true"><i></i><em>ON</em></button>
-          </div>
+      </div>
+      <div class="setrow col">
+        <span class="lb"><span class="ic" aria-hidden="true">⏱️</span><span><b>회당 아끼는 시간</b><span>되찾은 시간 계산에 사용</span></span></span>
+        <div class="seg4" id="segHours" role="group" aria-label="회당 아끼는 시간">
+          <button data-h="2" type="button">2시간</button>
+          <button data-h="3" type="button">3시간</button>
+          <button data-h="4" type="button">4시간</button>
+          <button data-h="5" type="button">5시간</button>
         </div>
       </div>
     </div>
+
+    <div class="setcard">
+      <div class="datasec" id="dataSec">
+        <h3>내 기록 백업</h3>
+        <p>JSON 하나로 · 폰을 바꾸기 전에</p>
+        <div class="databtns">
+          <button type="button" class="databtn primary" id="bkExport"><span>내 기록 백업 (JSON)</span><em id="bkCount">—</em></button>
+          <label class="databtn line" for="bkImportFile"><span>백업 불러오기 (JSON)</span><em>고르기</em></label>
+          <input class="datafile" type="file" id="bkImportFile" accept="application/json,.json">
+          <button type="button" class="databtn danger" id="bkReset"><span>전체 초기화</span><em>2단계 확인</em></button>
+        </div>
+        <p class="datamsg" id="bkMsg"></p>
+      </div>
+    </div>
+
+    <div class="setcard">
+      <div class="pushsec">
+        <div class="pushsec-head"><h3>스마트 알림</h3></div>
+        <p class="pushnote">원하는 알림만 · 실제 발송 없음</p>
+
+        <div class="pushlist">
+          <div class="pushcard" data-pushcard="morning">
+            <div class="pushhead">
+              <span class="pushic" aria-hidden="true">🌅</span>
+              <div class="pushtx"><b>아침 8시</b><span>오늘의 다짐 · 몸무게</span></div>
+              <button type="button" class="toggle" data-push="morning" aria-pressed="true"><i></i><em>ON</em></button>
+            </div>
+          </div>
+
+          <div class="pushcard" data-pushcard="evening">
+            <div class="pushhead">
+              <span class="pushic" aria-hidden="true">🌆</span>
+              <div class="pushtx"><b>저녁 알림</b><span>10분 SOS 버티기 제안</span></div>
+              <button type="button" class="toggle" data-push="evening" aria-pressed="true"><i></i><em>ON</em></button>
+            </div>
+            <div class="pushtimes">
+              <div class="pushtime">
+                <span>시작</span>
+                <div class="tstep">
+                  <button type="button" data-time="pushStart" data-dir="-1" aria-label="시작 시각 30분 앞당기기">−</button>
+                  <b id="pushStartTxt">20:00</b>
+                  <button type="button" data-time="pushStart" data-dir="1" aria-label="시작 시각 30분 늦추기">+</button>
+                </div>
+                <input class="hiddentime" type="time" id="pushStart" value="20:00" tabindex="-1" aria-hidden="true">
+              </div>
+              <div class="pushtime">
+                <span>끝</span>
+                <div class="tstep">
+                  <button type="button" data-time="pushEnd" data-dir="-1" aria-label="끝 시각 30분 앞당기기">−</button>
+                  <b id="pushEndTxt">22:00</b>
+                  <button type="button" data-time="pushEnd" data-dir="1" aria-label="끝 시각 30분 늦추기">+</button>
+                </div>
+                <input class="hiddentime" type="time" id="pushEnd" value="22:00" tabindex="-1" aria-hidden="true">
+              </div>
+              <button type="button" class="pushtoggle" data-push="friSat" aria-pressed="false">금·토 강조 <em>OFF</em></button>
+            </div>
+          </div>
+
+          <div class="pushcard" data-pushcard="night">
+            <div class="pushhead">
+              <span class="pushic" aria-hidden="true">🌙</span>
+              <div class="pushtx"><b>밤 10시 30분</b><span>오늘 도장 챙기기</span></div>
+              <button type="button" class="toggle" data-push="night" aria-pressed="true"><i></i><em>ON</em></button>
+            </div>
+          </div>
+
+          <div class="pushcard" data-pushcard="milestone">
+            <div class="pushhead">
+              <span class="pushic" aria-hidden="true">🎖️</span>
+              <div class="pushtx"><b>배지 달성 축하</b><span>3 · 7 · 14 · 30 · 100 · 365일</span></div>
+              <button type="button" class="toggle" data-push="milestone" aria-pressed="true"><i></i><em>ON</em></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="afx-btn primary done" id="setDone">설정 완료</button>
+    <p class="sheetfoot">바뀐 내용은 바로 저장돼요 · 이 기기에만</p>
   </div>
 </div>
 
 <div class="sheetwrap" id="slipWrap" aria-hidden="true">
   <div class="sheetback" id="slipBack"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="오늘 음주 기록">
+  <div class="sheet afx-slipsheet" role="dialog" aria-modal="true" aria-label="오늘 음주 기록">
     <div class="grab"></div>
-    <div class="sheethead"><h2 id="slipTitle">오늘 음주 기록</h2><button type="button" id="slipClose">닫기</button></div>
+    <div class="sheethead"><h2 id="slipTitle">오늘 음주 기록</h2><button type="button" id="slipClose" aria-label="닫기">✕</button></div>
     <p class="sliplead" id="slipLead"></p>
 
     <div class="slipfield">
@@ -6525,6 +7483,62 @@ html[lang="en"] .ko-only{display:none}
  "아직 기록 없음": "No entries yet",
  "아직 건강 기록이 없어요.": "No health entries yet.",
  "몸무게부터 숫자 하나씩 남겨보세요.": "Start with a weight — one number is enough.",
+ "오늘의 몸": "Today's body",
+ "변경": "Change",
+ "0.1kg 단위": "0.1 kg steps",
+ "30분 단위": "30 min steps",
+ "오늘 컨디션": "Today's condition",
+ "오늘 기록을 저장했어요": "Saved today's log",
+ "컨디션을 고르거나 몸무게·수면을 +/−로 맞춰 주세요.": "Pick a condition, or adjust weight and sleep with +/−.",
+ "오늘의 기록": "Today's note",
+ "사진": "Photo",
+ "영상": "Video",
+ "금주 노트 저장": "Save note",
+ "누적 금주": "Sobriety total",
+ "첫 배지": "First badge",
+ "첫 주": "First week",
+ "백일": "Hundred days",
+ "3일차": "Day 3",
+ "7일차": "Day 7",
+ "14일차": "Day 14",
+ "30일차": "Day 30",
+ "100일차": "Day 100",
+ "365일차": "Day 365",
+ "금주 목표": "Sobriety goal",
+ "이날부터 일차를 셉니다": "Days are counted from here",
+ "되찾은 시간 계산에 사용": "Used for time reclaimed",
+ "아낀 술값 계산에 사용": "Used for money saved",
+ "설정 완료": "Done",
+ "바뀐 내용은 바로 저장돼요 · 이 기기에만": "Changes save right away · on this device only",
+ "STEP 1 · 도전자": "STEP 1 · Challenger",
+ "STEP 2 · 증인": "STEP 2 · Witness",
+ "STEP 3 · 기간": "STEP 3 · Period",
+ "STEP 4 · 벌칙": "STEP 4 · Forfeit",
+ "STEP 5 · 각오": "STEP 5 · Vow",
+ "누가 도전하나요?": "Who's taking the challenge?",
+ "카드에 새겨질 이름이에요. 닉네임도 좋아요.": "The name that goes on the card. A nickname works too.",
+ "누구에게 약속할까요?": "Who are you promising?",
+ "한 사람을 떠올리면 지키기 쉬워져요.": "Thinking of one person makes it easier to keep.",
+ "직접 입력": "Type your own",
+ "며칠 동안 도전할까요?": "How many days?",
+ "짧게 시작해도 좋아요. 이어가면 배지가 쌓여요.": "Start short — badges stack up as you go.",
+ "약속 기간": "Pact period",
+ "실패하면 무엇을 쏠까요?": "What do you owe if you slip?",
+ "가볍고 웃을 수 있는 벌칙이 오래가요.": "A light, funny forfeit lasts longer.",
+ "마지막 한마디 각오!": "Your last word — a vow!",
+ "흔들리는 밤에 꺼내 볼 한 줄이에요.": "One line to read on a shaky night.",
+ "다음": "Next",
+ "약속카드 만들기": "Create pact card",
+ "내 약속카드 보기": "View my pact cards",
+ "＋ 새 약속카드 만들기": "＋ New pact card",
+ "이 기기에 저장된 약속이에요.": "Pacts saved on this device.",
+ "다시 고치기": "Edit again",
+ "약속카드를 저장했어요": "Pact saved",
+ "약속카드를 저장했어요 · ": "Pact saved · ",
+ "이미지 저장": "Save image",
+ "문구 복사": "Copy text",
+ "카톡으로 보내기": "Send via KakaoTalk",
+ "오늘 기록": "Today",
  "기타 메모": "Other notes",
  "수면 ": "Sleep ",
  "컨디션 ": "Condition ",
@@ -9502,6 +10516,7 @@ html[lang="en"] .ko-only{display:none}
   ];
   var healthDate = L.todayISO();
   var healthCond = 0;
+  var healthW = null, healthS = null, healthDeltaNote = '';
 
   function numTxt(v){
     var n = Math.round((Number(v) || 0) * 10) / 10;
@@ -9512,7 +10527,7 @@ html[lang="en"] .ko-only{display:none}
     var el = $('#healthMsg');
     if (!el) return;
     el.textContent = msg || '';
-    el.className = 'hmsg' + (ok ? ' ok' : '');
+    el.className = 'amsg' + (ok ? ' ok' : '');
   }
   function paintCond(){
     var box = $('#hCond');
@@ -9521,61 +10536,101 @@ html[lang="en"] .ko-only{display:none}
     for (var i = 0; i < CONDS.length; i++){
       var c = CONDS[i], on = healthCond === c.v;
       html += '<button type="button" class="' + (on ? 'on' : '') + '" data-cond="' + c.v + '" aria-pressed="' + on +
-        '" aria-label="아침 컨디션 ' + c.v + '점 ' + c.l + '"><i aria-hidden="true">' + c.e + '</i><b>' + c.v + '</b></button>';
+        '" aria-label="오늘 컨디션 ' + c.v + '점 ' + c.l + '"><i aria-hidden="true">' + c.e + '</i><b>' + c.l + '</b></button>';
     }
     box.innerHTML = html;
   }
+  function paintHealthVals(){
+    var w = $('#hWeightVal'), sl = $('#hSleepVal');
+    if (w) w.textContent = healthW === null ? '—' : numTxt(healthW);
+    if (sl) sl.textContent = healthS === null ? '—' : numTxt(healthS);
+  }
+  function healthPrevRec(){
+    var keys = L.healthKeys(store);
+    for (var i = 0; i < keys.length; i++){
+      if (keys[i] === healthDate) continue;
+      var r = L.readHealth(store, keys[i]);
+      if (!L.healthEmpty(r)) return r;
+    }
+    return null;
+  }
   function paintHealthForm(){
     var rec = L.readHealth(store, healthDate);
-    $('#hWeight').value = rec.weight === null ? '' : numTxt(rec.weight);
-    $('#hSleep').value = rec.sleep === null ? '' : numTxt(rec.sleep);
+    healthW = rec.weight; healthS = rec.sleep;
+    if (healthW === null || healthS === null){
+      var prev = healthPrevRec();
+      if (prev){
+        if (healthW === null) healthW = prev.weight;
+        if (healthS === null) healthS = prev.sleep;
+      }
+    }
     healthCond = rec.cond || 0;
+    healthDeltaNote = '';
+    paintHealthVals();
     paintCond();
   }
-  function readNumField(sel, min, max){
-    var el = $(sel);
-    if (!el) return { empty: true, bad: false, v: null };
-    var raw = String(el.value || '').trim();
-    if (!raw) return { empty: true, bad: false, v: null };
-    var n = Number(raw.replace(',', '.'));
-    if (!isFinite(n) || n < min || n > max) return { empty: false, bad: true, v: null };
-    return { empty: false, bad: false, v: n };
+  function stepHealth(kind, dir){
+    if (kind === 'w'){
+      var bw = healthW === null ? 70 : healthW;
+      healthW = Math.max(0, Math.min(300, Math.round((bw + dir * 0.1) * 10) / 10));
+    } else {
+      var bs = healthS === null ? 7.5 : healthS;
+      healthS = Math.max(0, Math.min(24, Math.round((bs + dir * 0.5) * 10) / 10));
+    }
+    paintHealthVals();
+    if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   }
   function saveHealth(){
-    var w = readNumField('#hWeight', 0, 300);
-    var s = readNumField('#hSleep', 0, 24);
-    if (w.bad || s.bad){
-      setHealthMsg(tx('숫자를 다시 확인해 주세요.', 'Please check the numbers.'), false);
+    if (healthW === null && healthS === null && !healthCond){
+      setHealthMsg(tx('컨디션을 고르거나 몸무게·수면을 +/−로 맞춰 주세요.', 'Pick a condition, or adjust weight and sleep with +/−.'), false);
       return;
     }
-    if (w.v === null && s.v === null && !healthCond){
-      setHealthMsg(tx('하나 이상 적어 주세요.', 'Fill in at least one.'), false);
-      return;
+    var prev = healthPrevRec(),
+        note = '';
+    if (prev){
+      var dw = (healthW !== null && prev.weight !== null) ? Math.round((healthW - prev.weight) * 10) / 10 : null;
+      var ds = (healthS !== null && prev.sleep !== null) ? Math.round((healthS - prev.sleep) * 10) / 10 : null;
+      if (dw !== null && dw !== 0){
+        note = dw < 0 ? (tx('체중 ', 'Weight ') + Math.abs(dw) + 'kg ' + tx('줄었어요', 'down'))
+                      : (tx('체중 ', 'Weight ') + dw + 'kg ' + tx('늘었어요', 'up'));
+      }
+      if (ds !== null && ds !== 0){
+        note += (note ? ' · ' : '') + (ds > 0 ? (tx('수면 ', 'Sleep ') + Math.abs(ds) + tx('시간 늘었어요', 'h more'))
+                                             : (tx('수면 ', 'Sleep ') + Math.abs(ds) + tx('시간 줄었어요', 'h less')));
+      }
     }
-    var prev = L.readHealth(store, healthDate);   // 혈압·메모는 예전 기록을 그대로 둔다(백업 호환)
+    healthDeltaNote = note;
+    var now = L.readHealth(store, healthDate);
     L.writeHealth(store, healthDate, {
-      weight: w.v, sleep: s.v, sys: prev.sys, dia: prev.dia,
-      cond: healthCond, memo: prev.memo, ts: Date.now()
+      weight: healthW, sleep: healthS, sys: now.sys, dia: now.dia,
+      cond: healthCond, memo: now.memo, ts: Date.now()
     });
     renderHealth();
     storyRefreshEntry();
-    setHealthMsg(tx('저장했어요', 'Saved'), true);
-    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    setHealthMsg(tx('오늘 기록을 저장했어요', 'Saved today\u2019s log'), true);
+    ptToast(tx('건강 기록 저장', 'Health log saved'), tx('몸의 변화가 쌓이고 있어요', 'Your body records are stacking up'));
+    try { if (navigator.vibrate) navigator.vibrate([10, 30, 10]); } catch (e) {}
   }
   function renderHealthLast(keys){
     var el = $('#healthLast');
     if (!el) return;
-    if (!keys.length){ el.textContent = tx('아직 기록이 없어요', 'Nothing logged yet'); return; }
+    if (!keys.length){ el.hidden = true; el.innerHTML = ''; return; }
     var d = keys[0], r = L.readHealth(store, d), en = isEn(), parts = [];
-    if (r.weight !== null) parts.push(numTxt(r.weight) + (en ? ' kg' : 'kg'));
-    if (r.sleep !== null) parts.push((en ? 'Sleep ' : '수면 ') + numTxt(r.sleep) + (en ? ' h' : '시간'));
+    if (r.weight !== null) parts.push(numTxt(r.weight) + 'kg');
+    if (r.sleep !== null) parts.push((en ? 'Sleep ' : '수면 ') + numTxt(r.sleep) + (en ? 'h' : '시간'));
     if (r.cond) parts.push((en ? 'Condition ' : '컨디션 ') + r.cond);
+    if (!parts.length){ el.hidden = true; el.innerHTML = ''; return; }
     var when = d === L.todayISO() ? (en ? 'Today' : '오늘') : md(d);
-    el.textContent = (en ? 'Latest · ' : '최근 · ') + when + (parts.length ? ' · ' + parts.join(' · ') : '');
+    el.hidden = false;
+    el.innerHTML = '<span class="eb" aria-hidden="true">📌</span><span><b>' + esc(when) + '</b> · ' + esc(parts.join(' · ')) +
+      (healthDeltaNote ? '<br><span class="dl">' + esc(healthDeltaNote) + '</span>' : '') + '</span>';
   }
   function renderHealth(){
     var keys = L.healthKeys(store);
-    $('#healthCount').textContent = keys.length ? keys.length + '일 기록' : '기록 없음';
+    $('#healthCount').textContent = keys.length
+      ? (isEn() ? (keys.length + (keys.length === 1 ? ' day' : ' days')) : (keys.length + '일 기록'))
+      : (isEn() ? 'No records' : '기록 없음');
     renderHealthLast(keys);
   }
   $('#hCond').addEventListener('click', function(e){
@@ -9584,13 +10639,14 @@ html[lang="en"] .ko-only{display:none}
     var v = Number(b.getAttribute('data-cond')) || 0;
     healthCond = healthCond === v ? 0 : v;
     paintCond();
+    if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   });
   $('#healthSave').addEventListener('click', saveHealth);
-  ['#hWeight', '#hSleep'].forEach(function(sel){
-    var el = $(sel);
-    if (el) el.addEventListener('input', function(){ if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false); });
+  [['#hWeightMinus', 'w', -1], ['#hWeightPlus', 'w', 1], ['#hSleepMinus', 's', -1], ['#hSleepPlus', 's', 1]].forEach(function(t){
+    var el = $(t[0]);
+    if (el) el.addEventListener('click', function(){ stepHealth(t[1], t[2]); });
   });
-
   /* ---------- 스마트 알림 (프로토타입) ---------- */
   var PUSH_DEFAULT = { morning: '1', evening: '1', night: '1', milestone: '1', friSat: '0' };
   var PUSH_START = 'to.push.eveningStart';
@@ -9628,6 +10684,9 @@ html[lang="en"] .ko-only{display:none}
     if (en) en.value = ev;
     var tt = $('#pushEveningTime');
     if (tt) tt.textContent = fmtPushTime(sv) + ' ~ ' + fmtPushTime(ev);
+    var stt = $('#pushStartTxt'), ett = $('#pushEndTxt');
+    if (stt) stt.textContent = sv;
+    if (ett) ett.textContent = ev;
   }
   $('#sheetWrap').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-push]') : null;
@@ -9636,6 +10695,24 @@ html[lang="en"] .ko-only{display:none}
     store.set(pushKey(k), pushOn(k) ? '0' : '1');
     paintPush();
     try { if (navigator.vibrate) navigator.vibrate(8); } catch (er) {}
+  });
+  function pushTimeShift(id, dir){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var def = id === 'pushStart' ? '20:00' : '22:00';
+    var v = pushTimeValid(el.value) ? el.value : def;
+    var t = Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) + dir * 30;
+    t = ((t % 1440) + 1440) % 1440;
+    var nv = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+    el.value = nv;
+    store.set(id === 'pushStart' ? PUSH_START : PUSH_END, nv);
+    paintPush();
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  }
+  $$('[data-time]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pushTimeShift(b.getAttribute('data-time'), Number(b.getAttribute('data-dir')) || 1);
+    });
   });
   ['pushStart', 'pushEnd'].forEach(function(id){
     var el = document.getElementById(id);
@@ -9978,6 +11055,8 @@ html[lang="en"] .ko-only{display:none}
   function openSheet(){
     $('#inStart').value = state.start;
     $('#inStart').max = L.todayISO();
+    var sl = $('#inStartLabel');
+    if (sl) sl.textContent = L.dotDate(state.start);
     $('#wkVal').textContent = state.weekly;
     $('#inCost').value = state.cost;
     $$('#segHours button').forEach(function(b){
@@ -9995,6 +11074,8 @@ html[lang="en"] .ko-only{display:none}
     bkRefreshCount();
     wrap.classList.add('on');
     wrap.setAttribute('aria-hidden', 'false');
+    var sh = document.querySelector('#sheetWrap .sheet');
+    if (sh) sh.scrollTop = 0;
   }
   function setGoal(mode){
     state.goal = mode === 'moderate' ? 'moderate' : 'abstain';
@@ -10019,12 +11100,16 @@ html[lang="en"] .ko-only{display:none}
   $('#openSet').addEventListener('click', openSheet);
   $('#sheetClose').addEventListener('click', closeSheet);
   $('#sheetBack').addEventListener('click', closeSheet);
+  var setDoneBtn = $('#setDone');
+  if (setDoneBtn) setDoneBtn.addEventListener('click', closeSheet);
 
   $('#inStart').addEventListener('change', function(){
     var v = this.value;
     if (!v) return;
     state.start = v;
     store.set(K.start, v);
+    var sl = $('#inStartLabel');
+    if (sl) sl.textContent = L.dotDate(v);
     renderHero(); renderStamp(); renderVideos(); renderRoad();
   });
   function setWeekly(n){
@@ -10469,7 +11554,7 @@ html[lang="en"] .ko-only{display:none}
     var cost = o.cost ? (o.cost + 'P') : '';
     return '<button type="button" class="dchip' + (on ? ' on' : '') + (owned ? '' : ' lock') + '"' +
       ' data-deco="' + kind + '" data-id="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-      '<i aria-hidden="true">' + o.ico + '</i>' + esc(ptName(o)) +
+      '<i aria-hidden="true">' + o.ico + '</i><span class="dn">' + esc(ptName(o)) + '</span>' +
       (owned ? '' : '<em>' + (isEn() ? '🔒 ' : '🔒 ') + cost + '</em>') +
       '</button>';
   }
@@ -10589,6 +11674,8 @@ html[lang="en"] .ko-only{display:none}
     renderPoints();
     $('#ptWrap').classList.add('on');
     $('#ptWrap').setAttribute('aria-hidden', 'false');
+    var ps = document.querySelector('#ptWrap .ptsheet');
+    if (ps) ps.scrollTop = 0;
   }
   function ptClose(){
     $('#ptWrap').classList.remove('on');
@@ -12065,14 +13152,15 @@ html[lang="en"] .ko-only{display:none}
   var pactEditId = '';
   var pactArmId = '';
   var pactArmTimer = null;
+  var pactStep = 1;
+  var pactViewNow = 'step';
 
   function pactEl(id){ return document.getElementById(id); }
   function pactVal(id){ var el = pactEl(id); return el && el.value != null ? String(el.value) : ''; }
   function pactSetMsg(msg, warn){
-    var el = pactEl('pactMsg');
-    if (!el) return;
-    el.textContent = msg || '';
-    el.className = 'pactmsg' + (warn ? ' warn' : '');
+    var doneEl = pactEl('pactMsg'), stepEl = pactEl('pactStepMsg');
+    if (doneEl){ doneEl.textContent = pactViewNow === 'done' ? (msg || '') : ''; doneEl.className = 'pactmsg' + (warn ? ' warn' : ''); }
+    if (stepEl){ stepEl.textContent = pactViewNow === 'step' ? (msg || '') : ''; stepEl.className = 'pw-msg' + (warn ? ' warn' : ''); }
   }
   function pactFormCard(){
     var start = L.todayISO();
@@ -12177,7 +13265,7 @@ html[lang="en"] .ko-only{display:none}
       html += '<div class="pactmine-row">'
         + '<button class="pactmine-item" type="button" data-pact="' + esc(c.id) + '">'
         + '<span class="mi-l"><b class="mi-w">' + esc(t2(L.pactWitness(c))) + '</b>'
-        + '<span class="mi-s">' + (isEn() ? (c.days + ' days') : (c.days + '일')) + ' · ' + esc(L.dotDate(c.start)) + '–' + esc(L.dotDate(c.end)) + ' · ' + esc(c.id) + '</span></span>'
+        + '<span class="mi-s">' + (isEn() ? (c.days + ' days') : (c.days + '일')) + ' · ' + esc(L.dotDate(c.start)) + '–' + esc(L.dotDate(c.end)) + '</span></span>'
         + '<span class="mi-d">' + esc(d.label) + '</span></button>'
         + '<button class="pactmine-del' + (armed ? ' arm' : '') + '" type="button" data-pactdel="' + esc(c.id) + '"'
         + ' aria-label="' + (armed ? '한 번 더 누르면 삭제' : '약속카드 삭제') + '">' + (armed ? '삭제' : '✕') + '</button>'
@@ -12215,30 +13303,84 @@ html[lang="en"] .ko-only{display:none}
   function pactBuildChips(){
     var i, html = '', w = pactEl('pactWitnessChips');
     for (i = 0; i < PACT_WITNESS_CHIPS.length; i++){
-      html += '<button class="pchip" type="button" data-pw="' + esc(PACT_WITNESS_CHIPS[i]) + '">' + esc(PACT_WITNESS_CHIPS[i]) + '</button>';
+      html += '<button class="pchip pw-tile" type="button" data-pw="' + esc(PACT_WITNESS_CHIPS[i]) + '"><b>' + esc(PACT_WITNESS_CHIPS[i]) + '</b></button>';
     }
     if (w) w.innerHTML = html;
 
     html = '';
     for (i = 0; i < L.PACT_DAYS.length; i++){
-      html += '<button class="pchip day" type="button" data-pd="' + L.PACT_DAYS[i] + '">' + L.PACT_DAYS[i] + '일</button>';
+      html += '<button class="pchip day pw-tile" type="button" data-pd="' + L.PACT_DAYS[i] + '"><b>' + L.PACT_DAYS[i] + '일</b></button>';
     }
     var d = pactEl('pactDaysChips');
     if (d) d.innerHTML = html;
 
     html = '';
     for (i = 0; i < PACT_FORFEIT_CHIPS.length; i++){
-      html += '<button class="pchip" type="button" data-pf="' + esc(PACT_FORFEIT_CHIPS[i].value) + '">' + esc(PACT_FORFEIT_CHIPS[i].label) + '</button>';
+      html += '<button class="pchip pw-tile" type="button" data-pf="' + esc(PACT_FORFEIT_CHIPS[i].value) + '"><b>' + esc(PACT_FORFEIT_CHIPS[i].label) + '</b></button>';
     }
     var f = pactEl('pactForfeitChips');
     if (f) f.innerHTML = html;
 
     html = '';
     for (i = 0; i < PACT_VOW_CHIPS.length; i++){
-      html += '<button class="pchip" type="button" data-pv="' + esc(PACT_VOW_CHIPS[i].value) + '">' + esc(PACT_VOW_CHIPS[i].label) + '</button>';
+      html += '<button class="pchip pw-tile" type="button" data-pv="' + esc(PACT_VOW_CHIPS[i].value) + '"><b>' + esc(PACT_VOW_CHIPS[i].label) + '</b></button>';
     }
     var v = pactEl('pactVowChips');
     if (v) v.innerHTML = html;
+  }
+  /* ---- 위저드 화면 전환 (1~5단계 · 완성 카드 · 내 카드 목록) ---- */
+  function pactView(v){
+    pactViewNow = v;
+    $$('#pactWrap .pw-step').forEach(function(sec){
+      sec.classList.toggle('on', v === 'step' && Number(sec.getAttribute('data-step')) === pactStep);
+    });
+    var done = pactEl('pactDone'), list = pactEl('pactList'), foot = pactEl('pactFoot');
+    if (done) done.classList.toggle('on', v === 'done');
+    if (list) list.classList.toggle('on', v === 'list');
+    if (foot) foot.style.display = v === 'step' ? '' : 'none';
+    var bar = pactEl('pactBar'), cnt = pactEl('pactCount'), back = pactEl('pactBack'), next = pactEl('pactNext');
+    if (bar) bar.style.width = (v === 'step' ? Math.round(pactStep / 5 * 100) : 100) + '%';
+    if (cnt){
+      cnt.textContent = v === 'step' ? (pactStep + '/5') : (v === 'done' ? '✓' : '');
+      cnt.style.visibility = v === 'list' ? 'hidden' : 'visible';
+    }
+    if (back) back.style.visibility = (v === 'list' || (v === 'step' && pactStep === 1)) ? 'hidden' : 'visible';
+    if (next) next.textContent = pactStep === 5 ? '약속카드 만들기' : '다음';
+    var body = pactEl('pactBody');
+    if (body) body.scrollTop = 0;
+    pactSetMsg('', false);
+  }
+  function pactGoStep(n){
+    pactStep = Math.max(1, Math.min(5, n));
+    pactView('step');
+  }
+  function pactNextStep(){
+    if (pactStep === 1 && !pactVal('pactName').trim()){
+      pactSetMsg(tx('이름을 먼저 적어 주세요. (예: 현영)', 'Please enter your name first. (e.g. Hyunyung)'), true);
+      var n1 = pactEl('pactName'); if (n1 && n1.focus) n1.focus();
+      return;
+    }
+    if (pactStep === 2 && !pactVal('pactWitness').trim()){
+      pactSetMsg(tx('약속을 받을 사람을 골라 주세요.', 'Pick who you are promising.'), true);
+      var w1 = pactEl('pactWitness'); if (w1 && w1.focus) w1.focus();
+      return;
+    }
+    if (pactStep < 5){
+      pactStep++;
+      pactView('step');
+      try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) {}
+      return;
+    }
+    var saved = pactSave();
+    if (saved){
+      pactView('done');
+      pactSetMsg(tx('약속카드를 저장했어요 · 인증번호 ', 'Pact saved · certificate ') + saved.id, false);
+    }
+  }
+  function pactBackStep(){
+    if (pactViewNow === 'done'){ pactStep = 5; pactView('step'); return; }
+    if (pactViewNow === 'list'){ pactView('step'); return; }
+    if (pactStep > 1) pactGoStep(pactStep - 1);
   }
   function pactCheck(){
     var c = pactFormCard();
@@ -12793,17 +13935,20 @@ html[lang="en"] .ko-only{display:none}
     if (pactEl('pactForfeit')) pactEl('pactForfeit').value = c.forfeit;
     if (pactEl('pactVow')) pactEl('pactVow').value = c.vow;
     pactRender();
-    pactSetMsg('저장된 약속카드를 불러왔어요 · ' + c.id, false);
+    if (pactViewNow !== 'step') pactSetMsg('', false);
+    return c;
   }
   function pactNewCard(){
     pactEditId = '';
     pactDaysSel = 7;
+    pactStep = 1;
     if (pactEl('pactName')) pactEl('pactName').value = '';
     if (pactEl('pactWitness')) pactEl('pactWitness').value = '';
     if (pactEl('pactForfeit')) pactEl('pactForfeit').value = '치킨';
     if (pactEl('pactVow')) pactEl('pactVow').value = L.PACT_VOW;
-    pactSetMsg('', false);
     pactRender();
+    pactRenderMine();
+    pactView('step');
   }
   function pactDelete(id){
     if (pactArmId !== id){
@@ -12822,10 +13967,19 @@ html[lang="en"] .ko-only{display:none}
   }
   function pactOpen(id){
     pactLocalizeDefaults();
-    if (id) pactLoad(id);
-    else if (!pactEditId && !pactVal('pactName').trim()){
-      var list = L.pactList(store);          // 이미 만든 카드가 있으면 그 카드부터 보여 준다
-      if (list.length) pactLoad(list[0].id);
+    pactStep = 1;
+    if (id){
+      pactLoad(id);
+      pactView('done');
+    } else {
+      var list = L.pactList(store);          // 이미 만든 카드가 있으면 목록부터 (거기서 새로 만들기)
+      if (list.length && !pactEditId){
+        pactRenderMine();
+        pactView('list');
+      } else {
+        pactRender();
+        pactView('step');
+      }
     }
     pactRenderMine(); pactRenderEntry();
     var w = pactEl('pactWrap');
@@ -12833,8 +13987,6 @@ html[lang="en"] .ko-only{display:none}
     w.classList.add('on');
     w.setAttribute('aria-hidden', 'false');
     document.body.classList.add('pact-lock');
-    var s = document.querySelector('.pactsheet');
-    if (s) s.scrollTop = 0;
   }
   function pactClose(){
     var w = pactEl('pactWrap');
@@ -12868,6 +14020,13 @@ html[lang="en"] .ko-only{display:none}
   });
   if (pactEl('pactPng')) pactEl('pactPng').addEventListener('click', pactPng);
   if (pactEl('pactNew')) pactEl('pactNew').addEventListener('click', pactNewCard);
+  if (pactEl('pactNext')) pactEl('pactNext').addEventListener('click', pactNextStep);
+  if (pactEl('pactBack')) pactEl('pactBack').addEventListener('click', pactBackStep);
+  if (pactEl('pactAgain')) pactEl('pactAgain').addEventListener('click', function(){ pactStep = 1; pactView('step'); });
+  var mineOpen = pactEl('pactMineOpen');
+  if (mineOpen) mineOpen.addEventListener('click', function(){ pactRenderMine(); pactView('list'); });
+  var listOpen = pactEl('pactListOpen');
+  if (listOpen) listOpen.addEventListener('click', function(){ pactRenderMine(); pactView('list'); });
   if (pactEl('pactImgClose')) pactEl('pactImgClose').addEventListener('click', pactImgClose);
   if (pactEl('pactImgWrap')) pactEl('pactImgWrap').addEventListener('click', function(e){ if (e.target === this) pactImgClose(); });
 
