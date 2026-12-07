@@ -4078,6 +4078,9 @@ html[lang="en"] .ko-only{display:none}
 .afx-pact .dechips .dchip .dn,.afx-story .dechips .dchip .dn{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .afx-pact .dechips .dchip em,.afx-story .dechips .dchip em{flex:0 0 100%;margin:1px 0 0 20px;font-size:10.5px;font-weight:800;color:#B08A4A;text-align:left}
 
+/* 값이 없을 때의 — 표시는 가볍게 */
+.afx-step .v b.empty{font-family:var(--font-body);font-size:24px;font-weight:700;color:#C6D1DC}
+
 </style>
 </head>
 <body>
@@ -4272,7 +4275,7 @@ html[lang="en"] .ko-only{display:none}
           </span>
           <div class="afx-step">
             <button type="button" id="hWeightMinus" aria-label="체중 0.1kg 줄이기">−</button>
-            <span class="v"><b id="hWeightVal">—</b><i>kg</i></span>
+            <span class="v"><b id="hWeightVal" class="empty">—</b><i>kg</i></span>
             <button type="button" id="hWeightPlus" aria-label="체중 0.1kg 늘리기">+</button>
           </div>
         </div>
@@ -4284,7 +4287,7 @@ html[lang="en"] .ko-only{display:none}
           </span>
           <div class="afx-step">
             <button type="button" id="hSleepMinus" aria-label="수면 30분 줄이기">−</button>
-            <span class="v"><b id="hSleepVal">—</b><i>시간</i></span>
+            <span class="v"><b id="hSleepVal" class="empty">—</b><i>시간</i></span>
             <button type="button" id="hSleepPlus" aria-label="수면 30분 늘리기">+</button>
           </div>
         </div>
@@ -10542,8 +10545,8 @@ html[lang="en"] .ko-only{display:none}
   }
   function paintHealthVals(){
     var w = $('#hWeightVal'), sl = $('#hSleepVal');
-    if (w) w.textContent = healthW === null ? '—' : numTxt(healthW);
-    if (sl) sl.textContent = healthS === null ? '—' : numTxt(healthS);
+    if (w){ w.textContent = healthW === null ? '—' : numTxt(healthW); w.classList.toggle('empty', healthW === null); }
+    if (sl){ sl.textContent = healthS === null ? '—' : numTxt(healthS); sl.classList.toggle('empty', healthS === null); }
   }
   function healthPrevRec(){
     var keys = L.healthKeys(store);
