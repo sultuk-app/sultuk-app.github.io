@@ -3569,6 +3569,51 @@ html[lang="en"] .ko-only{display:none}
 .cmfoot{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:14px;padding:0 18px;
   border:0;border-radius:18px;background:#FFF3DC;font-family:var(--font-body);font-size:15.5px;font-weight:800;color:#8A4008}
 
+/* 함께: 술뚝 랭킹 (시제품) */
+.afx-rank{padding:14px 14px 16px}
+.rkseg{display:flex;gap:4px;padding:4px;border-radius:15px;background:#F1F5F9}
+.rkseg button{flex:1 1 0;min-width:0;min-height:44px;border-radius:12px;background:transparent;
+  font-family:var(--font-body);font-size:14px;font-weight:800;color:#7C8DA1;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:background .18s ease,color .18s ease}
+.rkseg button.on{background:#fff;color:var(--amber-deep);box-shadow:0 8px 18px -14px rgba(24,68,110,.75)}
+.rkseg button:active{transform:scale(.985)}
+.rknotice{margin:9px 2px 0;font-size:11px;line-height:1.55;color:#93A1B1;word-break:keep-all}
+.rkme{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:18px;
+  border:1px solid rgba(240,162,46,.5);background:linear-gradient(135deg,#FFF6E4,#FFFCF6)}
+.rkmenum{flex:none;font-family:var(--font-head);font-size:26px;line-height:1;color:var(--amber-deep);letter-spacing:-.01em}
+.rkmebody{flex:1 1 auto;min-width:0}
+.rkmenick{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.rkmenick b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkmenick em{flex:none;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1.5;
+  color:#fff;background:var(--amber);border-radius:999px;padding:2px 7px}
+.rkmemeta{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:#8A97A8;word-break:keep-all}
+.rkmep{flex:none;text-align:right}
+.rkmep b{display:block;font-family:var(--font-mono);font-size:16px;font-weight:700;line-height:1.2;color:var(--amber-deep)}
+.rkmep em{display:block;margin-top:1px;font-style:normal;font-size:10px;font-weight:700;color:#9AA9BA}
+.rkrows{display:flex;flex-direction:column;gap:6px;margin:12px 0 0}
+.rkrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:15px;background:#F5F8FB}
+.rkpos{flex:none;width:32px;text-align:center;font-family:var(--font-mono);font-size:13px;font-weight:700;color:#8A97A8}
+.rkpos i{font-style:normal;font-size:19px;line-height:1}
+.rkwho{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rkname{display:flex;align-items:center;gap:5px;min-width:0}
+.rkname b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:14.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.rkname i{flex:none;font-style:normal;font-size:9.5px;font-weight:800;line-height:1.5;letter-spacing:.02em;
+  color:var(--amber-deep);background:rgba(240,162,46,.18);border-radius:999px;padding:1px 6px}
+.rkwho em{font-style:normal;font-size:11px;font-weight:700;color:#93A1B1}
+.rkpts{flex:none;font-family:var(--font-mono);font-size:13.5px;font-weight:700;color:#41556B}
+.rkrow.g1{background:linear-gradient(120deg,#FFF4DC,#FFFCF3)}
+.rkrow.g2{background:linear-gradient(120deg,#F1F6FA,#FBFCFE)}
+.rkrow.g3{background:linear-gradient(120deg,#FCEFE4,#FFFBF7)}
+.rkrow.g1 .rkpts,.rkrow.g2 .rkpts,.rkrow.g3 .rkpts{color:#6B5A2E}
+.rkrow.me{background:linear-gradient(120deg,#FFEFD0,#FFFDF8);box-shadow:inset 0 0 0 1.5px rgba(240,162,46,.55)}
+.rkrow.me .rkname b,.rkrow.me .rkpts{color:var(--amber-deep)}
+.rkearn{margin:11px 2px 0;font-size:11px;line-height:1.6;color:#93A1B1;text-align:center;word-break:keep-all}
+.rkclose{display:block;width:100%;min-height:44px;margin-top:12px;border-radius:13px;background:#F1F5F9;
+  font-family:var(--font-body);font-size:13.5px;font-weight:800;color:#5C6E82}
+.rkclose:active{transform:scale(.99)}
+
 /* ============ 로드맵: 배지 2열 그리드 ============ */
 .afx-badges .badgeroad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;border:0;background:none;border-radius:0}
 .afx-badges .brow{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:124px;
@@ -4832,6 +4877,11 @@ html[lang="en"] .ko-only{display:none}
           <span class="bt"><em>함께 약속</em><b>금주 약속카드</b></span>
           <span class="bc" aria-hidden="true">›</span>
         </button>
+        <button class="openbtn" type="button" data-toggle="#sec-rank" aria-expanded="false" aria-controls="sec-rank">
+          <span class="bi c-amber" aria-hidden="true">🏆</span>
+          <span class="bt"><em>이번 주 · 명예의 전당</em><b>술뚝 랭킹</b></span>
+          <span class="bc" aria-hidden="true">›</span>
+        </button>
       </div>
 
       <section class="foldsec" id="sec-cmwrite" hidden>
@@ -4877,6 +4927,20 @@ html[lang="en"] .ko-only{display:none}
         </div>
         <button class="pactjoin-btn" id="pactJoinBtn" type="button">약속카드 만들기</button>
         <div class="pactjoin-list" id="pactJoinList"></div>
+      </div>
+      </section>
+
+      <section class="foldsec" id="sec-rank" hidden>
+      <div class="afx afx-rank" id="rankBox">
+        <div class="rkseg" id="rkSeg" role="tablist" aria-label="랭킹 종류">
+          <button type="button" class="on" data-rk="week" role="tab" aria-selected="true">이번 주 랭킹</button>
+          <button type="button" data-rk="all" role="tab" aria-selected="false">명예의 전당</button>
+        </div>
+        <p class="rknotice">시제품 화면 · 정식 앱에서는 실시간 전체 유저 순위가 반영됩니다.</p>
+        <div class="rkme" id="rkMe"></div>
+        <ol class="rkrows" id="rkRows"></ol>
+        <p class="rkearn">출석 10P · 노트 20P · SOS 30P · 자가진단 20P — 적립하면 내 순위가 바로 올라가요.</p>
+        <button class="rkclose" type="button" data-toggle="#sec-rank">접기</button>
       </div>
       </section>
 
@@ -8140,6 +8204,13 @@ html[lang="en"] .ko-only{display:none}
  "이 기기에 저장 · 상대에겐 사진 한 장으로.": "Kept on this device · arrives as one photo.",
  "비슷한 일차의 한 줄들. 읽다 보면 덜 외롭습니다.": "One line each from people on similar days. Less lonely to read.",
  "시제품 화면 · 정식 앱에서는 실시간 글.": "Prototype · the real app shows live posts.",
+ "술뚝 랭킹": "SULTUK Ranking",
+ "이번 주 · 명예의 전당": "This week · Hall of fame",
+ "이번 주 랭킹": "This week",
+ "명예의 전당": "Hall of fame",
+ "랭킹 종류": "Ranking period",
+ "시제품 화면 · 정식 앱에서는 실시간 전체 유저 순위가 반영됩니다.": "Prototype screen · the full app shows the live ranking of everyone.",
+ "출석 10P · 노트 20P · SOS 30P · 자가진단 20P — 적립하면 내 순위가 바로 올라가요.": "Check-in 10P · Note 20P · SOS 30P · Self-check 20P — earn and your rank moves right away.",
  "출석·노트·SOS·자가진단으로 모아 칭호·꾸미기·AI 코칭으로. 현금 교환·진료비 할인은 없어요.": "Earn from check-ins, notes, SOS and self-checks; spend on titles, card themes and AI coaching. No cash, no medical bill discounts.",
  "완전 금주 = 한 잔도 안 마심 · 절주 = 정한 만큼만": "Alcohol-free: not a glass. Moderation: only as planned.",
  "절주 = 정한 횟수만큼만. 마신 날은 ‘오늘 음주 기록’으로.": "Moderation: only as planned. Log drink days as you go.",
@@ -8702,6 +8773,7 @@ html[lang="en"] .ko-only{display:none}
       renderAuditPast();
       if (auditAnswers && auditAnswers.length) auditPaint();
       cmRender();
+      rkRender();
       pactRender();
       pactRenderMine();
       pactRenderEntry();
@@ -12181,6 +12253,8 @@ html[lang="en"] .ko-only{display:none}
     }
     applyCardDeco();
     paintTitleBadge();
+    /* 랭킹의 '나' 줄도 포인트가 바뀌면 바로 다시 그린다 */
+    if (document.getElementById('rkRows')) rkRender();
   }
   /* 꾸미기 칩 · 잠금 안내 · 포인트샵 열기 (위임) */
   if (document.addEventListener){
@@ -12532,6 +12606,147 @@ html[lang="en"] .ko-only{display:none}
       cmAddComment(t.getAttribute('data-cin'), t);
     });
   }
+
+
+  /* ---------- 🏆 술뚝 랭킹 (시제품 · 이번 주 / 명예의 전당) ----------
+     내 줄만 실제 기록을 쓴다: v2 저장소의 적립 기록(sultuk.v2.to.earn.<종류>.<날짜>)과
+     포인트 잔액(sultuk.v2.to.points). 나머지 참가자는 정식 앱 전까지의 예시 순위다. */
+  var RK_PT = { checkin: 10, note: 20, sos: 30, audit: 20 };   /* ptEarnOnce와 같은 값 */
+  var rkMode = 'week';
+  var RK_WEEK = [
+    { nick: '물한잔', en: 'OneGlassOfWater', day: 214, pts: 640 },
+    { nick: '새벽산책', en: 'DawnWalk', day: 173, pts: 585 },
+    { nick: '두아이아빠', en: 'TwoKidsDad', day: 97, pts: 540 },
+    { nick: '주말아침', en: 'WeekendMorning', day: 121, pts: 470 },
+    { nick: '막차타고집에', en: 'LastTrainHome', day: 64, pts: 405 },
+    { nick: '거울보는사람', en: 'MirrorWatcher', day: 88, pts: 360 },
+    { nick: '운동화한켤레', en: 'OnePairOfSneakers', day: 52, pts: 300 },
+    { nick: '백일째', en: 'DayOneHundred', day: 137, pts: 245 },
+    { nick: '천천히', en: 'Slowly', day: 41, pts: 190 },
+    { nick: '밤에물한잔', en: 'WaterAtNight', day: 33, pts: 140 },
+    { nick: '퇴근길산책', en: 'WalkHome', day: 26, pts: 95 },
+    { nick: '조용한저녁', en: 'QuietEvening', day: 18, pts: 60 },
+    { nick: '다시첫날', en: 'FirstDayAgain', day: 9, pts: 35 }
+  ];
+  var RK_ALL = [
+    { nick: '물한잔', en: 'OneGlassOfWater', day: 214, pts: 12480 },
+    { nick: '주말아침', en: 'WeekendMorning', day: 121, pts: 9850 },
+    { nick: '새벽산책', en: 'DawnWalk', day: 173, pts: 8240 },
+    { nick: '거울보는사람', en: 'MirrorWatcher', day: 88, pts: 7120 },
+    { nick: '두아이아빠', en: 'TwoKidsDad', day: 97, pts: 6340 },
+    { nick: '막차타고집에', en: 'LastTrainHome', day: 64, pts: 5180 },
+    { nick: '백일째', en: 'DayOneHundred', day: 137, pts: 4260 },
+    { nick: '운동화한켤레', en: 'OnePairOfSneakers', day: 52, pts: 3120 },
+    { nick: '천천히', en: 'Slowly', day: 41, pts: 2040 },
+    { nick: '밤에물한잔', en: 'WaterAtNight', day: 33, pts: 1180 },
+    { nick: '퇴근길산책', en: 'WalkHome', day: 26, pts: 780 },
+    { nick: '조용한저녁', en: 'QuietEvening', day: 18, pts: 340 },
+    { nick: '다시첫날', en: 'FirstDayAgain', day: 9, pts: 120 }
+  ];
+
+  function rkNum(n){ return L.commas(Math.max(0, Math.round(Number(n) || 0))); }
+  function rkMedal(pos){ return pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : ''; }
+  /* 내 실제 포인트: 이번 주(월~일) 적립분 / 누적 적립분.
+     앱은 처음을 제외하면 늘 적립 기록을 남기므로 둘 다 to.earn.*에서 센다.
+     예전 기록을 그대로 이어받은 기기는 잔액(to.points)이 더 클 수 있어 누적은 큰 쪽을 쓴다. */
+  function rkMine(){
+    var keys = store.keys(), from = L.weekStartISO(L.todayISO());
+    var week = 0, all = 0, i, m, v;
+    for (i = 0; i < keys.length; i++){
+      m = /^to\.earn\.([a-z]+)\.(\d{4}-\d{2}-\d{2})$/.exec(keys[i]);
+      if (!m) continue;
+      v = RK_PT[m[1]];
+      if (!v) continue;
+      all += v;
+      if (m[2] >= from) week += v;
+    }
+    var bal = 0;
+    try { bal = ptRaw(); } catch (e) {}
+    var nick = '', st = 0;
+    try { nick = cmNickNow(); } catch (e) {}
+    if (!nick) nick = CM_NICK_DEF;
+    try { st = L.streak(L.checkinList(store), L.todayISO(), L.slipList(store)).count || 0; } catch (e) {}
+    return { nick: nick, week: week, all: Math.max(all, bal), streak: st };
+  }
+  function rkRows(){
+    var isWeek = rkMode !== 'all';
+    var src = isWeek ? RK_WEEK : RK_ALL;
+    var me = rkMine(), out = [], i;
+    for (i = 0; i < src.length; i++) out.push({ nick: src[i].nick, en: src[i].en, day: src[i].day, pts: src[i].pts, me: false });
+    out.push({ nick: me.nick, en: t2(me.nick), day: me.streak, pts: (isWeek ? me.week : me.all), me: true });
+    out.sort(function(a, b){
+      if (b.pts !== a.pts) return b.pts - a.pts;      /* 포인트 먼저 */
+      if (b.day !== a.day) return b.day - a.day;      /* 같으면 연속 일수 */
+      return (a.me ? -1 : (b.me ? 1 : 0));
+    });
+    return { me: me, isWeek: isWeek, list: out };
+  }
+  function rkRender(){
+    var rowsEl = document.getElementById('rkRows');
+    if (!rowsEl) return;
+    var d = rkRows(), me = d.me, isWeek = d.isWeek, i, myPos = 0;
+    for (i = 0; i < d.list.length; i++){ if (d.list[i].me){ myPos = i + 1; break; } }
+    var myPts = isWeek ? me.week : me.all;
+
+    var segs = document.querySelectorAll('#rkSeg [data-rk]');
+    for (i = 0; i < segs.length; i++){
+      var on = segs[i].getAttribute('data-rk') === (isWeek ? 'week' : 'all');
+      segs[i].classList.toggle('on', on);
+      segs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+
+    var meEl = document.getElementById('rkMe');
+    if (meEl){
+      var meta = me.streak > 0
+        ? tx('🔥 연속 ' + me.streak + '일', '🔥 ' + me.streak + '-day streak')
+        : tx('오늘 출석하면 연속 1일부터', 'Check in today to start a streak');
+      if (myPts <= 0) meta += isWeek ? tx(' · 이번 주 적립 전', ' · nothing this week yet') : tx(' · 적립 전', ' · nothing yet');
+      meEl.innerHTML =
+        '<span class="rkmenum">' + (isEn() ? '#' + myPos : myPos + '위') + '</span>' +
+        '<span class="rkmebody">' +
+          '<span class="rkmenick"><b>' + esc(t2(me.nick)) + '</b><em>' + esc(tx('나', 'me')) + '</em></span>' +
+          '<span class="rkmemeta">' + esc(meta) + '</span>' +
+        '</span>' +
+        '<span class="rkmep"><b>' + rkNum(myPts) + 'P</b><em>' +
+          esc(isWeek ? tx('이번 주', 'this week') : tx('누적', 'all-time')) + '</em></span>';
+    }
+
+    var html = '';
+    for (i = 0; i < d.list.length; i++){
+      var o = d.list[i], pos = i + 1, md = rkMedal(pos);
+      var nm = isEn() ? (o.en || o.nick) : o.nick;
+      var line = o.day > 0
+        ? tx('🔥 연속 ' + o.day + '일', '🔥 ' + o.day + '-day streak')
+        : tx('오늘부터 시작', 'just started');
+      html += '<li class="rkrow' + (pos <= 3 ? ' g' + pos : '') + (o.me ? ' me' : '') + '">' +
+        '<span class="rkpos">' + (md ? '<i aria-hidden="true">' + md + '</i>' : String(pos)) + '</span>' +
+        '<span class="rkwho"><span class="rkname"><b>' + esc(nm) + '</b>' +
+          (o.me ? '<i>' + esc(tx('나', 'me')) + '</i>' : '') + '</span>' +
+          '<em>' + esc(line) + '</em></span>' +
+        '<span class="rkpts">' + rkNum(o.pts) + 'P</span>' +
+      '</li>';
+    }
+    rowsEl.innerHTML = html;
+  }
+  (function rkInit(){
+    var seg = document.getElementById('rkSeg');
+    if (seg && seg.addEventListener){
+      seg.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('[data-rk]') : null;
+        if (!b) return;
+        rkMode = b.getAttribute('data-rk') === 'all' ? 'all' : 'week';
+        try { if (navigator.vibrate) navigator.vibrate(6); } catch (err) {}
+        rkRender();
+      });
+    }
+    rkRender();
+  })();
+  /* 테스트/디버그용 최소 훅 */
+  window.TORank = {
+    mine: rkMine, rows: rkRows, render: rkRender,
+    mode: function(){ return rkMode; },
+    setMode: function(m){ rkMode = m === 'all' ? 'all' : 'week'; rkRender(); }
+  };
 
 
   /* ---------- AI 금주 컨설팅 (시제품 · 규칙 기반 코칭) ---------- */
