@@ -3506,7 +3506,7 @@ html[lang="en"] .ko-only{display:none}
         </button>
         <button class="openbtn" type="button" data-toggle="#sec-recoMine" aria-expanded="false" aria-controls="sec-recoMine">
           <span class="bi c-amber" aria-hidden="true">⭐</span>
-          <span class="bt"><em>내가 저장한 목록 · 추천영상 양식</em><b>내 추천 · 추천영상</b></span>
+          <span class="bt"><em>내가 저장한 목록 · 추천영상</em><b>내 추천 · 추천영상</b></span>
           <span class="bc" aria-hidden="true">›</span>
         </button>
       </div>
@@ -3728,12 +3728,12 @@ html[lang="en"] .ko-only{display:none}
       </div>
 
       <div class="sharebox" id="recoShareBox">
-        <a class="sharebtn" id="recoFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform" target="_blank" rel="noopener">🙋 추천영상 양식 열기 (구글 폼)</a>
+        <a class="sharebtn" id="recoFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform" target="_blank" rel="noopener">🙋 추천영상 보내기 (구글 폼)</a>
         <button class="sharealt" id="recoFormSave" type="button">보관함에 먼저 저장</button>
       </div>
 
       <div class="shareprep" id="recoFormPrep" hidden>
-        <b>추천영상 양식 준비 중</b>
+        <b>추천영상 보내기 준비 중</b>
         <p>복사해 전달하거나 보관함에 저장하세요.</p>
         <textarea id="recoPrepText" rows="6" readonly aria-label="추천영상 내용"></textarea>
         <div class="shareprepacts">
@@ -6225,10 +6225,10 @@ html[lang="en"] .ko-only{display:none}
  "저장한 추천은 이 기기(localStorage)에만 남습니다. 다른 기기와는 자동으로 동기화되지 않아요.": "Saved picks stay on this device only (localStorage); they don't sync across devices.",
  "나도 추천하기": "Recommend something",
  "다른 사람에게도 알려 주고 싶은 영상·책이 있다면 추천해 주세요. 보내주신 추천은 목록을 고칠 때 함께 살펴볼게요.": "Have a video or book worth passing on? Send it in — we'll look at it when we update the list.",
- "🙋 추천영상 양식 열기 (구글 폼)": "🙋 Open the recommendation form (Google Form)",
+ "🙋 추천영상 보내기 (구글 폼)": "🙋 Send a video recommendation (Google Form)",
  "내 보관함에 먼저 저장하기": "Save to my picks first",
- "추천영상 양식은 새 창에서 열립니다. 내 보관함에 먼저 저장해 두고 나중에 보내도 돼요.": "The form opens in a new window. You can save it to your picks first and send it later.",
- "추천영상 양식 준비 중": "Recommendation form coming soon",
+ "추천영상 보내기는 아직 준비 중이에요. 아래에서 복사해 전달하거나 내 보관함에 먼저 저장할 수 있어요.": "Sending recommendations isn't ready yet. Copy the text below to pass it on, or save it to your picks first.",
+ "추천영상 보내기 준비 중": "Sending recommendations coming soon",
  "아래 내용을 복사해 운영자에게 전달하거나, 내 추천 보관함에 먼저 저장할 수 있어요.": "Copy the text below to send to the team, or save it to your picks first.",
  "내용 복사": "Copy text",
  "내 보관함에 저장": "Save to my picks",
@@ -6896,6 +6896,7 @@ html[lang="en"] .ko-only{display:none}
  "이 기기에만 저장 · 자동 동기화 없음": "Saved on this device only · no sync",
  "알려 주고 싶은 영상·책이 있으면 추천해 주세요.": "Have a video or book to share? Send it in.",
  "새 창에서 열려요 · 먼저 보관함에 저장해도 돼요": "Opens in a new window · save it here first if you like",
+ "🙋 추천영상 보내기 준비 중 · 먼저 내 보관함에 저장": "🙋 Sending recommendations isn't ready yet · save it to your picks first",
  "복사해 전달하거나 보관함에 저장하세요.": "Copy it to us, or save it in your list.",
  "‘금주 전 마지막 술은?’으로 시작하는 1일차. 함께 해보자는 제안.": "Day 1 opens with “the last drink before quitting”. Let us try together.",
  "잠 못 드는 3일차의 솔직한 기록. 금단현상은 나누면 덜 외롭습니다.": "An honest sleepless Day 3. Withdrawal is less lonely when shared.",
@@ -7108,7 +7109,7 @@ html[lang="en"] .ko-only{display:none}
  "KBS·EBS 중독 다큐": "KBS · EBS documentaries",
  "정신건강의학과 전문의": "Psychiatrists",
  "중독·마음 치료": "Addiction & mind",
- "내가 저장한 목록 · 추천영상 양식": "My saved list · video recommendation form",
+ "내가 저장한 목록 · 추천영상": "My saved list · Recommended videos",
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
@@ -8661,7 +8662,7 @@ html[lang="en"] .ko-only{display:none}
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
       a.classList.remove('is-prep');
-      a.textContent = '🙋 추천영상 양식 열기 (구글 폼)';
+      a.textContent = '🙋 추천영상 보내기 (구글 폼)';
       a.removeAttribute('role');
       if (note) note.textContent = '새 창에서 열려요 · 먼저 보관함에 저장해도 돼요';
       if (alt) alt.hidden = false;
@@ -8671,8 +8672,8 @@ html[lang="en"] .ko-only{display:none}
       a.removeAttribute('target');
       a.setAttribute('rel', 'noopener');
       a.classList.add('is-prep');
-      a.textContent = '🙋 추천영상 양식 준비 중 · 먼저 내 보관함에 저장';
-      if (note) note.textContent = '추천영상 양식은 아직 준비 중이에요. 아래에서 복사해 전달하거나 내 보관함에 먼저 저장할 수 있어요.';
+      a.textContent = '🙋 추천영상 보내기 준비 중 · 먼저 내 보관함에 저장';
+      if (note) note.textContent = '추천영상 보내기는 아직 준비 중이에요. 아래에서 복사해 전달하거나 내 보관함에 먼저 저장할 수 있어요.';
       if (alt) alt.hidden = true;
     }
   }
