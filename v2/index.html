@@ -3398,13 +3398,10 @@ html[lang="en"] .ko-only{display:none}
 .afx-note .nconfirm .nacts{margin-top:9px}
 .afx-note .nconfirm .nact.warn{background:#E06A44;color:#fff}
 
-/* ============ 오늘의 명언 ============ */
+/* ============ 오늘의 응원 ============ */
 .afx-quote{padding:22px 20px 18px;background:linear-gradient(180deg,#FFFDF7,#FFF8EA);position:relative;overflow:hidden}
 .afx-quote .qmark{position:absolute;top:-6px;left:12px;font-family:var(--font-head);font-size:64px;line-height:1.1;color:rgba(240,162,46,.18);pointer-events:none}
 .afx-quote p{position:relative;font-size:19px;line-height:1.6;font-weight:700;letter-spacing:-.015em;color:#3D3426;word-break:keep-all}
-.afx-quote .qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
-.afx-quote .qa{font-size:12.5px;font-weight:700;color:#A08A5E}
-.afx-quote #quoteMeta{font-size:11.5px;font-weight:800;color:#B08A4A;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 10px}
 
 /* ============ 누적 금주 기록 ============ */
 .afx-slipstat{padding:18px 16px 16px;background:linear-gradient(180deg,#FFFFFF,#F7FCFB)}
@@ -4251,7 +4248,7 @@ html[lang="en"] .ko-only{display:none}
         </button>
         <button class="openbtn" type="button" data-toggle="#sec-quote" aria-expanded="false" aria-controls="sec-quote">
           <span class="bi c-amber" aria-hidden="true">💬</span>
-          <span class="bt"><em>오늘의 한 줄</em><b>오늘의 명언</b></span>
+          <span class="bt"><em>마음 다잡기</em><b>오늘의 응원</b></span>
           <span class="bc" aria-hidden="true">›</span>
         </button>
       </div>
@@ -4259,10 +4256,6 @@ html[lang="en"] .ko-only{display:none}
       <section class="block afx afx-quote" id="sec-quote" hidden>
         <span class="qmark" aria-hidden="true">“</span>
         <p id="quoteText">오늘 마시지 않은 것이 오늘의 성과다.</p>
-        <div class="qfoot">
-          <span class="qa" id="quoteAuthor">— 술뚝</span>
-          <span id="quoteMeta">D+1</span>
-        </div>
       </section>
 
       <section class="foldsec" id="sec-slip" hidden>
@@ -8141,6 +8134,8 @@ html[lang="en"] .ko-only{display:none}
  "몸의 변화": "Body change",
  "건강 기록": "Health log",
  "미리 알기": "Heads-up",
+ "오늘의 응원": "Daily Boost",
+ "마음 다잡기": "Stay grounded",
  "오늘의 명언": "Today's quote",
  "오늘 한 줄 남기기": "Leave a line today",
  "공감 · 소통": "Empathy · connect",
@@ -8525,8 +8520,8 @@ html[lang="en"] .ko-only{display:none}
     { n: '📞 한 줄 보내기', d: '누구에게든 “지금 술 땡긴다” 한 줄. 혼자 참는 게 제일 어려워요.' }
   ];
 
-  /* 오늘의 한 줄 — 금주·회복·자기절제·마음챙김 명언.
-     실존 인물의 말은 출처를 함께 적고, 출처가 분명치 않은 생활 격언은 '회복의 한 줄'·'금주 격언'으로 표기한다.
+  /* 오늘의 응원 — 금주·회복·자기절제·마음챙김 명언.
+     화면에는 문장만 보여준다. by 값은 원래 출처(인물·책)를 남겨 두는 참고용이다.
      contents.json에 "quotes"가 있으면 그 목록이 이 기본값을 대신한다. */
   var QUOTES = [
     { text: '모든 것은 남의 것이지만, 시간만은 우리의 것이다.', by: '세네카 · 루킬리우스에게 보낸 편지 1' },
@@ -9009,17 +9004,14 @@ html[lang="en"] .ko-only{display:none}
     var n = (isEn() && QUOTES_EN.length) ? QUOTES_EN.length : QUOTES.length;
     return ((serial % n) + n) % n;
   }
+  /* 오늘의 응원 — 명언 문장만 보여준다. 출처·일차(타임오너 Day N 등) 표기는 넣지 않는다.
+     원래 출처는 QUOTES·contents.json의 by 값으로만 남겨 둔다. */
   function renderQuote(day){
-    var q, meta;
+    var q;
     if (isEn() && QUOTES_EN.length){ q = quoteOf(QUOTES_EN[quoteIndexToday()]); }
     else q = quoteOf(QUOTES[quoteIndexToday()]);
-    meta = '오늘 · D+' + day;
-    if (isEn()) meta = 'Today · Day ' + day;
     quoteDayKey = 'date:' + kstTodayISO();
     $('#quoteText').textContent = q.text;
-    var au = $('#quoteAuthor');
-    if (au) au.textContent = q.by ? '— ' + q.by : '';
-    $('#quoteMeta').textContent = meta;
   }
   function quoteTick(){   // 창이 열린 채 자정을 넘겨도 문장이 바뀌게
     if (quoteDayKey !== 'date:' + kstTodayISO()) renderQuote(shownDay());
