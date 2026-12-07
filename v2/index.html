@@ -7,6 +7,9 @@
 <meta name="supported-color-schemes" content="light only">
 <meta name="theme-color" content="#EAF5FF">
 <title>술뚝 v2</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="canonical" href="https://sultuk-app.github.io/v2/">
 <meta name="description" content="술뚝 v2 — 술 대신 되찾은 시간. 매일의 금주 기록과 365일 동행.">
 <meta property="og:type" content="website">
@@ -385,9 +388,13 @@ section.block{margin-top:22px}
   background:var(--panel-solid);transition:transform .2s ease;
 }
 .toggle[aria-pressed="true"]{color:var(--amber-2);border-color:rgba(245,182,74,.4)}
+.toggle[aria-checked="true"]{color:var(--amber-2);border-color:rgba(245,182,74,.4)}
 .toggle[aria-pressed="true"]{color:var(--amber-deep)}
+.toggle[aria-checked="true"]{color:var(--amber-deep)}
 .toggle[aria-pressed="true"] i{background:var(--amber)}
+.toggle[aria-checked="true"] i{background:var(--amber)}
 .toggle[aria-pressed="true"] i::after{transform:translateX(10px)}
+.toggle[aria-checked="true"] i::after{transform:translateX(10px)}
 .sosidle{text-align:center;padding:22px 0 4px;position:relative;z-index:2}
 .sosh1{
   font-family:var(--font-head);font-size:34px;line-height:1.24;font-weight:400;letter-spacing:-.01em;
@@ -1065,7 +1072,9 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
 }
 .pushtoggle em{font-style:normal;font-family:var(--font-mono);font-size:8.5px}
 .pushtoggle[aria-pressed="true"]{border-color:rgba(245,182,74,.4);background:var(--amber-soft);color:var(--amber-2)}
+.pushtoggle[aria-checked="true"]{border-color:rgba(245,182,74,.4);background:var(--amber-soft);color:var(--amber-2)}
 .pushtoggle[aria-pressed="true"]{color:var(--amber-deep)}
+.pushtoggle[aria-checked="true"]{color:var(--amber-deep)}
 .pushprev{
   margin-top:9px;padding:9px 11px;border-radius:12px;
   background:linear-gradient(180deg,rgba(10,16,28,.55),rgba(10,16,28,.3));
@@ -1292,7 +1301,10 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
 /* ============ wide ============ */
 @media (min-width:680px){
   .app{max-width:760px;padding-left:24px;padding-right:24px}
-  .tabbar .tabinner{max-width:760px}
+  /* 하단 탭바는 넓은 화면에서도 폰 폭(520px)만큼만, 가운데 정렬 */
+  .tabbar{left:0;right:0;max-width:520px;margin:0 auto;border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;
+    box-shadow:0 -18px 40px -30px rgba(24,68,110,.45)}
+  .tabbar .tabinner{max-width:520px}
   .sheet{max-width:760px}
   .hero{min-height:340px;padding:20px 24px 0}
   .ledger{margin:0 -24px;padding:14px 24px 15px}
@@ -1515,8 +1527,11 @@ body{
 .hcondchips button.on{border-color:rgba(44,184,148,.55);background:var(--mint-soft)}
 .hcondchips button.on b{color:var(--mint-2)}
 .toggle[aria-pressed="true"]{color:var(--mint-2);border-color:rgba(44,184,148,.45)}
+.toggle[aria-checked="true"]{color:var(--mint-2);border-color:rgba(44,184,148,.45)}
 .toggle[aria-pressed="true"] i{background:var(--mint)}
+.toggle[aria-checked="true"] i{background:var(--mint)}
 .pushtoggle[aria-pressed="true"]{border-color:rgba(44,184,148,.45);background:var(--mint-soft);color:var(--mint-2)}
+.pushtoggle[aria-checked="true"]{border-color:rgba(44,184,148,.45);background:var(--mint-soft);color:var(--mint-2)}
 .hrow.on{border-color:rgba(44,184,148,.45);background:var(--mint-soft)}
 .aq.done{border-color:rgba(44,184,148,.42)}
 .tabbtn.on{color:var(--mint-2)}
@@ -3040,6 +3055,24 @@ html[lang="en"] .ko-only{display:none}
 .slipstat span{display:block;margin-top:4px;font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slipbar{position:relative;height:6px;border-radius:3px;background:rgba(30,41,59,.10);margin-top:11px;overflow:hidden}
 .slipbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),#6FD3B8);transition:width .55s cubic-bezier(.2,.9,.2,1)}
+/* 절주 모드에서만 나오는 평소량 → 목표량 비교 */
+.modtrack{position:relative;margin-top:12px;padding:11px 12px 10px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid rgba(44,184,148,.22)}
+.modtrack[hidden]{display:none}
+.modtrack .mtline{display:flex;align-items:center;gap:9px;min-width:0}
+.modtrack .mtb,.modtrack .mtt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.modtrack .mtb em,.modtrack .mtt em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#8C9AAB}
+.modtrack .mtb b,.modtrack .mtt b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.modtrack .mtb b{color:var(--ink-2)}
+.modtrack .mtt b{color:var(--mint-2)}
+.modtrack .mtarrow{flex:none;font-size:13px;font-weight:800;color:#9FB3C2;line-height:1}
+.modtrack .mtchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.modtrack .mtchip{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.modtrack .mtchip.cut{background:rgba(44,184,148,.14);color:var(--mint-2)}
+.modtrack .mtchip.now{background:rgba(30,41,59,.06);color:#5C6E82}
+.modtrack .mtchip.over{background:rgba(224,106,68,.14);color:#B4492C}
+.modtrack .mtgauge{position:relative;height:5px;border-radius:3px;background:rgba(30,41,59,.09);margin-top:9px;overflow:hidden}
+.modtrack .mtgauge i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),#6FD3B8);transition:width .5s cubic-bezier(.2,.9,.2,1)}
+.modtrack .mtgauge span{position:absolute;top:-2px;bottom:-2px;width:2px;border-radius:2px;background:rgba(10,122,97,.75)}
 .slipmsg{position:relative;margin-top:10px;font-size:11px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
 .slipmsg span{display:block;margin-top:4px;font-weight:400;font-size:10.5px;color:var(--muted);line-height:1.55}
 .slipmsg.warm{margin-top:11px;padding:10px 12px;border-radius:12px;background:rgba(240,162,46,.13);color:var(--amber-deep);font-weight:500}
@@ -3315,6 +3348,45 @@ html[lang="en"] .ko-only{display:none}
 .afx-health .amsg{min-height:0;font-size:13px;font-weight:700;color:#C05B3E;margin:2px 2px 10px}
 .afx-health .amsg.ok{color:var(--mint-2)}
 
+/* ---- 건강 기록: 접이식 추가 입력 (혈압 · 간수치) ---- */
+.afx-health .hmore{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:4px 0 0;
+  padding:13px 16px;border:0;border-radius:16px;background:#F4F8FB;
+  font-family:var(--font-body);text-align:left;-webkit-tap-highlight-color:transparent;
+  transition:background .16s ease;
+}
+.afx-health .hmore:active{background:#E9F1F8}
+.afx-health .hmore .k{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.afx-health .hmore .k > i{font-style:normal;font-size:17px;line-height:1.35;flex:none}
+.afx-health .hmore .k b{display:block;font-size:14.5px;font-weight:800;color:#41556B;letter-spacing:-.01em;line-height:1.35}
+.afx-health .hmore .sum{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#8C9AAB;letter-spacing:-.01em}
+.afx-health .hmore .sum:empty{display:none}
+.afx-health .hmore .cv{flex:none;font-size:12px;line-height:1;color:#8C9AAB;transition:transform .2s ease,color .2s ease}
+.afx-health .hmore[aria-expanded="true"]{background:#EAF3FB}
+.afx-health .hmore[aria-expanded="true"] .k b{color:var(--sky-2)}
+.afx-health .hmore[aria-expanded="true"] .cv{transform:rotate(180deg);color:var(--sky-2)}
+.afx-health .hmore-panel{
+  margin-top:9px;padding:15px 14px 4px;border-radius:18px;background:#F9FCFF;
+  box-shadow:inset 0 0 0 1.4px rgba(91,184,236,.26);
+}
+.afx-health .hmore-panel[hidden]{display:none}
+.afx-health .hfield2{margin-bottom:13px}
+.afx-health .hfield2 > span{display:block;margin:0 0 6px 2px;font-size:11.5px;font-weight:800;color:#8494A6;letter-spacing:-.01em}
+.afx-health .hfield2 .in{display:flex;align-items:center;gap:8px}
+.afx-health .hfield2 input{
+  flex:1 1 auto;min-width:0;height:48px;padding:0 12px;border:0;border-radius:13px;background:#fff;
+  box-shadow:inset 0 0 0 1.4px rgba(30,41,59,.10);
+  font-family:var(--font-head);font-size:21px;font-weight:400;color:var(--ink);
+  font-variant-numeric:tabular-nums;text-align:center;line-height:1;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+.afx-health .hfield2 input:focus{box-shadow:inset 0 0 0 1.8px rgba(91,184,236,.62);background:#F5FBFF}
+.afx-health .hfield2 input::placeholder{color:#B9C6D2;font-family:var(--font-body);font-size:15px;font-weight:700}
+.afx-health .hfield2 em{flex:none;font-size:11.5px;font-style:normal;font-weight:800;color:#8494A6}
+.afx-health .hfield2 .hbp{display:flex;align-items:center;gap:7px}
+.afx-health .hfield2 .hbp input{flex:1 1 0}
+.afx-health .hfield2 .hbp .sl{flex:none;font-size:17px;font-weight:700;color:#B9C6D2}
+
 /* ============ 금주 노트 ============ */
 .afx-note .afx-notetop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
 .afx-note .afx-notetop b{font-size:16px;font-weight:800;color:var(--ink)}
@@ -3555,6 +3627,14 @@ html[lang="en"] .ko-only{display:none}
 .afx-set .setrow .lb b{display:block;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
 .afx-set .setrow .lb span{display:block;font-size:11.5px;color:#8C9AAB;margin-top:1px}
 .afx-set .setrow.col{flex-direction:column;align-items:stretch;gap:11px;padding:16px 0}
+/* 절주 모드에서만 보이는 목표량 줄과 안내 */
+.afx-set .setrow.modrow[hidden],.afx-set .modnote[hidden]{display:none}
+.afx-set .setrow.modrow{background:#F6FFFB;margin:0 -16px;padding-left:16px;padding-right:16px;border-top:1px solid #E6F6EF}
+.afx-set .setrow.modrow .lb b{color:var(--mint-2)}
+.afx-set .setrow.modrow .stepper{background:#E4F8F1}
+.afx-set .modnote{margin:0 -16px;padding:12px 16px 14px;background:#F6FFFB;border-top:1px dashed #D8EFE5;
+  font-size:12px;font-weight:700;line-height:1.5;color:#5C7A72;letter-spacing:-.01em;word-break:keep-all}
+.afx-set .modnote b{color:var(--mint-2);font-weight:800}
 .afx-set .seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .afx-set .seg2 button{min-height:50px;border:0;border-radius:14px;background:#F1F5F9;font-family:var(--font-body);
   font-size:15.5px;font-weight:800;color:#5C6E82}
@@ -3600,7 +3680,9 @@ html[lang="en"] .ko-only{display:none}
 .afx-set .toggle i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(16,42,66,.25);transition:transform .18s ease;margin:0}
 .afx-set .toggle em{display:none}
 .afx-set .toggle[aria-pressed="true"]{background:var(--mint)}
+.afx-set .toggle[aria-checked="true"]{background:var(--mint)}
 .afx-set .toggle[aria-pressed="true"] i{transform:translateX(20px)}
+.afx-set .toggle[aria-checked="true"] i{transform:translateX(20px)}
 .afx-set .pushtimes{gap:7px;padding:0 0 14px}
 .afx-set .pushdate{min-height:46px;padding:0 12px;border-radius:13px;background:#F4F8FB;border:0;gap:6px;flex:1}
 .afx-set .pushdate span{font-size:11.5px;color:#8C9AAB;font-weight:700}
@@ -3609,6 +3691,7 @@ html[lang="en"] .ko-only{display:none}
 .afx-set .pushtoggle{min-height:46px;padding:0 13px;border:0;border-radius:13px;background:#F4F8FB;font-size:12.5px;font-weight:800;color:#8C9AAB}
 .afx-set .pushtoggle em{font-size:11px;margin-left:4px}
 .afx-set .pushtoggle[aria-pressed="true"]{background:#FFF3DC;color:#8A4008}
+.afx-set .pushtoggle[aria-checked="true"]{background:#FFF3DC;color:#8A4008}
 .afx-set .done{margin-top:16px}
 .afx-sheetclose{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:16px;background:#F1F5F9;
   font-family:var(--font-body);font-size:16.5px;font-weight:800;color:#41556B}
@@ -3901,6 +3984,7 @@ html[lang="en"] .ko-only{display:none}
 .afx-set .hiddentime{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 .afx-set .pushtoggle{grid-column:1 / -1;min-height:46px;border:0;border-radius:14px;background:#F4F8FB;font-size:13.5px;font-weight:800;color:#8C9AAB}
 .afx-set .pushtoggle[aria-pressed="true"]{background:#FFF3DC;color:#8A4008}
+.afx-set .pushtoggle[aria-checked="true"]{background:#FFF3DC;color:#8A4008}
 .afx-set .datasec{border-top:0}
 
 /* 위저드 타일: 글자만 있는 칩도 타일처럼 */
@@ -4277,6 +4361,18 @@ html[lang="en"] .ko-only{display:none}
             </div>
           </div>
           <div class="slipbar" aria-hidden="true"><i id="rate30Bar" style="width:100%"></i></div>
+          <div class="modtrack" id="modTrack" hidden>
+            <div class="mtline">
+              <span class="mtb"><em id="modBaseK">평소</em><b id="modBaseV">주 4회</b></span>
+              <span class="mtarrow" aria-hidden="true">→</span>
+              <span class="mtt"><em id="modTargetK">목표</em><b id="modTargetV">주 2회</b></span>
+            </div>
+            <div class="mtchips">
+              <span class="mtchip cut" id="modCutChip">이번 주 2회 줄임</span>
+              <span class="mtchip now" id="modNowChip">현재 1회</span>
+            </div>
+            <div class="mtgauge" aria-hidden="true"><i id="modGaugeNow"></i><span id="modGaugeMark"></span></div>
+          </div>
           <p class="slipmsg" id="slipMsg">오늘 한 번 더 도장 찍을까요?</p>
           <div class="slipacts">
             <button type="button" class="afx-btn amber" id="slipOpen">오늘 술 마셨다면 · 기록하기</button>
@@ -4312,6 +4408,29 @@ html[lang="en"] .ko-only{display:none}
             <button type="button" id="hSleepMinus" aria-label="수면 30분 줄이기">−</button>
             <span class="v" id="hSleepBox" role="button" tabindex="0" aria-label="수면 직접 입력"><b id="hSleepVal" class="empty">—</b><i>시간</i></span>
             <button type="button" id="hSleepPlus" aria-label="수면 30분 늘리기">+</button>
+          </div>
+        </div>
+
+        <button type="button" class="hmore" id="hMoreBtn" aria-expanded="false" aria-controls="hMorePanel">
+          <span class="k"><i aria-hidden="true">🩺</i><span><b>혈압 · 간수치 추가 입력</b><span class="sum" id="hMoreSum"></span></span></span>
+          <span class="cv" aria-hidden="true">▾</span>
+        </button>
+        <div class="hmore-panel" id="hMorePanel" hidden>
+          <div class="hfield2">
+            <span>혈압 · 수축기 / 이완기</span>
+            <div class="hbp">
+              <input type="number" id="hSys" inputmode="numeric" min="0" max="300" step="1" placeholder="120" aria-label="수축기 혈압">
+              <span class="sl" aria-hidden="true">/</span>
+              <input type="number" id="hDia" inputmode="numeric" min="0" max="200" step="1" placeholder="80" aria-label="이완기 혈압">
+              <em>mmHg</em>
+            </div>
+          </div>
+          <div class="hfield2">
+            <span>간수치 · γ-GTP</span>
+            <div class="in">
+              <input type="number" id="hGtp" inputmode="numeric" min="0" max="2000" step="1" placeholder="45" aria-label="간수치 감마지티피">
+              <em>U/L</em>
+            </div>
           </div>
         </div>
 
@@ -5718,14 +5837,23 @@ html[lang="en"] .ko-only{display:none}
     </div>
 
     <div class="setcard">
-      <div class="setrow">
-        <span class="lb"><span class="ic" aria-hidden="true">🍶</span><span><b>주 1회 술자리</b><span>되찾은 시간 계산에 사용</span></span></span>
+      <div class="setrow" id="wkRow">
+        <span class="lb"><span class="ic" aria-hidden="true">🍶</span><span><b id="wkLabel">주 4회 술자리</b><span id="wkSub">되찾은 시간 계산에 사용</span></span></span>
         <div class="stepper">
           <button id="wkMinus" type="button" aria-label="줄이기">−</button>
           <b id="wkVal">4</b><em>회</em>
           <button id="wkPlus" type="button" aria-label="늘리기">+</button>
         </div>
       </div>
+      <div class="setrow modrow" id="wkTargetRow" hidden>
+        <span class="lb"><span class="ic" aria-hidden="true">🎯</span><span><b id="wkTargetLabel">목표 주 2회 술자리</b><span>목표량 (Target)</span></span></span>
+        <div class="stepper">
+          <button id="wkTMinus" type="button" aria-label="목표 줄이기">−</button>
+          <b id="wkTVal">2</b><em>회</em>
+          <button id="wkTPlus" type="button" aria-label="목표 늘리기">+</button>
+        </div>
+      </div>
+      <p class="modnote" id="modBaselineNote" hidden></p>
       <div class="setrow">
         <span class="lb"><span class="ic" aria-hidden="true">💸</span><span><b>회당 술값</b><span>아낀 술값 계산에 사용</span></span></span>
         <div class="moneyrow">
@@ -6318,7 +6446,7 @@ html[lang="en"] .ko-only{display:none}
     return Math.round(n * 100) / 100;
   }
   function readHealth(store, iso){
-    var empty = { sleep: null, weight: null, sys: null, dia: null, cond: 0, memo: '', ts: 0 };
+    var empty = { sleep: null, weight: null, sys: null, dia: null, gtp: null, cond: 0, memo: '', ts: 0 };
     var raw = store.get(HEALTH_PREFIX + iso, '');
     if (!raw) return empty;
     try {
@@ -6329,6 +6457,7 @@ html[lang="en"] .ko-only{display:none}
         weight: healthNum(o.weight, 0, 300),
         sys: healthNum(o.sys, 0, 300),
         dia: healthNum(o.dia, 0, 200),
+        gtp: healthNum(o.gtp, 0, 2000),
         cond: Math.max(0, Math.min(5, Math.round(Number(o.cond) || 0))),
         memo: typeof o.memo === 'string' ? o.memo.slice(0, 120) : '',
         ts: Number(o.ts) || 0
@@ -6339,7 +6468,7 @@ html[lang="en"] .ko-only{display:none}
   }
   function healthEmpty(rec){
     return !rec || (rec.sleep === null && rec.weight === null && rec.sys === null &&
-      rec.dia === null && !(rec.cond > 0) && !rec.memo);
+      rec.dia === null && rec.gtp === null && !(rec.cond > 0) && !rec.memo);
   }
   function writeHealth(store, iso, rec){
     var o = { ts: Number(rec && rec.ts) || Date.now() };
@@ -6351,6 +6480,8 @@ html[lang="en"] .ko-only{display:none}
     if (sys !== null) o.sys = sys;
     var dia = healthNum(rec && rec.dia, 0, 200);
     if (dia !== null) o.dia = dia;
+    var gtp = healthNum(rec && rec.gtp, 0, 2000);
+    if (gtp !== null) o.gtp = gtp;
     var c = Math.max(0, Math.min(5, Math.round(Number(rec && rec.cond) || 0)));
     if (c) o.cond = c;
     var m = String((rec && rec.memo) || '').trim().slice(0, 60);
@@ -6973,6 +7104,8 @@ html[lang="en"] .ko-only{display:none}
 (function(root){
   'use strict';
   var KEY = 'to.lang';
+  /* v2는 자기 저장소(sultuk.v2.*)를 쓴다. 예전 to.lang이 있으면 그 값을 이어받는다. */
+  var NS_KEY = 'sultuk.v2.to.lang';
   var DICT = {
  "술뚝": "SULTUK",
  "술 대신 되찾은 시간": "Reclaim Your Time, Alcohol-Free",
@@ -8159,9 +8292,67 @@ html[lang="en"] .ko-only{display:none}
  "정신건강의학과 전문의": "Psychiatrists",
  "중독·마음 치료": "Addiction & mind",
  "내가 저장한 목록 · 추천영상": "My saved list · Recommended videos",
+ "혈압 · 간수치 추가 입력": "Blood pressure · γ-GTP (optional)",
+ "혈압 · 수축기 / 이완기": "Blood pressure · systolic / diastolic",
+ "간수치 · γ-GTP": "Liver value · γ-GTP",
+ "수축기 혈압": "Systolic",
+ "이완기 혈압": "Diastolic",
+ "간수치 감마지티피": "γ-GTP",
+ "숫자를 다시 확인해 주세요. 범위를 벗어난 값은 저장할 수 없어요.": "Check the numbers — values outside the range cannot be saved.",
+ "혈압은 수축기와 이완기를 함께 적어 주세요.": "Enter both systolic and diastolic for blood pressure.",
+ "평소": "Usual",
+ "목표": "Goal",
+ "평소량 (Baseline)": "Baseline",
+ "📷 사진": "📷 Photo",
+ "🎬 내 기록 한 편": "🎬 One episode of my story",
+ "노트 한 줄이나 몸무게 하나면 시작": "One note line or one weight is enough to start",
+ "상황만 반영 · 자가진단하면 위험 단계까지": "From your situation only · the self-check also shows your risk level",
+ "📷 사진 바꾸기": "📷 Change photo",
+ "📷 사진 첨부": "📷 Add photo",
+ "목표량 (Target)": "Target",
+ "되찾은 시간 계산에 사용": "Used for the time and money maths",
+ "평소와 같게 유지": "Same as usual",
+ "JSON 하나로 · 폰을 바꾸기 전에": "One JSON file · before you change phones",
+ "내 기록 백업 (JSON)": "Back up my records (JSON)",
+ "아침 8시": "8 AM",
+ "오늘의 다짐 · 몸무게": "Today's vow · weight",
+ "저녁 알림": "Evening reminder",
+ "10분 SOS 버티기 제안": "A 10-minute SOS hold",
+ "밤 10시 30분": "10:30 PM",
+ "오늘 도장 챙기기": "Stamp today",
+ "배지 달성 축하": "Badge celebration",
+ "3 · 7 · 14 · 30 · 100 · 365일": "3 · 7 · 14 · 30 · 100 · 365 days",
+ "아침 8시 알림": "8 AM reminder",
+ "밤 10시 30분 알림": "10:30 PM reminder",
+ "배지 달성 축하 알림": "Badge celebration reminder",
+ "금·토 강조": "Fri · Sat highlight",
+ "앱 안 리워드": "In-app rewards",
+ "· 현금 교환 없음": "· no cash exchange",
+ "포인트로 여는 것들": "What points unlock",
+ "골드 테두리": "Gold border",
+ "세이지 그린": "Sage green",
+ "네이비 + 포일": "Navy + foil",
+ "내 해금함": "My unlocked",
+ "1월 1일~30일 · 30일 채우면": "Jan 1–30 · finish 30 days for",
+ "인증서": "a certificate",
+ "30일 완주 미리보기": "30-day preview",
+ "체험용 미리보기로 확인": "Check with the 30-day preview",
+ "상담은 무료, 비밀은 지켜져요": "Free and confidential",
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
+    [/^평소 주 (\d+)회$/, 'Usual $1/week'],
+    [/^목표 주 (\d+)회$/, 'Goal $1/week'],
+    [/^평소 주 (\d+)회 술자리$/, 'Usual $1 nights a week'],
+    [/^목표 주 (\d+)회 술자리$/, 'Goal $1 nights a week'],
+    [/^주 (\d+)회$/, '$1/week'],
+    [/^이번 주 (\d+)회 줄임$/, '$1 fewer this week'],
+    [/^현재 (\d+)회$/, '$1 now'],
+    [/^이번 주 계획 · 평소 주 (\d+)회에서 (\d+)회 줄여 주 (\d+)회만$/, 'This week · from $1 down by $2 to $3'],
+    [/^이번 주 계획 · 평소와 같은 주 (\d+)회$/, 'This week · same as usual, $1'],
+    [/^혈압 (\d+)\/(\d+) · γ-GTP ([\d.]+)$/, 'BP $1/$2 · γ-GTP $3'],
+    [/^혈압 (\d+)\/(\d+)$/, 'BP $1/$2'],
+    [/^주 (\d+)회 술자리$/, 'Drinking $1 nights a week'],
     [/^(\d{4}\.\d{2}\.\d{2}) 시작$/, 'Started $1'],
     [/^주 (\d+)회 · 회당 ([\d,]+)원 기준$/, '$1 nights a week · ₩$2 a night'],
     [/^건너뛴 (\d+)번$/, '$1 skipped'],
@@ -8278,10 +8469,14 @@ html[lang="en"] .ko-only{display:none}
     }
   })();
   function getLang(){
-    try { return root.localStorage.getItem(KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; }
+    try {
+      var v = root.localStorage.getItem(NS_KEY);
+      if (v === 'en' || v === 'ko') return v;
+      return root.localStorage.getItem(KEY) === 'en' ? 'en' : 'ko';
+    } catch (e) { return 'ko'; }
   }
   function setLang(v){
-    try { root.localStorage.setItem(KEY, v === 'en' ? 'en' : 'ko'); } catch (e) {}
+    try { root.localStorage.setItem(NS_KEY, v === 'en' ? 'en' : 'ko'); } catch (e) {}
   }
   function tr(ko){
     var s = norm(ko);
@@ -8314,8 +8509,75 @@ html[lang="en"] .ko-only{display:none}
 (function(){
   'use strict';
   var L = window.TOLogic;
-  var LS = window.localStorage, SS = window.sessionStorage;
+  var SS = window.sessionStorage;
+
+  /* ---------- v2 저장소 네임스페이스 (sultuk.v2.*) ----------
+     v1(`/`)과 v2(`/v2/`)는 같은 origin이라 to.* 키를 같이 썼다. 그래서 v1의
+     테스트 플래그(to.ny2027.preview, to.sos.test …)가 v2로 새어 들어왔다.
+     이제 v2는 자기 앞자리(sultuk.v2.)를 붙여 따로 저장하고,
+     실제 기록만 처음 한 번 안전하게 옮겨 온다. */
+  var RAW_LS = window.localStorage;
+  var LS_NS = 'sultuk.v2.';
+  var LS_MIGRATED = 'migrated';
+  function lsKey(k){
+    k = String(k == null ? '' : k);
+    return (k.indexOf('to.') === 0 || k.indexOf('timeowner_') === 0) ? LS_NS + k : k;
+  }
+  var LS = {
+    get length(){ try { return RAW_LS.length; } catch (e) { return 0; } },
+    key: function(i){
+      try {
+        var k = RAW_LS.key(i);
+        if (k === null || k === undefined) return null;
+        if (k.indexOf(LS_NS + 'to.') === 0 || k.indexOf(LS_NS + 'timeowner_') === 0) return k.slice(LS_NS.length);
+        return null;
+      } catch (e) { return null; }
+    },
+    getItem: function(k){ try { return RAW_LS.getItem(lsKey(k)); } catch (e) { return null; } },
+    setItem: function(k, v){ try { RAW_LS.setItem(lsKey(k), String(v)); } catch (e) {} },
+    removeItem: function(k){ try { RAW_LS.removeItem(lsKey(k)); } catch (e) {} }
+  };
   var store = L.makeStore(LS);
+
+  /* 옮겨 올 키: 실제 기록만. *.test / *.preview 같은 시험용 플래그는 버린다. */
+  var NS_SCALAR = ['to.startDate', 'to.weeklyDrinks', 'to.weeklyTarget', 'to.costPerDrink', 'to.hoursPerDrink', 'to.goalMode',
+    'to.points', 'to.cardTheme', 'to.cardSticker', 'to.story.order', 'to.consult.last', 'to.tab',
+    'to.sos.last', 'to.sos.total', 'to.sos.running', 'to.ny2027.reservedAt', 'to.ny2027.goods'];
+  var NS_PREFIX = ['to.checkin.', 'to.note.', 'to.health.', 'to.slip.', 'to.audit.', 'to.pact.',
+    'to.earn.', 'to.redeemed.', 'to.community.', 'to.push.', 'to.sos.day.', 'to.consult.chat.', 'to.ny2027.reserved'];
+  function nsAllowed(k){
+    if (!k) return false;
+    if (NS_SCALAR.indexOf(k) >= 0) return true;
+    for (var i = 0; i < NS_PREFIX.length; i++){
+      if (k.indexOf(NS_PREFIX[i]) === 0) return true;
+    }
+    return false;
+  }
+  function nsMigrateOnce(){
+    if (NS_SCALAR.length === 0) return 0;
+    try {
+      if (RAW_LS.getItem(LS_NS + LS_MIGRATED) === '1') return 0;
+      var keys = [], i;
+      for (i = 0; i < RAW_LS.length; i++){
+        var k = RAW_LS.key(i);
+        if (k && k.indexOf('to.') === 0) keys.push(k);
+      }
+      var moved = 0;
+      for (i = 0; i < keys.length; i++){
+        if (!nsAllowed(keys[i])) continue;
+        var v = RAW_LS.getItem(keys[i]);
+        if (v === null || v === undefined) continue;
+        var dst = LS_NS + keys[i];
+        if (RAW_LS.getItem(dst) !== null) continue;
+        try { RAW_LS.setItem(dst, v); moved++; } catch (e) {}
+      }
+      RAW_LS.setItem(LS_NS + LS_MIGRATED, '1');
+      if (moved) RAW_LS.setItem(LS_NS + 'migrated.count', String(moved));
+      return moved;
+    } catch (e) { return 0; }
+  }
+  try { nsMigrateOnce(); } catch (e) {}
+
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -8435,6 +8697,7 @@ html[lang="en"] .ko-only{display:none}
       renderSos();
       renderRoad();
       renderPoints();
+      paintGoalRows();
       paintPush();
       renderAuditPast();
       if (auditAnswers && auditAnswers.length) auditPaint();
@@ -8500,6 +8763,7 @@ html[lang="en"] .ko-only{display:none}
   var K = {
     start: 'to.startDate',
     weekly: 'to.weeklyDrinks',
+    target: 'to.weeklyTarget',
     cost: 'to.costPerDrink',
     hours: 'to.hoursPerDrink',
     test: 'to.sos.test',
@@ -8887,6 +9151,7 @@ html[lang="en"] .ko-only{display:none}
   var state = {
     start: store.get(K.start, ''),
     weekly: L.num(store.get(K.weekly, '4'), 4),
+    target: store.get(K.target, '') === '' ? -1 : L.num(store.get(K.target, ''), -1),
     cost: L.num(store.get(K.cost, '25000'), 25000),
     hours: L.num(store.get(K.hours, '3'), 3),
     goal: L.goalMode(store),
@@ -8897,6 +9162,7 @@ html[lang="en"] .ko-only{display:none}
     store.set(K.start, state.start);
   }
   if (!(state.weekly >= 1)) state.weekly = 4;
+  if (!(state.target >= 0)) state.target = Math.max(0, state.weekly - 1);
   if (!(state.cost >= 0)) state.cost = 25000;
   if (!(state.hours >= 1)) state.hours = 3;
 
@@ -9128,6 +9394,34 @@ html[lang="en"] .ko-only{display:none}
     }
     var bar = $('#rate30Bar');
     if (bar) bar.style.width = (hasAny ? rate.pct : 0) + '%';
+
+    /* 절주 모드에서만: 평소 주 X회 → 목표 주 Y회 (이번 주 Z회 줄임 / 현재 N회) */
+    var mt = $('#modTrack');
+    if (mt){
+      if (mode !== 'moderate'){
+        mt.hidden = true;
+      } else {
+        var baseW = Math.max(1, Number(state.weekly) || 1);
+        var tgtW = Math.max(0, Math.min(14, Number(state.target) || 0));
+        var cutW = Math.max(0, baseW - tgtW);
+        var nowW = L.weekDrinks(store, today);
+        mt.hidden = false;
+        var set = function(sel, text){ var e = $(sel); if (e) e.textContent = text; };
+        set('#modBaseK', tx('평소', 'Usual'));
+        set('#modTargetK', tx('목표', 'Goal'));
+        set('#modBaseV', tx('주 ' + baseW + '회', baseW + '/week'));
+        set('#modTargetV', tx('주 ' + tgtW + '회', tgtW + '/week'));
+        set('#modCutChip', cutW > 0
+          ? tx('이번 주 ' + cutW + '회 줄임', cutW + ' fewer this week')
+          : tx('평소와 같게 유지', 'Same as usual'));
+        set('#modNowChip', tx('현재 ' + nowW + '회', nowW + ' now'));
+        var nowChip = $('#modNowChip');
+        if (nowChip) nowChip.classList.toggle('over', nowW > tgtW);
+        var g = $('#modGaugeNow'), mk = $('#modGaugeMark');
+        if (g) g.style.width = Math.max(0, Math.min(100, Math.round(nowW / baseW * 100))) + '%';
+        if (mk) mk.style.left = Math.max(0, Math.min(100, Math.round(tgtW / baseW * 100))) + '%';
+      }
+    }
 
     var openBtn = $('#slipOpen'), undoBtn = $('#slipUndo');
     if (openBtn){
@@ -10543,6 +10837,7 @@ html[lang="en"] .ko-only{display:none}
   var healthDate = L.todayISO();
   var healthCond = 0;
   var healthW = null, healthS = null, healthDeltaNote = '';
+  var healthSys = null, healthDia = null, healthGtp = null;
 
   function numTxt(v){
     var n = Math.round((Number(v) || 0) * 10) / 10;
@@ -10573,6 +10868,35 @@ html[lang="en"] .ko-only{display:none}
     paintHealthAria();
   }
   function decTxt(v){ return (Math.round((Number(v) || 0) * 10) / 10).toFixed(1); }
+  /* ---------- 추가 입력(혈압 · γ-GTP) 접이기 ---------- */
+  function paintHealthExtra(){
+    var sum = $('#hMoreSum'), en = isEn(), parts = [];
+    if (healthSys !== null && healthDia !== null) parts.push((en ? 'BP ' : '혈압 ') + numTxt(healthSys) + '/' + numTxt(healthDia));
+    if (healthGtp !== null) parts.push('γ-GTP ' + numTxt(healthGtp));
+    if (sum) sum.textContent = parts.join(' · ');
+  }
+  function setMoreOpen(open){
+    var b = $('#hMoreBtn'), p = $('#hMorePanel');
+    if (!b || !p) return;
+    p.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function moreOpen(){ var b = $('#hMoreBtn'); return !!b && b.getAttribute('aria-expanded') === 'true'; }
+  function fillExtraInputs(rec){
+    var s = $('#hSys'), d = $('#hDia'), g = $('#hGtp');
+    if (s) s.value = (rec && rec.sys !== null && rec.sys !== undefined) ? numTxt(rec.sys) : '';
+    if (d) d.value = (rec && rec.dia !== null && rec.dia !== undefined) ? numTxt(rec.dia) : '';
+    if (g) g.value = (rec && rec.gtp !== null && rec.gtp !== undefined) ? numTxt(rec.gtp) : '';
+  }
+  function readHField(sel, min, max){
+    var el = $(sel);
+    if (!el) return { empty: true, bad: false, v: null };
+    var raw = String(el.value || '').trim().replace(',', '.');
+    if (!raw) return { empty: true, bad: false, v: null };
+    var n = Number(raw);
+    if (!isFinite(n) || n < min || n > max) return { empty: false, bad: true, v: null };
+    return { empty: false, bad: false, v: Math.round(n) };
+  }
   function paintHealthAria(){
     var wb = $('#hWeightBox'), sb = $('#hSleepBox');
     if (wb) wb.setAttribute('aria-label', healthW === null
@@ -10603,6 +10927,10 @@ html[lang="en"] .ko-only{display:none}
       }
     }
     healthCond = rec.cond || 0;
+    healthSys = rec.sys; healthDia = rec.dia; healthGtp = rec.gtp;
+    fillExtraInputs(rec);
+    setMoreOpen(healthSys !== null || healthDia !== null || healthGtp !== null);
+    paintHealthExtra();
     healthDeltaNote = '';
     paintHealthVals();
     paintCond();
@@ -10687,7 +11015,18 @@ html[lang="en"] .ko-only{display:none}
   });
   function saveHealth(){
     if (healthEdit) commitHealthEdit(true);
-    if (healthW === null && healthS === null && !healthCond){
+    var sysF = readHField('#hSys', 0, 300), diaF = readHField('#hDia', 0, 200), gtpF = readHField('#hGtp', 0, 2000);
+    if (sysF.bad || diaF.bad || gtpF.bad){
+      setMoreOpen(true);
+      setHealthMsg(tx('숫자를 다시 확인해 주세요. 범위를 벗어난 값은 저장할 수 없어요.', 'Check the numbers — values outside the range cannot be saved.'), false);
+      return;
+    }
+    if (sysF.empty !== diaF.empty){
+      setMoreOpen(true);
+      setHealthMsg(tx('혈압은 수축기와 이완기를 함께 적어 주세요.', 'Enter both systolic and diastolic for blood pressure.'), false);
+      return;
+    }
+    if (healthW === null && healthS === null && !healthCond && sysF.empty && gtpF.empty){
       setHealthMsg(tx('컨디션을 고르거나 몸무게·수면을 +/−로 맞춰 주세요.', 'Pick a condition, or adjust weight and sleep with +/−.'), false);
       return;
     }
@@ -10707,10 +11046,16 @@ html[lang="en"] .ko-only{display:none}
     }
     healthDeltaNote = note;
     var now = L.readHealth(store, healthDate);
+    healthSys = sysF.empty ? null : sysF.v;
+    healthDia = diaF.empty ? null : diaF.v;
+    healthGtp = gtpF.empty ? null : gtpF.v;
     L.writeHealth(store, healthDate, {
-      weight: healthW, sleep: healthS, sys: now.sys, dia: now.dia,
+      weight: healthW, sleep: healthS,
+      sys: healthSys, dia: healthDia, gtp: healthGtp,
       cond: healthCond, memo: now.memo, ts: Date.now()
     });
+    fillExtraInputs(L.readHealth(store, healthDate));
+    paintHealthExtra();
     renderHealth();
     storyRefreshEntry();
     setHealthMsg(tx('오늘 기록을 저장했어요', 'Saved today\u2019s log'), true);
@@ -10724,6 +11069,8 @@ html[lang="en"] .ko-only{display:none}
     var d = keys[0], r = L.readHealth(store, d), en = isEn(), parts = [];
     if (r.weight !== null) parts.push(numTxt(r.weight) + 'kg');
     if (r.sleep !== null) parts.push((en ? 'Sleep ' : '수면 ') + numTxt(r.sleep) + (en ? 'h' : '시간'));
+    if (r.sys !== null && r.dia !== null) parts.push((en ? 'BP ' : '혈압 ') + numTxt(r.sys) + '/' + numTxt(r.dia));
+    if (r.gtp !== null) parts.push('γ-GTP ' + numTxt(r.gtp));
     if (r.cond) parts.push((en ? 'Condition ' : '컨디션 ') + r.cond);
     if (!parts.length){ el.hidden = true; el.innerHTML = ''; return; }
     var when = d === L.todayISO() ? (en ? 'Today' : '오늘') : md(d);
@@ -10748,6 +11095,18 @@ html[lang="en"] .ko-only{display:none}
     try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   });
   $('#healthSave').addEventListener('click', saveHealth);
+  var hMoreBtn = $('#hMoreBtn');
+  if (hMoreBtn) hMoreBtn.addEventListener('click', function(){
+    setMoreOpen(!moreOpen());
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  });
+  ['#hSys', '#hDia', '#hGtp'].forEach(function(sel){
+    var el = $(sel);
+    if (!el) return;
+    el.addEventListener('input', function(){
+      if ($('#healthMsg').classList.contains('ok')) setHealthMsg('', false);
+    });
+  });
   [['#hWeightMinus', 'w', -1], ['#hWeightPlus', 'w', 1], ['#hSleepMinus', 's', -1], ['#hSleepPlus', 's', 1]].forEach(function(t){
     var el = $(t[0]);
     if (el) el.addEventListener('click', function(){ stepHealth(t[1], t[2]); });
@@ -10773,10 +11132,22 @@ html[lang="en"] .ko-only{display:none}
     if (isEn()) return hh + ':' + m + (h < 12 ? ' am' : ' pm');
     return (h < 12 ? '오전' : '오후') + ' ' + hh + ':' + m;
   }
+  /* 알림 토글: 스위치 역할 + 이름(aria-label)을 붙인다 */
+  var PUSH_LABEL = {
+    morning: ['아침 8시 알림', '8 AM reminder'],
+    evening: ['저녁 알림', 'Evening reminder'],
+    night: ['밤 10시 30분 알림', '10:30 PM reminder'],
+    milestone: ['배지 달성 축하 알림', 'Badge celebration reminder'],
+    friSat: ['금·토 강조', 'Fri·Sat highlight']
+  };
   function paintPush(){
     $$('[data-push]').forEach(function(b){
       var k = b.getAttribute('data-push'), on = pushOn(k);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('role', 'switch');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.removeAttribute('aria-pressed');
+      var lbl = PUSH_LABEL[k];
+      b.setAttribute('aria-label', lbl ? tx(lbl[0], lbl[1]) : k);
       var em = b.querySelector('em');
       if (em) em.textContent = on ? 'ON' : 'OFF';
     });
@@ -11157,12 +11528,48 @@ html[lang="en"] .ko-only{display:none}
 
   /* ---------- settings sheet ---------- */
   var wrap = $('#sheetWrap');
+  function paintWeeklyLabel(){
+    var el = $('#wkLabel'), sub = $('#wkSub'), mod = state.goal === 'moderate';
+    if (el){
+      var n = Number(state.weekly) || 1;
+      el.textContent = mod
+        ? tx('평소 주 ' + n + '회', 'Usual ' + n + '/week')
+        : tx('주 ' + n + '회 술자리', n + (n === 1 ? ' night out a week' : ' nights a week'));
+      el.setAttribute('data-n', String(n));
+    }
+    if (sub) sub.textContent = mod
+      ? tx('평소량 (Baseline)', 'Baseline')
+      : tx('되찾은 시간 계산에 사용', 'Used for the time and money maths');
+  }
+  function paintGoalRows(){
+    var mod = state.goal === 'moderate';
+    var rowT = $('#wkTargetRow'), note = $('#modBaselineNote');
+    if (rowT) rowT.hidden = !mod;
+    if (note){
+      note.hidden = !mod;
+      if (mod){
+        var b = Number(state.weekly) || 0, t = Number(state.target) || 0, cut = Math.max(0, b - t);
+        note.innerHTML = cut > 0
+          ? esc(tx('이번 주 계획 · 평소 주 ' + b + '회에서 ' + cut + '회 줄여 주 ' + t + '회만',
+               'This week · from ' + b + ' down by ' + cut + ' to ' + t))
+          : esc(tx('이번 주 계획 · 평소와 같은 주 ' + b + '회',
+               'This week · same as usual, ' + b));
+      }
+    }
+    var tl = $('#wkTargetLabel'), tv = $('#wkTVal');
+    if (tv) tv.textContent = state.target;
+    if (tl) tl.textContent = tx('목표 주 ' + state.target + '회',
+      'Goal ' + state.target + '/week');
+    paintWeeklyLabel();
+  }
   function openSheet(){
     $('#inStart').value = state.start;
     $('#inStart').max = L.todayISO();
     var sl = $('#inStartLabel');
     if (sl) sl.textContent = L.dotDate(state.start);
     $('#wkVal').textContent = state.weekly;
+    state.goal = L.goalMode(store);
+    paintGoalRows();
     $('#inCost').value = state.cost;
     $$('#segHours button').forEach(function(b){
       b.classList.toggle('on', Number(b.getAttribute('data-h')) === state.hours);
@@ -11185,6 +11592,7 @@ html[lang="en"] .ko-only{display:none}
   function setGoal(mode){
     state.goal = mode === 'moderate' ? 'moderate' : 'abstain';
     store.set(L.GOAL_KEY, state.goal);
+    paintGoalRows();
     $$('#segGoal button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-goal') === state.goal);
     });
@@ -11220,9 +11628,21 @@ html[lang="en"] .ko-only{display:none}
   function setWeekly(n){
     state.weekly = Math.max(1, Math.min(14, n));
     store.set(K.weekly, state.weekly);
+    if (state.target > state.weekly) state.target = state.weekly;
     $('#wkVal').textContent = state.weekly;
+    paintGoalRows();
     renderHero();
+    renderSlip();
   }
+  function setTargetWeekly(n){
+    state.target = Math.max(0, Math.min(14, n));
+    store.set(K.target, state.target);
+    paintGoalRows();
+    renderSlip();
+  }
+  var wkTMinus = $('#wkTMinus'), wkTPlus = $('#wkTPlus');
+  if (wkTMinus) wkTMinus.addEventListener('click', function(){ setTargetWeekly(state.target - 1); });
+  if (wkTPlus) wkTPlus.addEventListener('click', function(){ setTargetWeekly(state.target + 1); });
   $('#wkMinus').addEventListener('click', function(){ setWeekly(state.weekly - 1); });
   $('#wkPlus').addEventListener('click', function(){ setWeekly(state.weekly + 1); });
   $('#inCost').addEventListener('change', function(){
@@ -11738,9 +12158,18 @@ html[lang="en"] .ko-only{display:none}
     var vl = $('#ptVouchers');
     if (vl){
       var rows = '', total = 0;
+      /* 칭호 배지는 1단계라도 해금하면 바로 함에 들어간다 (이전에는 3단계 완료 때만 보였음) */
+      var tLvNow = titleLevel(), tRec = ptReadRed('title');
+      for (var ti = 0; ti < tLvNow && ti < TITLES.length; ti++){
+        var tt = TITLES[ti];
+        total += 1;
+        rows += '<div class="ptv"><span class="code">' + (tt.ico || '🏅') + '</span>' +
+          '<span>' + esc(isEn() ? tt.en : tt.ko) + '</span>' +
+          '<span class="dt">' + (tRec.last ? ptDateKor(tRec.last) : tx('기본 제공', 'included')) + '</span></div>';
+      }
       for (var j = 0; j < items.length; j++){
         var rr = items[j], rc = ptReadRed(rr.id);
-        if (!rr.owned) continue;
+        if (rr.kind === 'title' || !rr.owned) continue;
         total += 1;
         rows += '<div class="ptv"><span class="code">' + (rr.ico || '✓') + '</span>' +
           '<span>' + esc(rr.name) + '</span>' +
@@ -14252,6 +14681,7 @@ html[lang="en"] .ko-only{display:none}
     if (h.weight !== null && h.weight !== undefined) out += '<span class="w">' + (isEn() ? 'Weight ' : '몸무게 ') + numTxt(h.weight) + 'kg</span>';
     if (h.sleep !== null && h.sleep !== undefined) out += '<span>' + (isEn() ? 'Sleep ' : '수면 ') + numTxt(h.sleep) + (isEn() ? ' h' : '시간') + '</span>';
     if (h.sys !== null && h.dia !== null && h.sys !== undefined && h.dia !== undefined) out += '<span>' + (isEn() ? 'BP ' : '혈압 ') + numTxt(h.sys) + '/' + numTxt(h.dia) + '</span>';
+    if (h.gtp !== null && h.gtp !== undefined) out += '<span>γ-GTP ' + numTxt(h.gtp) + '</span>';
     if (h.cond) out += '<span>' + (isEn() ? 'Condition ' : '컨디션 ') + h.cond + '/5</span>';
     if (h.memo) out += '<span class="memo">' + esc(h.memo) + '</span>';
     return out;
@@ -14943,6 +15373,57 @@ html[lang="en"] .ko-only{display:none}
   });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) storyStopAuto(); });
 
+  /* ---------- 모달 스택 (겹칠 때 위/아래 질서 정리) ----------
+     시트마다 CSS z-index가 달라(60~110) 나중에 연 창이 뒤로 깔리는 문제를 막는다.
+     열린 순서대로 z-index를 다시 매기고, 아래 깔린 층은 inert + 클릭 차단으로 숨긴다. */
+  var MODAL_ROOTS = ['sheetWrap', 'slipWrap', 'adInfo', 'ptWrap', 'nyWrap', 'pactWrap', 'storyWrap', 'snsWrap', 'cxWrap', 'pactImgWrap', 'storyImgWrap'];
+  var modalStack = [], MODAL_Z = 100, MODAL_STEP = 3, modalAll = [];
+  function modalIsOpen(el){ return !!el && el.classList.contains('on'); }
+  function modalClear(el){
+    el.style.zIndex = '';
+    el.style.pointerEvents = '';
+    el.removeAttribute('inert');
+    el.removeAttribute('data-mstack');
+  }
+  function modalSync(){
+    var next = [], i, j, inStack = function(el){ for (var n = 0; n < next.length; n++){ if (next[n] === el) return true; } return false; };
+    for (i = 0; i < modalStack.length; i++){
+      if (modalIsOpen(modalStack[i])) next.push(modalStack[i]);
+    }
+    modalStack = next;
+    for (i = 0; i < modalStack.length; i++){
+      var el = modalStack[i], top = (i === modalStack.length - 1);
+      el.style.zIndex = String(MODAL_Z + i * MODAL_STEP);
+      el.style.pointerEvents = top ? '' : 'none';
+      if (top) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+      el.setAttribute('data-mstack', top ? 'top' : 'under');
+    }
+    /* 스택에서 빠진 창은 인라인 흔적을 지운다 (안 지우면 다시 열 때 클릭이 막힌다) */
+    for (j = 0; j < modalAll.length; j++){
+      if (!inStack(modalAll[j])) modalClear(modalAll[j]);
+    }
+  }
+  function modalWatch(){
+    var i;
+    modalAll = [];
+    for (i = 0; i < MODAL_ROOTS.length; i++){
+      var el = document.getElementById(MODAL_ROOTS[i]);
+      if (el) modalAll.push(el);
+    }
+    for (i = 0; i < modalAll.length; i++){
+      (function(node){
+        if (modalIsOpen(node) && modalStack.indexOf(node) < 0) modalStack.push(node);
+        if (typeof MutationObserver === 'undefined') return;
+        var mo = new MutationObserver(function(){
+          if (modalIsOpen(node) && modalStack.indexOf(node) < 0) modalStack.push(node);
+          modalSync();
+        });
+        try { mo.observe(node, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+      })(modalAll[i]);
+    }
+    modalSync();
+  }
+
   /* ---------- boot ---------- */
   function boot(){
     try {
@@ -14969,6 +15450,7 @@ html[lang="en"] .ko-only{display:none}
     nyRenderAll();
     nyFillGoods();
     pactBoot();
+    modalWatch();
     setInterval(function(){ nyTick(); quoteTick(); }, 60000);
     scheduleQuoteMidnight();
     window.addEventListener('resize', function(){ arcLen = 0; paintArc(pct(shownDay())); });
@@ -14990,6 +15472,14 @@ html[lang="en"] .ko-only{display:none}
     });
   });
 })();
+</script>
+<script>
+/* PWA: 매니페스트와 서비스워커를 상대경로로 연결 (설치 조건 충족) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch (e) {}
+  });
+}
 </script>
 </body>
 </html>

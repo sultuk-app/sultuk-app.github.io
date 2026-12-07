@@ -1,0 +1,27 @@
+{
+  "name": "술뚝 v2 · 365 금주",
+  "short_name": "술뚝 v2",
+  "description": "술 대신 되찾은 시간 — 매일의 금주 기록과 365일 동행. 출석·노트·SOS·자가진단·2027 챌린지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/v2/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7FBFE",
+  "theme_color": "#EAF5FF",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
