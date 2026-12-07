@@ -9,6 +9,20 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>술뚝</title>
 <meta name="description" content="술뚝 — 내 인생, 내 시간의 주인은 술이 아니라 나다. 매일의 금주 기록과 365일 동행.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="술뚝">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="술뚝 — 내 인생, 내 시간의 주인은 술이 아니라 나다">
+<meta property="og:description" content="매일의 금주 기록과 365일 동행. 출석·노트·SOS·자가진단으로 쌓는 금주 루틴과 2027 새해 30일 금주 챌린지까지 한 화면에.">
+<meta property="og:image" content="https://sultuk-app.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="술뚝 — 술 대신 되찾은 시간">
+<meta property="og:url" content="https://sultuk-app.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="술뚝 — 내 인생, 내 시간의 주인은 술이 아니라 나다">
+<meta name="twitter:description" content="매일의 금주 기록과 365일 동행. 출석·노트·SOS·자가진단으로 쌓는 금주 루틴과 2027 새해 30일 금주 챌린지까지.">
+<meta name="twitter:image" content="https://sultuk-app.github.io/og-image.png">
 <style>
 /* ============ tokens ============ */
 *,*::before,*::after{box-sizing:border-box}
@@ -710,8 +724,31 @@ button.cta{width:100%;font-family:inherit;cursor:pointer}
   padding:8px 10px;font-size:12.5px;text-align:right;max-width:150px;
   font-family:var(--font-mono);
 }
-.moneyin{display:flex;align-items:center;gap:6px}
-.moneyin span{font-size:11px;color:var(--muted)}
+.moneyin{display:flex;align-items:center;gap:6px;flex:none}
+.moneyin input[type=number]{width:148px;max-width:148px;padding-right:14px}
+.moneyin input[type=number]::-webkit-outer-spin-button,
+.moneyin input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+.moneyin input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.moneyin span{font-size:11px;color:var(--muted);flex:none;padding-left:2px}
+/* ============ 내 기록 백업 · 초기화 ============ */
+.datasec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.datasec h3{font-family:var(--font-head);font-size:15px;font-weight:400}
+.datasec > p{font-size:10.5px;color:var(--faint);line-height:1.6;margin-top:5px}
+.databtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.databtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:12.5px;font-weight:600;color:var(--ink-2);text-align:left}
+.databtn em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--faint)}
+.databtn.primary{border-color:rgba(44,184,148,.42);background:var(--mint-soft);color:var(--mint-2)}
+.databtn.line{border-style:dashed}
+.databtn.danger{border-color:rgba(224,106,68,.38);background:rgba(224,106,68,.08);color:#A2432A}
+.databtn.danger.armed{background:rgba(224,106,68,.18);border-style:solid}
+.databtn:disabled{opacity:.55}
+.bkacts{display:flex;gap:8px;margin-top:9px}
+.bkacts .databtn{flex:1;justify-content:center;padding:10px 8px;font-size:12px;background:var(--panel-solid)}
+.datamsg{min-height:0;font-size:10.5px;line-height:1.55;color:var(--faint)}
+.datamsg.on{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--sky-soft);color:var(--sky-2)}
+.datamsg.warn{background:rgba(224,106,68,.10);color:#A2432A}
+.datamsg.ok{background:var(--mint-soft);color:var(--mint-2)}
+.datafile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .stepper{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:2px}
 .stepper button{width:32px;height:32px;display:grid;place-items:center;font-size:16px;color:var(--ink-2);border-radius:10px}
 .stepper button:active{background:var(--panel-2)}
@@ -3828,6 +3865,7 @@ html[lang="en"] .ko-only{display:none}
           <p class="bktitle">굶주린 유령들의 왕국</p>
           <p class="bkauthor">가보 마테</p>
           <p class="bkwhy">중독의 뿌리에 있는 내면의 고통과 상처, 그리고 치유를 다룬 의학 심리서. 술 자체보다 그 뒤에 있는 아픔을 들여다보게 합니다.</p>
+          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000030907738">교보문고에서 원서 보기</a>
         </article>
 
         <article class="bkcard">
@@ -3843,6 +3881,7 @@ html[lang="en"] .ko-only{display:none}
           <p class="bktitle">드링킹: 러브 스토리</p>
           <p class="bkauthor">캐럴라인 냅</p>
           <p class="bkwhy">일상 속 음주 의존과 단주를 다룬 회고록. 끊는 과정의 흔들림과 다시 일어서는 마음을 솔직하게 담았어요.</p>
+          <a class="rlink bklink" href="https://product.kyobobook.co.kr/detail/S000001512955">교보문고에서 보기</a>
         </article>
       </div>
 
@@ -4084,7 +4123,8 @@ html[lang="en"] .ko-only{display:none}
 
         <div class="auditres" id="auditResult" hidden></div>
 
-        <p class="fine">이 검사는 진단이 아니라 위험도를 가늠하는 참고용 선별검사예요. 정확한 진단은 전문의 상담으로 확인해 주세요. 결과와 상관없이 걱정된다면 아래 '기관·병원'에서 상담처를 찾아볼 수 있어요.</p>
+        <p class="fine">이 검사는 진단이 아니라 위험도를 가늠하는 참고용 선별검사예요. 정확한 진단은 전문의 상담으로 확인해 주세요. 결과와 상관없이 걱정된다면 상단 '기관·병원' 탭에서 상담처를 찾아볼 수 있어요.</p>
+        <button class="rlink auditgoto" type="button" data-goto="sos" data-subgoto="care">🏥 기관·병원 탭에서 상담처 찾기</button>
 
         <div id="auditPast"></div>
       </div>
@@ -4485,7 +4525,8 @@ html[lang="en"] .ko-only{display:none}
 
     <div class="nylocked on" id="nyLocked">
       <b>🎁 30칸을 모두 채우면 인증서가 열려요</b>
-      <p>아직 <span id="nyLockCount">0</span>칸이에요. 완주 인증서와 굿즈 신청 화면은 위의 <b>체험용 30일 완주 미리보기</b>로 지금 바로 확인해 볼 수 있어요.</p>
+      <p><span id="nyLockCopy">완주까지 30칸 남았어요.</span></p>
+      <p>완주 인증서와 굿즈 신청 화면은 위의 <b>체험용 30일 완주 미리보기</b>로 지금 바로 확인해 볼 수 있어요.</p>
     </div>
 
     <div class="nycert" id="nyCert">
@@ -4897,6 +4938,18 @@ html[lang="en"] .ko-only{display:none}
 
     <p class="sheetfoot">이 값들은 되찾은 시간과 아낀 술값을 계산하는 데만 쓰여요. 도장·SOS 기록은 실제 날짜로 따로 남습니다.</p>
 
+    <div class="datasec" id="dataSec">
+      <h3>내 기록 백업</h3>
+      <p>출석·노트·사진·건강 기록·포인트·약속카드를 하나의 JSON 파일로 내려받아요. 폰을 바꾸거나 앱을 지우기 전에 한 번 저장해 두세요.</p>
+      <div class="databtns">
+        <button type="button" class="databtn primary" id="bkExport"><span>내 기록 백업 (JSON 내려받기)</span><em id="bkCount">—</em></button>
+        <label class="databtn line" for="bkImportFile"><span>백업 불러오기 (JSON)</span><em>고르기</em></label>
+        <input class="datafile" type="file" id="bkImportFile" accept="application/json,.json">
+        <button type="button" class="databtn danger" id="bkReset"><span>전체 초기화</span><em>2단계 확인</em></button>
+      </div>
+      <p class="datamsg" id="bkMsg"></p>
+    </div>
+
     <div class="pushsec">
       <div class="pushsec-head">
         <h3>스마트 알림</h3>
@@ -5135,19 +5188,22 @@ html[lang="en"] .ko-only{display:none}
   }
   function readNote(store, iso){
     var raw = store.get(NOTE_PREFIX + iso, '');
-    if (!raw) return { mood: '', text: '', ts: 0, photo: '', videoUrl: '' };
+    if (!raw) return { mood: '', text: '', ts: 0, photo: '', photoId: '', videoUrl: '' };
     try {
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object') throw new Error('bad');
+      var legacy = (typeof o.photo === 'string' && /^data:image\//.test(o.photo)) ? o.photo : '';
+      var pid = (typeof o.photoId === 'string' && photoIdOk(o.photoId)) ? o.photoId : '';
       return {
         mood: typeof o.mood === 'string' ? o.mood : '',
         text: typeof o.text === 'string' ? o.text : '',
         ts: Number(o.ts) || 0,
-        photo: (typeof o.photo === 'string' && /^data:image\//.test(o.photo)) ? o.photo : '',
+        photo: photoCacheGet(pid) || legacy,
+        photoId: pid,
         videoUrl: (typeof o.videoUrl === 'string' && /^https?:\/\//i.test(o.videoUrl)) ? o.videoUrl : ''
       };
     } catch (e) {
-      return { mood: '', text: String(raw), ts: 0, photo: '', videoUrl: '' };
+      return { mood: '', text: String(raw), ts: 0, photo: '', photoId: '', videoUrl: '' };
     }
   }
   function writeNote(store, iso, rec){
@@ -5161,8 +5217,10 @@ html[lang="en"] .ko-only{display:none}
       text: String((rec && rec.text) || ''),
       ts: Number(rec && rec.ts) || Date.now()
     };
+    var id = (rec && typeof rec.photoId === 'string' && photoIdOk(rec.photoId)) ? rec.photoId : '';
     var p = (rec && rec.photo) || '';
-    if (typeof p === 'string' && /^data:image\//.test(p)) o.photo = p;
+    if (id) o.photoId = id;
+    else if (typeof p === 'string' && /^data:image\//.test(p)) o.photo = p;
     var u = normalizeVideoUrl(rec && rec.videoUrl);
     if (u) o.videoUrl = u;
     return JSON.stringify(o);
@@ -5172,6 +5230,141 @@ html[lang="en"] .ko-only{display:none}
     return e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
       e.code === 22 || e.code === 1014 || /quota|storage/i.test(String(e.message || ''));
   }
+
+  /* ---- 사진 보관함 ----
+     사진(data URL)은 IndexedDB에 두고, 노트에는 photoId만 남긴다.
+     localStorage 5MB 한도를 넘겨 QuotaExceededError가 나는 일을 막고,
+     예전에 localStorage에 들어 있던 사진은 photoMigrate가 옮긴다. */
+  var PHOTO_DB = 'sultuk-photos';
+  var PHOTO_STORE = 'photos';
+  var photoCache = {};
+  var photoDB = null, photoOpening = false, photoWaiters = [];
+  function photoIdFor(iso){ return 'note-' + String(iso || ''); }
+  function photoIdOk(id){ return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(String(id == null ? '' : id)); }
+  function photoCacheGet(id){ return (id && photoCache[id]) ? photoCache[id] : ''; }
+  function photoOpen(cb){
+    if (photoDB){ if (cb) cb(photoDB); return; }
+    if (cb) photoWaiters.push(cb);
+    if (photoOpening) return;
+    photoOpening = true;
+    var settled = false;
+    var finish = function(db){
+      if (settled) return;
+      settled = true; photoOpening = false; photoDB = db || null;
+      var q = photoWaiters; photoWaiters = [];
+      for (var i = 0; i < q.length; i++){ try { q[i](photoDB); } catch (e) {} }
+    };
+    try {
+      if (!root.indexedDB) { finish(null); return; }
+      var req = root.indexedDB.open(PHOTO_DB, 1);
+      req.onupgradeneeded = function(){ try { req.result.createObjectStore(PHOTO_STORE); } catch (e) {} };
+      req.onsuccess = function(){ finish(req.result || null); };
+      req.onerror = function(){ finish(null); };
+      req.onblocked = function(){ finish(null); };
+      setTimeout(function(){ finish(photoDB); }, 2500);
+    } catch (e) { finish(null); }
+  }
+  function photoPut(id, dataUrl, cb){
+    if (!photoIdOk(id) || !/^data:image\//.test(String(dataUrl || ''))){ if (cb) cb(false); return; }
+    photoCache[id] = String(dataUrl);
+    photoOpen(function(db){
+      if (!db){ if (cb) cb(false); return; }
+      try {
+        var tx = db.transaction(PHOTO_STORE, 'readwrite');
+        tx.objectStore(PHOTO_STORE).put(String(dataUrl), String(id));
+        tx.oncomplete = function(){ if (cb) cb(true); };
+        tx.onerror = function(){ if (cb) cb(false); };
+        tx.onabort = function(){ if (cb) cb(false); };
+      } catch (e) { if (cb) cb(false); }
+    });
+  }
+  function photoDel(id, cb){
+    if (!photoIdOk(id)) return;
+    delete photoCache[id];
+    photoOpen(function(db){
+      if (!db){ if (cb) cb(false); return; }
+      try {
+        var tx = db.transaction(PHOTO_STORE, 'readwrite');
+        tx.objectStore(PHOTO_STORE).delete(String(id));
+        tx.oncomplete = function(){ if (cb) cb(true); };
+        tx.onerror = function(){ if (cb) cb(false); };
+      } catch (e) { if (cb) cb(false); }
+    });
+  }
+  function photoLoadAll(cb){
+    photoOpen(function(db){
+      if (!db){ if (cb) cb(0); return; }
+      var n = 0;
+      try {
+        var tx = db.transaction(PHOTO_STORE, 'readonly');
+        var req = tx.objectStore(PHOTO_STORE).openCursor();
+        req.onsuccess = function(ev){
+          var c = ev.target.result;
+          if (c){
+            if (typeof c.value === 'string' && photoIdOk(c.key)){ photoCache[String(c.key)] = c.value; n++; }
+            c.continue();
+          }
+        };
+        tx.oncomplete = function(){ if (cb) cb(n); };
+        tx.onerror = function(){ if (cb) cb(n); };
+      } catch (e) { if (cb) cb(n); }
+    });
+  }
+  /* 예전 노트의 data URL 사진을 IndexedDB로 옮기고 노트에는 id만 남긴다.
+     IndexedDB에 넣지 못했으면 localStorage의 사진을 그대로 둔다(기존 동작 유지). */
+  function photoMigrate(store, cb){
+    var keys = store.keys(), i, jobs = [];
+    for (i = 0; i < keys.length; i++){
+      if (keys[i].indexOf(NOTE_PREFIX) !== 0) continue;
+      var iso = keys[i].slice(NOTE_PREFIX.length);
+      var raw = store.get(keys[i], '');
+      if (!raw) continue;
+      var o = null;
+      try { o = JSON.parse(raw); } catch (e) { continue; }
+      if (!o || typeof o !== 'object') continue;
+      if (!(typeof o.photo === 'string' && /^data:image\//.test(o.photo))) continue;
+      jobs.push({ key: keys[i], iso: iso, rec: o, url: o.photo });
+    }
+    if (!jobs.length){ if (cb) cb(0); return; }
+    var left = jobs.length, moved = 0;
+    var step = function(){
+      left--;
+      if (left > 0) return;
+      if (cb) cb(moved);
+    };
+    for (i = 0; i < jobs.length; i++){
+      (function(job){
+        var id = photoIdFor(job.iso);
+        photoPut(id, job.url, function(ok){
+          if (ok){
+            try {
+              var next = {};
+              for (var k in job.rec){ if (Object.prototype.hasOwnProperty.call(job.rec, k)) next[k] = job.rec[k]; }
+              delete next.photo;
+              next.photoId = id;
+              store.set(job.key, JSON.stringify(next));
+              moved++;
+            } catch (e) {}
+          }
+          step();
+        });
+      })(jobs[i]);
+    }
+  }
+  function photoClear(cb){
+    photoCache = {};
+    photoOpen(function(db){
+      if (!db){ if (cb) cb(false); return; }
+      try {
+        var tx = db.transaction(PHOTO_STORE, 'readwrite');
+        tx.objectStore(PHOTO_STORE).clear();
+        tx.oncomplete = function(){ if (cb) cb(true); };
+        tx.onerror = function(){ if (cb) cb(false); };
+      } catch (e) { if (cb) cb(false); }
+    });
+  }
+  function photoKeys(){ var out = []; for (var k in photoCache){ if (Object.prototype.hasOwnProperty.call(photoCache, k)) out.push(k); } return out; }
+
   function writeNoteSafe(setter, iso, rec){
     try {
       setter(NOTE_PREFIX + iso, notePayload(rec));
@@ -5683,6 +5876,8 @@ html[lang="en"] .ko-only{display:none}
       if (b2.length) L2.push('· ' + b2.join(' · '));
       if (s.weightDelta !== null && s.weightDelta !== undefined){
         L2.push('· Weight ' + s.weightFirst + 'kg → ' + s.weightLast + 'kg (' + storyWeightText(s) + ')');
+      } else if (s.weightLast !== null && s.weightLast !== undefined){
+        L2.push('· Weight ' + s.weightLast + 'kg');
       }
       if (s.lastText && s.lastText.text) L2.push('', '“' + storyTrim(s.lastText.text, 70) + '”');
       L2.push('', '#SULTUK #alcoholfree #soberstory #365days', STORY_LINK);
@@ -5700,6 +5895,8 @@ html[lang="en"] .ko-only{display:none}
     if (b.length) lines.push('· ' + b.join(' · '));
     if (s.weightDelta !== null && s.weightDelta !== undefined){
       lines.push('· 몸무게 ' + s.weightFirst + 'kg → ' + s.weightLast + 'kg (' + storyWeightText(s) + ')');
+    } else if (s.weightLast !== null && s.weightLast !== undefined){
+      lines.push('· 몸무게 ' + s.weightLast + 'kg');
     }
     if (s.lastText && s.lastText.text) lines.push('', '“' + storyTrim(s.lastText.text, 70) + '”');
     lines.push('', STORY_TAGS, STORY_LINK);
@@ -5779,6 +5976,15 @@ html[lang="en"] .ko-only{display:none}
     writeNoteSafe: writeNoteSafe,
     notePayload: notePayload,
     isQuotaError: isQuotaError,
+    photoIdFor: photoIdFor,
+    photoIdOk: photoIdOk,
+    photoCacheGet: photoCacheGet,
+    photoPut: photoPut,
+    photoDel: photoDel,
+    photoLoadAll: photoLoadAll,
+    photoMigrate: photoMigrate,
+    photoClear: photoClear,
+    photoKeys: photoKeys,
     normalizeVideoUrl: normalizeVideoUrl,
     fitSize: fitSize,
     healthKeys: healthKeys,
@@ -6715,7 +6921,20 @@ html[lang="en"] .ko-only{display:none}
  "금주 추천 도서": "Sobriety reading",
  "술 대신 채우는 한 잔 — 제로 맥주·스파클링 워터 모음": "What fills the glass instead — zero beer and sparkling water",
  "잠들기 전 30분, 몸을 가볍게 하는 루틴": "A lighter wind-down routine for the thirty minutes before bed",
- "조용히 읽고 싶은 날의 금주·회복 책": "Books for the days you would rather read quietly"
+ "조용히 읽고 싶은 날의 금주·회복 책": "Books for the days you would rather read quietly",
+ "🏥 기관·병원 탭에서 상담처 찾기": "🏥 Find care in the Care tab",
+ "이 검사는 진단이 아니라 위험도를 가늠하는 참고용 선별검사예요. 정확한 진단은 전문의 상담으로 확인해 주세요. 결과와 상관없이 걱정된다면 상단 '기관·병원' 탭에서 상담처를 찾아볼 수 있어요.": "This is a screening check for risk, not a diagnosis. For a real diagnosis, talk to a doctor. If you're worried whatever the score, look for care in the 'Care near you' tab above.",
+ "교보문고에서 원서 보기": "View the original at Kyobo",
+ "완주 인증서와 굿즈 신청 화면은 위의 ": "The finish certificate and goods request open from the ",
+ "로 지금 바로 확인해 볼 수 있어요.": "preview above, right now.",
+ "내 기록 백업": "Back up my records",
+ "출석·노트·사진·건강 기록·포인트·약속카드를 하나의 JSON 파일로 내려받아요. 폰을 바꾸거나 앱을 지우기 전에 한 번 저장해 두세요.": "Download check-ins, notes, photos, health logs, points and pact cards as one JSON file. Save one before you change phones or delete the app.",
+ "내 기록 백업 (JSON 내려받기)": "Back up my records (download JSON)",
+ "백업 불러오기 (JSON)": "Restore from backup (JSON)",
+ "고르기": "Choose",
+ "원": "KRW",
+ "전체 초기화": "Reset everything",
+ "2단계 확인": "2-step confirm"
 };
   /* 조합해서 만드는 문장용 규칙: [정규식, 치환문자열($1..)] */
   var RULES = [
@@ -6728,6 +6947,8 @@ html[lang="en"] .ko-only{display:none}
     [/^(\d+)시간 (\d+)분$/, '$1 h $2 min'],
     [/^미리보기 (\d+)일차를 보는 중이에요\. 실제 기록은 (\d+)일차예요\.$/, 'Previewing Day $1. Your real record is Day $2.'],
     [/^미리보기 (\d+)$/, 'Preview $1'],
+    [/^미리보기 (\d+) \/ 30$/, 'Preview $1 / 30'],
+    [/^완주까지 (\d+)칸 남았어요\.$/, '$1 squares to go.'],
     [/^유혹까지 (\d+)시간 (\d+)분$/, 'Temptation in $1 h $2 min'],
     [/^유혹까지 (\d+)분$/, 'Temptation in $1 min'],
     [/^오늘 출석 완료 · 연속 (\d+)일$/, 'Checked in · $1-day streak'],
@@ -8258,6 +8479,7 @@ html[lang="en"] .ko-only{display:none}
   function sosFinish(){
     sosStop();
     var c = bumpSos();
+    ptMarkEarn('sos');
     ptAdd(30, 'SOS 방어 성공');
     sos.last = L.pad2(new Date().getHours()) + ':' + L.pad2(new Date().getMinutes());
     store.set(K.sosLast, sos.last);
@@ -8565,25 +8787,43 @@ html[lang="en"] .ko-only{display:none}
       $('#noteText').focus();
       return;
     }
-    var res = L.writeNoteSafe(function(k, v){ LS.setItem(k, v); }, iso, {
-      mood: moodDraft, text: text, ts: Date.now(), photo: draftPhoto, videoUrl: url
-    });
-    if (!res.ok){
-      if (res.quota){
-        mediaMsg(msg, '저장 공간이 부족해 노트를 저장하지 못했어요. ' + (draftPhoto ? '사진을 빼고 저장하거나, ' : '') + '노트를 몇 편 지운 뒤 다시 시도해 주세요.', 'warn',
-          draftPhoto ? { label: '사진 빼고 저장', fn: function(){ draftPhoto = ''; paintDraftPhoto(); saveTodayNote(); } } : null);
-      } else {
-        mediaMsg(msg, '노트를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'warn');
+    writeTodayNote(iso, text, url, draftPhoto);
+  }
+  /* 사진은 IndexedDB에 먼저 넣고, 성공하면 노트에는 photoId만 남긴다.
+     IndexedDB를 못 쓰는 화면에서는 예전처럼 data URL을 노트에 함께 저장한다. */
+  function writeTodayNote(iso, text, url, photo){
+    var msg = $('#noteMediaMsg');
+    var commit = function(p, pid){
+      var res = L.writeNoteSafe(function(k, v){ LS.setItem(k, v); }, iso, {
+        mood: moodDraft, text: text, ts: Date.now(), photo: p, photoId: pid, videoUrl: url
+      });
+      if (!res.ok){
+        if (res.quota){
+          mediaMsg(msg, '저장 공간이 부족해 노트를 저장하지 못했어요. ' + (photo ? '사진을 빼고 저장하거나, ' : '') + '노트를 몇 편 지운 뒤 다시 시도해 주세요.', 'warn',
+            photo ? { label: '사진 빼고 저장', fn: function(){ draftPhoto = ''; paintDraftPhoto(); saveTodayNote(); } } : null);
+        } else {
+          mediaMsg(msg, '노트를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'warn');
+        }
+        return;
       }
+      draftVideoUrl = url;
+      ptEarnOnce('note', 20, '금주 노트 저장');
+      setNoteHint('저장했어요 · ' + noteDateLabel(iso), true);
+      mediaMsg(msg, '', 'warn');
+      noteConfirmDel = null;
+      renderNotes();
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    };
+    if (!photo){
+      L.photoDel(L.photoIdFor(iso));
+      commit('', '');
       return;
     }
-    draftVideoUrl = url;
-    ptEarnOnce('note', 20, '금주 노트 저장');
-    setNoteHint('저장했어요 · ' + noteDateLabel(iso), true);
-    mediaMsg(msg, '', 'warn');
-    noteConfirmDel = null;
-    renderNotes();
-    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    var pid = L.photoIdFor(iso);
+    L.photoPut(pid, photo, function(stored){
+      if (stored) commit('', pid);
+      else commit(photo, '');
+    });
   }
   function editBodyHtml(iso, rec){
     var out = '<div class="nedit">';
@@ -8739,33 +8979,46 @@ html[lang="en"] .ko-only{display:none}
         if (area) area.focus();
         return;
       }
-      var res = L.writeNoteSafe(function(k, v){ LS.setItem(k, v); }, d, {
-        mood: noteEdit.mood, text: text, ts: Date.now(), photo: noteEdit.photo || '', videoUrl: url
-      });
-      if (!res.ok){
-        mediaMsg(msgEl, res.quota ?
-          '저장 공간이 부족해 저장하지 못했어요. ' + (noteEdit.photo ? '사진을 빼고 저장하거나, ' : '') + '노트를 몇 편 지운 뒤 다시 시도해 주세요.' :
-          '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'warn',
-          (res.quota && noteEdit.photo) ? {
-            label: '사진 빼고 저장',
-            fn: function(){ noteEdit.photo = ''; renderNotes(); var m = $('.nitem[data-date="' + d + '"] [data-edit-msg]'); mediaMsg(m, '사진을 뺐어요. 저장을 다시 눌러 주세요.', 'ok'); }
-          } : null);
-        return;
+      var saveEdit = function(p, pid){
+        var res = L.writeNoteSafe(function(k, v){ LS.setItem(k, v); }, d, {
+          mood: noteEdit ? noteEdit.mood : '', text: text, ts: Date.now(), photo: p, photoId: pid, videoUrl: url
+        });
+        if (!res.ok){
+          mediaMsg(msgEl, res.quota ?
+            '저장 공간이 부족해 저장하지 못했어요. ' + (noteEdit.photo ? '사진을 빼고 저장하거나, ' : '') + '노트를 몇 편 지운 뒤 다시 시도해 주세요.' :
+            '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'warn',
+            (res.quota && noteEdit.photo) ? {
+              label: '사진 빼고 저장',
+              fn: function(){ noteEdit.photo = ''; renderNotes(); var m = $('.nitem[data-date="' + d + '"] [data-edit-msg]'); mediaMsg(m, '사진을 뺐어요. 저장을 다시 눌러 주세요.', 'ok'); }
+            } : null);
+          return;
+        }
+        if (d === L.todayISO()){
+          moodDraft = noteEdit.mood;
+          $('#noteText').value = text;
+          draftPhoto = p || L.photoCacheGet(pid) || '';
+          paintDraftPhoto();
+          var ue2 = $('#noteVideoUrl');
+          if (ue2) ue2.value = url;
+          paintDraftMoods(); syncChars();
+        }
+        noteEdit = null;
+        setNoteHint('노트를 고쳐 저장했어요 · ' + noteDateLabel(d), true);
+        renderNotes();
+      };
+      if (!noteEdit.photo){
+        L.photoDel(L.photoIdFor(d));
+        saveEdit('', '');
+      } else {
+        var epid = L.photoIdFor(d);
+        L.photoPut(epid, noteEdit.photo, function(stored){
+          if (stored) saveEdit('', epid);
+          else saveEdit(noteEdit.photo, '');
+        });
       }
-      if (d === L.todayISO()){
-        moodDraft = noteEdit.mood;
-        $('#noteText').value = text;
-        draftPhoto = noteEdit.photo || '';
-        paintDraftPhoto();
-        var ue2 = $('#noteVideoUrl');
-        if (ue2) ue2.value = url;
-        paintDraftMoods(); syncChars();
-      }
-      noteEdit = null;
-      setNoteHint('노트를 고쳐 저장했어요 · ' + noteDateLabel(d), true);
-      renderNotes();
     } else if (act === 'do-del'){
       L.removeNote(store, d);
+      L.photoDel(L.photoIdFor(d));
       noteConfirmDel = null;
       if (noteEdit && noteEdit.date === d) noteEdit = null;
       if (d === L.todayISO()){
@@ -9459,6 +9712,7 @@ html[lang="en"] .ko-only{display:none}
       b.classList.toggle('on', Number(b.getAttribute('data-h')) === state.hours);
     });
     paintPush();
+    bkRefreshCount();
     wrap.classList.add('on');
     wrap.setAttribute('aria-hidden', 'false');
   }
@@ -9501,6 +9755,195 @@ html[lang="en"] .ko-only{display:none}
     });
   });
 
+  /* ---------- 내 기록 백업 · 복원 · 초기화 ---------- */
+  var BK_APP = 'sultuk';
+  var BK_VER = 1;
+  var bkPending = null, bkResetArm = false, bkResetTimer = null;
+  function bkOwnKey(k){
+    return k.indexOf('to.') === 0 || k.indexOf('timeowner_') === 0;
+  }
+  function bkDataKeys(){
+    var out = [], keys = store.keys();
+    for (var i = 0; i < keys.length; i++){ if (bkOwnKey(keys[i])) out.push(keys[i]); }
+    return out.sort();
+  }
+  function bkPhotoMap(){
+    var ids = L.photoKeys(), out = {}, i;
+    for (i = 0; i < ids.length; i++){
+      var v = L.photoCacheGet(ids[i]);
+      if (v) out[ids[i]] = v;
+    }
+    return out;
+  }
+  function bkSetMsg(text, kind){
+    var el = $('#bkMsg');
+    if (!el) return;
+    el.className = 'datamsg' + (text ? ' on ' + (kind || '') : '');
+    el.textContent = text || '';
+  }
+  function bkCountText(){
+    var n = 0, keys = bkDataKeys();
+    for (var i = 0; i < keys.length; i++){ if (keys[i].indexOf('to.note.') === 0 || keys[i].indexOf('to.health.') === 0 || keys[i].indexOf('to.checkin.') === 0) n++; }
+    var photos = L.photoKeys().length;
+    return (isEn() ? (n + ' records · ' + photos + ' photos') : (n + '건 · 사진 ' + photos + '장'));
+  }
+  function bkRefreshCount(){ var el = $('#bkCount'); if (el) el.textContent = bkCountText(); }
+  function bkFileName(){
+    return 'sultuk-backup-' + L.todayISO() + '.json';
+  }
+  function bkExport(){
+    var data = {}, keys = bkDataKeys(), i;
+    for (i = 0; i < keys.length; i++){
+      try { data[keys[i]] = LS.getItem(keys[i]); } catch (e) {}
+    }
+    var payload = {
+      app: BK_APP,
+      version: BK_VER,
+      exportedAt: new Date().toISOString(),
+      data: data,
+      photos: bkPhotoMap()
+    };
+    var text = JSON.stringify(payload), size = Math.round(text.length / 1024);
+    var url = '', blob = null;
+    try { blob = new Blob([text], { type: 'application/json' }); url = URL.createObjectURL(blob); } catch (e) { url = ''; }
+    if (!url){
+      bkSetMsg(tx('이 화면에서는 파일을 만들 수 없어요. 다른 브라우저에서 열어 주세요.', 'This screen cannot create a file. Open it in a browser.'), 'warn');
+      return;
+    }
+    try {
+      var a = document.createElement('a');
+      a.href = url;
+      a.setAttribute('download', bkFileName());
+      a.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { document.body.removeChild(a); } catch (e) {} }, 1200);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      bkSetMsg(tx('백업 파일을 만들었어요 · ' + bkCountText() + ' · ' + size + 'KB', 'Backup file ready · ' + bkCountText() + ' · ' + size + 'KB'), 'ok');
+    } catch (e) {
+      bkSetMsg(tx('백업 파일을 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'Could not create the backup file. Try again in a moment.'), 'warn');
+    }
+  }
+  function bkParse(raw){
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || o.app !== BK_APP || !o.data || typeof o.data !== 'object') return null;
+    return o;
+  }
+  function bkImportPick(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onerror = function(){ bkSetMsg(tx('파일을 읽지 못했어요. 다른 파일을 골라 주세요.', 'Could not read the file. Choose another one.'), 'warn'); };
+    fr.onload = function(){
+      var o = bkParse(String(fr.result || ''));
+      if (!o){
+        bkSetMsg(tx('술뚝 백업 파일이 아니에요. 백업으로 내려받은 JSON을 골라 주세요.', 'This is not a SULTUK backup. Choose the JSON file you downloaded.'), 'warn');
+        return;
+      }
+      var n = 0, photos = 0, k;
+      for (k in o.data){ if (Object.prototype.hasOwnProperty.call(o.data, k) && bkOwnKey(k)) n++; }
+      if (o.photos && typeof o.photos === 'object'){ for (k in o.photos){ if (Object.prototype.hasOwnProperty.call(o.photos, k)) photos++; } }
+      bkPending = o;
+      var when = String(o.exportedAt || '').slice(0, 10);
+      bkSetMsg(tx('백업 확인 · 기록 ' + n + '개 · 사진 ' + photos + '장' + (when ? ' · ' + when + ' 백업' : '') + '. 불러오면 지금 기록을 덮어써요.',
+        'Backup found · ' + n + ' items · ' + photos + ' photos' + (when ? ' · from ' + when : '') + '. Restoring overwrites current records.'), 'warn');
+      var box = document.createElement('div');
+      box.className = 'bkacts';
+      box.innerHTML = '<button type="button" class="databtn primary" data-bk-act="import-go">' + tx('불러오기', 'Restore now') + '</button>' +
+        '<button type="button" class="databtn line" data-bk-act="cancel">' + tx('취소', 'Cancel') + '</button>';
+      var el = $('#bkMsg');
+      if (el) el.appendChild(box);
+    };
+    try { fr.readAsText(file); } catch (e) { bkSetMsg(tx('파일을 읽지 못했어요.', 'Could not read the file.'), 'warn'); }
+  }
+  function bkImportApply(){
+    var o = bkPending;
+    if (!o) return;
+    var photos = (o.photos && typeof o.photos === 'object') ? o.photos : {};
+    var pids = [], i, k;
+    for (k in photos){ if (Object.prototype.hasOwnProperty.call(photos, k) && L.photoIdOk(k)) pids.push(k); }
+    var used = 0, failed = 0;
+    var writeKeys = function(){
+      for (k in o.data){
+        if (!Object.prototype.hasOwnProperty.call(o.data, k) || !bkOwnKey(k)) continue;
+        var v = o.data[k];
+        if (typeof v !== 'string') continue;
+        try { LS.setItem(k, v); used++; } catch (e) { failed++; }
+      }
+      bkPending = null;
+      if (failed){
+        bkSetMsg(tx('기록 ' + used + '개를 불러왔고 ' + failed + '개는 용량이 부족해 넣지 못했어요. 사진을 줄인 뒤 다시 시도해 주세요.',
+          'Restored ' + used + ' items; ' + failed + ' did not fit in storage. Reduce photos and try again.'), 'warn');
+      } else {
+        bkSetMsg(tx('백업을 불러왔어요 · 기록 ' + used + '개. 화면을 새로 고칩니다…', 'Backup restored · ' + used + ' items. Reloading…'), 'ok');
+      }
+      setTimeout(function(){ try { location.reload(); } catch (e) {} }, 900);
+    };
+    if (!pids.length){ writeKeys(); return; }
+    var left = pids.length;
+    for (i = 0; i < pids.length; i++){
+      (function(id){
+        L.photoPut(id, photos[id], function(){
+          left--;
+          if (left <= 0) writeKeys();
+        });
+      })(pids[i]);
+    }
+  }
+  function bkResetArmFn(){
+    var btn = $('#bkReset');
+    bkResetArm = true;
+    if (btn){
+      btn.classList.add('armed');
+      var em = $('em', btn);
+      if (em) em.textContent = tx('한 번 더 누르면 지워져요', 'Tap again to erase');
+    }
+    bkSetMsg(tx('전체 초기화를 누르면 출석·노트·사진·포인트·약속카드가 모두 지워져요. 되돌릴 수 없어요.',
+      'Reset erases every check-in, note, photo, point and pact card. This cannot be undone.'), 'warn');
+    if (bkResetTimer) clearTimeout(bkResetTimer);
+    bkResetTimer = setTimeout(bkResetDisarm, 5000);
+  }
+  function bkResetDisarm(){
+    bkResetArm = false;
+    var btn = $('#bkReset');
+    if (btn){
+      btn.classList.remove('armed');
+      var em = $('em', btn);
+      if (em) em.textContent = tx('2단계 확인', '2-step confirm');
+    }
+    bkSetMsg('', '');
+  }
+  function bkResetApply(){
+    if (bkResetTimer) clearTimeout(bkResetTimer);
+    var keys = bkDataKeys(), i, n = 0;
+    for (i = 0; i < keys.length; i++){
+      if (keys[i] === 'to.lang') continue;
+      try { LS.removeItem(keys[i]); n++; } catch (e) {}
+    }
+    L.photoClear(function(){
+      bkResetArm = false;
+      bkSetMsg(tx('전체 초기화를 마쳤어요 · ' + n + '개 항목. 화면을 새로 고칩니다…', 'Reset done · ' + n + ' items. Reloading…'), 'ok');
+      setTimeout(function(){ try { location.reload(); } catch (e) {} }, 700);
+    });
+  }
+  if ($('#bkExport')) $('#bkExport').addEventListener('click', bkExport);
+  if ($('#bkImportFile')) $('#bkImportFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (f) bkImportPick(f);
+  });
+  if ($('#bkReset')) $('#bkReset').addEventListener('click', function(){
+    if (bkResetArm) bkResetApply(); else bkResetArmFn();
+  });
+  if ($('#bkMsg')) $('#bkMsg').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-bk-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-bk-act');
+    if (act === 'import-go') bkImportApply();
+    else if (act === 'cancel'){ bkPending = null; bkSetMsg('', ''); }
+  });
+  bkRefreshCount();
+
   /* ---------- preview chips ---------- */
   $('#pvChips').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.chip') : null;
@@ -9528,6 +9971,8 @@ html[lang="en"] .ko-only{display:none}
   var PT_BAL = 'to.points';
   var PT_EARN = 'to.earn.';
   var PT_RED = 'to.redeemed.';
+  /* 하루 한 번씩 쌓이는 적립 4가지 — 포인트함 규칙 목록과 반드시 같은 수로 맞춘다 */
+  var PT_SCOPES = ['checkin', 'note', 'sos', 'audit'];
   /* 포인트샵 — 돈이 드는 리워드 대신, 앱 안에서 바로 쓰는 것만.
      · 칭호 배지(100/300/600P 단계) · 카드 테마·스티커 컬렉션 · AI 코치 심층 패스 */
   var CARD_THEME_KEY = 'to.cardTheme';
@@ -9694,12 +10139,14 @@ html[lang="en"] .ko-only{display:none}
     renderPoints();
   }
   function ptTodayEarned(){
-    var scopes = ['checkin', 'note', 'audit'];
     var done = 0;
-    for (var i = 0; i < scopes.length; i++){
-      if (store.get(PT_EARN + scopes[i] + '.' + L.todayISO(), '') === '1') done++;
+    for (var i = 0; i < PT_SCOPES.length; i++){
+      if (store.get(PT_EARN + PT_SCOPES[i] + '.' + L.todayISO(), '') === '1') done++;
     }
     return done;
+  }
+  function ptMarkEarn(scope){
+    try { store.set(PT_EARN + scope + '.' + L.todayISO(), '1'); } catch (e) {}
   }
   /* ---------- 카드 꾸미기 (테마 · 스티커) ---------- */
   function setCardTheme(id, quiet){
@@ -9801,7 +10248,7 @@ html[lang="en"] .ko-only{display:none}
     if (rb2) rb2.textContent = ptComma(bal) + 'P';
     var meta = $('#ptMeta');
     if (meta){
-      var left = 3 - ptTodayEarned();
+      var left = PT_SCOPES.length - ptTodayEarned();
       meta.textContent = left > 0 ? '오늘 남은 적립 ' + left + '가지' : '오늘 적립 완료 · 내일 또 쌓여요';
     }
     var items = shopItems();
@@ -11152,8 +11599,8 @@ html[lang="en"] .ko-only{display:none}
     }
     var lock = $('#nyLocked');
     if (lock) lock.classList.toggle('on', shown < NY_DAYS);
-    var lc = $('#nyLockCount');
-    if (lc) lc.textContent = NY_DAYS - shown;
+    var lc = $('#nyLockCopy');
+    if (lc) lc.textContent = '완주까지 ' + (NY_DAYS - shown) + '칸 남았어요.';
     var cert = $('#nyCert');
     if (cert) cert.classList.toggle('on', shown >= NY_DAYS);
     var tag = $('#nyCertTag');
@@ -11285,6 +11732,12 @@ html[lang="en"] .ko-only{display:none}
     w.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('ny-lock');
     nyArm = false;
+    /* 체험용 미리보기는 모달을 닫으면 자동으로 꺼진다 — 로드맵 카드에 '미리보기 30 / 30'이 남지 않도록 */
+    if (nyPreview()){
+      store.set(NY.prev, '0');
+      nyRenderBanner();
+      nyRenderRoad();
+    }
   }
 
   if ($('#nyBan')) $('#nyBan').addEventListener('click', nyOpen);
@@ -12234,7 +12687,9 @@ html[lang="en"] .ko-only{display:none}
   function storyStatHtml(s){
     var d = s.weightDelta;
     var cls = (d === null || d === undefined) ? 'flat' : (d < 0 ? 'down' : (d > 0 ? 'up' : 'flat'));
-    var wv = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d + '<em>kg</em>';
+    var wv = (d === null || d === undefined)
+      ? ((s.weightLast !== null && s.weightLast !== undefined) ? numTxt(s.weightLast) + '<em>kg</em>' : '—')
+      : (d > 0 ? '+' : '') + d + '<em>kg</em>';
     if (isEn()){
       return '<div class="ssstat"><span>Sober</span><b>' + s.day + '<em>d</em></b></div>'
         + '<div class="ssstat"><span>Notes</span><b>' + s.noteCount + '<em></em></b></div>'
@@ -12292,7 +12747,9 @@ html[lang="en"] .ko-only{display:none}
     }
     if (slide.type === 'summary'){
       var d = s.weightDelta;
-      var wv = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d;
+      var wv = (d === null || d === undefined)
+        ? ((s.weightLast !== null && s.weightLast !== undefined) ? numTxt(s.weightLast) : '—')
+        : (d > 0 ? '+' : '') + d;
       var wcls = (d === null || d === undefined) ? 'flat' : (d < 0 ? 'down' : (d > 0 ? 'up' : 'flat'));
       html += '<div class="ss-sum">'
         + '<h3>' + (isEn() ? ('Day ' + s.day + ' — here is what has built up') : ('금주 ' + s.day + '일, 이만큼 쌓였어요')) + '</h3>'
@@ -12309,7 +12766,7 @@ html[lang="en"] .ko-only{display:none}
               + storyCell('연속', String(s.streak || 0), '일', '')
               + storyCell('일기', String(s.noteCount), '편', '')
               + storyCell('사진·영상', String(s.mediaCount), '개', '')))
-        + '<div class="sscell"><span>' + (isEn() ? 'Weight change' : '몸무게 변화') + '</span><b class="' + wcls + '">' + wv + '<em>kg</em></b></div>'
+        + '<div class="sscell"><span>' + (isEn() ? ((d === null || d === undefined) ? 'Weight' : 'Weight change') : ((d === null || d === undefined) ? '몸무게' : '몸무게 변화')) + '</span><b class="' + wcls + '">' + wv + '<em>kg</em></b></div>'
         + '</div>'
         + '<div class="ssweek"><span>' + (isEn() ? 'Last 7 days' : '최근 7일') + '</span><span class="ssdots">' + storyWeekDots(s) + '</span><span class="ssmark">' + (isEn() ? 'logged' : '기록한 날') + '</span></div>'
         + '</div>';
@@ -12502,6 +12959,7 @@ html[lang="en"] .ko-only{display:none}
       if (s.noteCount) bits.push('일기 ' + s.noteCount + '편');
       if (s.mediaCount) bits.push('사진·영상 ' + s.mediaCount + '개');
       if (s.weightDelta !== null) bits.push('몸무게 ' + L.storyWeightText(s));
+      else if (s.weightLast !== null && s.weightLast !== undefined) bits.push('몸무게 ' + numTxt(s.weightLast) + 'kg');
       el.textContent = bits.join(' · ') + ' — 한 편으로 엮어 드려요';
     } catch (e) {}
   }
@@ -12644,7 +13102,9 @@ html[lang="en"] .ko-only{display:none}
     var boxY = PY + 288, boxH = 112, gap = 14;
     var boxW = ((CR - CX) - gap * 3) / 4;
     var d = s.weightDelta;
-    var wTxt = (d === null || d === undefined) ? '—' : (d > 0 ? '+' : '') + d + 'kg';
+    var wTxt = (d === null || d === undefined)
+      ? ((s.weightLast !== null && s.weightLast !== undefined) ? numTxt(s.weightLast) + 'kg' : '—')
+      : (d > 0 ? '+' : '') + d + 'kg';
     var cells = isEn() ? [
       { k: 'Sober', v: s.day + 'd', w: 0 },
       { k: 'Notes', v: '' + s.noteCount, w: 0 },
@@ -12984,8 +13444,14 @@ html[lang="en"] .ko-only{display:none}
       }
     });
   }
-  boot();
-  initLang();
+  /* 사진 보관함(IndexedDB)을 먼저 읽어 캐시에 올린 뒤 화면을 그린다.
+     예전 localStorage 사진은 이때 옮겨서 5MB 한도를 비운다. */
+  L.photoLoadAll(function(){
+    L.photoMigrate(store, function(){
+      boot();
+      initLang();
+    });
+  });
 })();
 </script>
 <script>

@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var CACHE = 'sulttuk-365-v1';
+var CACHE = 'sulttuk-365-v2';
 var ASSETS = [
   './',
   './index.html',

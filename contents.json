@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "note": "술뚝 중독탈출기 목록. 이 파일만 바꾸면 앱의 영상·다큐·전문가·도서 목록과 '오늘의 한 줄' 명언이 갱신됩니다. (앱에 내장된 기본 목록은 이 파일을 못 불러올 때 쓰입니다)",
  "recommendFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdv1ciQDQ8yjfdwwcw_EUdX85xZprt9GnVEuaDYgU_5VvtK0w/viewform",
  "recommendNote": "🙋 나도 추천하기 제보 구글 폼 주소입니다. 비워 두면 앱은 “제보 양식 준비 중” 안내로 바뀝니다.",
@@ -1612,8 +1612,8 @@
    "titleEm": "",
    "author": "가보 마테",
    "why": "중독의 뿌리에 있는 내면의 고통과 상처, 그리고 치유를 다룬 의학 심리서. 술 자체보다 그 뒤에 있는 아픔을 들여다보게 합니다.",
-   "url": "",
-   "linkText": ""
+   "url": "https://product.kyobobook.co.kr/detail/S000030907738",
+   "linkText": "교보문고에서 원서 보기"
   },
   {
    "tag": "금주",
@@ -1632,8 +1632,8 @@
    "titleEm": "",
    "author": "캐럴라인 냅",
    "why": "일상 속 음주 의존과 단주를 다룬 회고록. 끊는 과정의 흔들림과 다시 일어서는 마음을 솔직하게 담았어요.",
-   "url": "",
-   "linkText": ""
+   "url": "https://product.kyobobook.co.kr/detail/S000001512955",
+   "linkText": "교보문고에서 보기"
   }
  ],
  "partners": [
