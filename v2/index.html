@@ -3079,6 +3079,11 @@ html[lang="en"] .ko-only{display:none}
 /* ============ v2.2 · 큰 버튼식 간소화 + 큰 글씨 ============ */
 /* --- 큰 버튼 (카테고리·기능 열기) --- */
 .biglist{display:flex;flex-direction:column;gap:11px;margin:16px 0 6px}
+/* 펼친 패널은 누른 버튼 바로 아래로 붙는다(목록 안으로 들어옴). 간격은 목록의 gap이 맡는다. */
+.biglist > [data-inl]{margin-top:0}
+/* 바로 위 버튼이 같은 이름을 이미 보여주므로, 패널 안 제목 줄은 접기 버튼만 남긴다 */
+.biglist > [data-inl] .foldcap b{display:none}
+.biglist > [data-inl] .foldcap{justify-content:flex-end;padding:2px 0 4px}
 .openbtn{
   display:flex;align-items:center;gap:13px;width:100%;min-height:64px;text-align:left;
   padding:13px 14px;border-radius:18px;border:1px solid rgba(30,41,59,.06);
@@ -8301,10 +8306,43 @@ html[lang="en"] .ko-only{display:none}
     { head: 'recoBooks', note: 'recoBookNote', list: 'recoBookList', sec: 'sec-recoBooks' },
     { head: 'recoMine', note: 'recoMineNote', list: 'myPickBox', sel: '.mypick', countBtn: 'myPickOpen', countEl: 'myPickCount', sec: 'sec-recoMine' }
   ];
+  /* ---------- 펼친 패널은 누른 버튼 바로 아래로 ----------
+     목록 맨 아래에 있던 패널을 클릭한 버튼 바로 뒤로 옮겨 붙이고,
+     닫을 때는 원래 있던 자리로 되돌려 목록 순서를 건드리지 않는다. */
+  function panelInlineHost(sel){
+    var list = $$('[data-toggle="' + sel + '"]');
+    for (var i = 0; i < list.length; i++){
+      var b = list[i];
+      if (b.classList && b.classList.contains('foldx')) continue;  /* 패널 안의 '접기'는 제외 */
+      return b;
+    }
+    return null;
+  }
+  function panelInline(sel, open){
+    var t = document.querySelector(sel);
+    if (!t) return;
+    if (open){
+      var host = panelInlineHost(sel);
+      if (!host || !host.parentNode || (t.contains && t.contains(host))) return;
+      if (t.previousElementSibling !== host){
+        if (!t.__toHome) t.__toHome = { parent: t.parentNode, next: t.nextSibling };
+        host.parentNode.insertBefore(t, host.nextSibling);
+      }
+      t.setAttribute('data-inl', '1');
+      return;
+    }
+    var home = t.__toHome;
+    t.removeAttribute('data-inl');
+    if (!home || !home.parent) return;
+    if (home.next && home.next.parentNode === home.parent) home.parent.insertBefore(t, home.next);
+    else home.parent.appendChild(t);
+    t.__toHome = null;
+  }
   /* 카테고리 접기/펼치기 */
   function recoSetCat(id, open){
     var sec = document.getElementById(id);
     if (!sec) return;
+    panelInline('#' + id, open);
     sec.hidden = !open;
     $$('[data-toggle="#' + id + '"]').forEach(function(b){
       b.classList.toggle('on', open);
@@ -9898,7 +9936,9 @@ html[lang="en"] .ko-only{display:none}
   function setToggleOpen(sel, open){
     var t = document.querySelector(sel);
     if (!t) return null;
+    panelInline(sel, open);
     t.hidden = !open;
+
     $$('[data-toggle="' + sel + '"]').forEach(function(x){
       x.classList.toggle('on', open);
       x.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -9927,7 +9967,8 @@ html[lang="en"] .ko-only{display:none}
     }
     setToggleOpen(sel, open);
     if (open){
-      try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      var sc = (t.contains && t.contains(b)) ? t : b;
+      try { sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
       if (sel === '#healthBlock') renderHealth();
     }
   });
