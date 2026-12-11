@@ -1225,7 +1225,7 @@ footer .cs{display:flex; align-items:center; gap:6px; margin-top:8px; font-size:
     if(tire) lines.push("· 상품 : " + tire);
     var pnum = parseInt(String(price).replace(/[^0-9]/g,""),10) || 0;
     if(pnum){
-      var after = pnum > 13000 ? " (제휴카드 사용 시 월 " + won(pnum - 13000) + "원) " : "";
+      var after = pnum > 13000 ? " (제휴카드 사용 시 월 " + won(pnum - 13000) + "원)" : "";
       lines.push("· 월 렌탈료 : " + won(pnum) + "원" + after);
     }
     lines.push("");
