@@ -94,7 +94,7 @@ a{color:var(--brand-2)}
 .dealer-strip .pin{font-size:15px; line-height:1}
 .dealer-strip .txt{min-width:0; flex:1}
 .dealer-strip .k{display:block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--brand-2); text-transform:uppercase}
-.dealer-strip .v{display:block; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.dealer-strip .v{display:block; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; -webkit-user-select:text; user-select:text}
 .dealer-strip .mini-copy{
   flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-2);
   font:inherit; font-size:12px; font-weight:700; padding:7px 11px; border-radius:999px; cursor:pointer;
@@ -358,7 +358,7 @@ pre.outbox{
 }
 @media (prefers-color-scheme: dark){.sheet-dealer{background:#261838; border-color:#4c2d70}}
 .sheet-dealer .k{font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--brand-2); text-transform:uppercase}
-.sheet-dealer .v{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:3px; word-break:keep-all}
+.sheet-dealer .v{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:3px; word-break:keep-all; -webkit-user-select:text; user-select:text}
 .sheet-actions{display:grid; gap:8px}
 .sheet-actions .btn{width:100%}
 .sheet-close{background:transparent; border:none; color:var(--muted); font:inherit; font-size:13px; font-weight:700; padding:10px; cursor:pointer}
@@ -633,10 +633,10 @@ footer .cs{display:flex; align-items:center; gap:6px; margin-top:8px; font-size:
       navigator.clipboard.writeText(t).then(function(){
         toast("복사했어요 ✓");
       }, function(){
-        toast(legacyCopy(t) ? "복사했어요 ✓" : "길게 눌러 직접 복사해 주세요");
+        toast(legacyCopy(t) ? "복사했어요 ✓" : "복사가 안 되면 이름을 길게 눌러 주세요");
       });
     }else{
-      toast(legacyCopy(t) ? "복사했어요 ✓" : "길게 눌러 직접 복사해 주세요");
+      toast(legacyCopy(t) ? "복사했어요 ✓" : "복사가 안 되면 이름을 길게 눌러 주세요");
     }
   }
 
@@ -668,11 +668,7 @@ footer .cs{display:flex; align-items:center; gap:6px; margin-top:8px; font-size:
   document.getElementById("sheetCopy").addEventListener("click", function(){ copyText(DEALER || ""); });
 
   function openSheet(){
-    if(DEALER){
-      sheet.classList.add("on");
-    }else{
-      window.open(OFFICIAL, "_blank", "noopener");
-    }
+    if(DEALER) sheet.classList.add("on");
   }
   mainCta.addEventListener("click", function(e){
     if(DEALER){ e.preventDefault(); openSheet(); }
